@@ -1,3 +1,4 @@
+/.metadata/
 # Directories #
 build/
 bin/
@@ -93,3 +94,6 @@ local.properties
 
 # Testing environment specific
 derby.log
+.DS_Store
+.DS_Store
+.DS_Store
