@@ -1,6 +1,8 @@
 package ics.ejb.tippingSystem;
 
+import jakarta.ejb.Local;
 
+@Local
 public interface ProductLocal {
 	public String getProductName();
 
