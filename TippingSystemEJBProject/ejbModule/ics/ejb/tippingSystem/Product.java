@@ -1,6 +1,15 @@
 package ics.ejb.tippingSystem;
 
-public class Product implements ProductLocal {
+import java.io.Serializable;
+
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(name="Product")
+public class Product implements Serializable {
 
 	public int ProductID;
 	public String ProductName;
@@ -8,6 +17,8 @@ public class Product implements ProductLocal {
 	public String ProductInfo;
 	public int FarmId;
 
+	@Id
+	@Column(name="ProductId")
 	public int getProductID() {
 		return ProductID;
 	}
@@ -15,7 +26,8 @@ public class Product implements ProductLocal {
 	public void setProductID(int productID) {
 		ProductID = productID;
 	}
-
+	
+	@Column(name="ProductName")
 	public String getProductName() {
 		return ProductName;
 	}
@@ -23,7 +35,8 @@ public class Product implements ProductLocal {
 	public void setProductName(String productName) {
 		ProductName = productName;
 	}
-
+	
+	@Column(name="ProductPrice")
 	public double getProductPrice() {
 		return ProductPrice;
 	}
@@ -31,7 +44,8 @@ public class Product implements ProductLocal {
 	public void setProductPrice(double productPrice) {
 		ProductPrice = productPrice;
 	}
-
+	
+	@Column(name="ProductInfo")
 	public String getProductInfo() {
 		return ProductInfo;
 	}
@@ -39,7 +53,8 @@ public class Product implements ProductLocal {
 	public void setProductInfo(String productInfo) {
 		ProductInfo = productInfo;
 	}
-
+	
+	@Column(name="FarmId")
 	public int getFarmId() {
 		return FarmId;
 	}
