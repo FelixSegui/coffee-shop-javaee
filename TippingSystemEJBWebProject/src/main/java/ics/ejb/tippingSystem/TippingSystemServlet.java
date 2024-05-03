@@ -11,7 +11,7 @@ import java.io.PrintWriter;
 
 import ics.ejb.tippingSystem.facade.FacadeLocal;
 
-@WebServlet("TippingSystemServlet")
+//@WebServlet("TippingSystemServlet")
 public class TippingSystemServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 
@@ -37,7 +37,7 @@ public class TippingSystemServlet extends HttpServlet {
 		
 		out.println("<h2>Product</h2>");
 
-		Product product = facade.findProductByProductId(2);
+		Product product = facade.findByProductId(2);
 		if (product != null) {
 		out.print("<p>" + product.getProductName() + " ");
 		out.print(product.getProductPrice()+" kr </p>");

@@ -5,5 +5,5 @@ import jakarta.ejb.Local;
 
 @Local
 public interface FacadeLocal {
-public Product findProductByProductId(int ProductId);
+public Product findByProductId(int ProductId);
 }
