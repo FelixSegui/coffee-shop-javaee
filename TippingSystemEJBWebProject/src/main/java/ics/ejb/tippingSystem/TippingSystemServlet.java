@@ -11,7 +11,7 @@ import java.io.PrintWriter;
 
 import ics.ejb.tippingSystem.facade.FacadeLocal;
 
-//@WebServlet("TippingSystemServlet")
+@WebServlet("TippingSystemServlet")
 public class TippingSystemServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 
@@ -43,9 +43,18 @@ public class TippingSystemServlet extends HttpServlet {
 		out.print(product.getProductPrice()+" kr </p>");
 		}
 		else {
-		out.print("<p>" + "Filmen finns inte."+ "</p>");
+		out.print("<p>" + "Produkten finns inte."+ "</p>");
 		}
 		out.println("</body></html>");
+		
+		out.println("<h2>Customer</h2>");
+		
+		Customer customer = facade.findByCustomerId(2);
+		if (customer != null) {
+			out.print("<p>" + customer.getCustomerName() + " ");
+			out.print(customer.getCustomerEmail() + "</p>");
+			
+		}
 		out.close(); }
 	
 
