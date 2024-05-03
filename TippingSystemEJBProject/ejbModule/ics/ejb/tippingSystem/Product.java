@@ -1,23 +1,40 @@
 package ics.ejb.tippingSystem;
 
 import java.io.Serializable;
+import java.util.Set;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.ForeignKey;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
 @Entity
+//named query
+
+@NamedQueries({ @NamedQuery(name = "Product.findAll", query = "SELECT p FROM Product p") })
+
 @Table(name="Product")
 public class Product implements Serializable {
 
-	public int productID;
-	public String productName;
-	public double ProductPrice;
-	public String ProductInfo;
-	public Farm farmId;
-//orderproduct??
-	
+	private int productID;
+	private String productName;
+	private double ProductPrice;
+	private String ProductInfo;
+	private Farm farm;
+	private Set <Order> orders;
+
+public Product() {
+		
+	}
+
 	@Id
 	@Column(name="ProductId")
 	public int getProductID() {
@@ -54,27 +71,33 @@ public class Product implements Serializable {
 	public void setProductInfo(String productInfo) {
 		ProductInfo = productInfo;
 	}
-	
+	@OneToOne(mappedBy="Product", fetch=FetchType.EAGER, optional = false) 
 	@Column(name="FarmId")
-	public Farm getFarmId() {
-		return farmId;
+	public Farm getFarm() {
+		return farm;
 	}
 
-	public void setFarmId(int farmId) {
-		farmId = farmId;
+	public void setFarm(Farm farm) {
+		farm = farm;
 	}
 
-	public Product() {
-		
+@ManyToMany 
+@JoinTable(name="OrderProduct", 
+joinColumns=
+@JoinColumn(name="ProductId", referencedColumnName="ProductId"),
+inverseJoinColumns=
+@JoinColumn(name="OrderId", referencedColumnName="OrderId"))
+	public Set<Order> getOrders() {
+		return orders;
 	}
 
-	public Product(int productID, String productName, double productPrice, String productInfo, Farm farmId) {
-		super();
-		productID = productID;
-		productName = productName;
-		ProductPrice = productPrice;
-		ProductInfo = productInfo;
-		farmId = farmId;
+	public void setOrders(Set<Order> orders) {
+		this.orders = orders;
 	}
 
+
+
+	
+
+	
 }
