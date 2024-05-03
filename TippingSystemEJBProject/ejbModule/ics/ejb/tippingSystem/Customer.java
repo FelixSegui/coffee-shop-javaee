@@ -50,7 +50,9 @@ public class Customer implements Serializable {
 
 	@PostLoad
 	public void logOperation() {
-		System.out.println("Customer loaded from database");
+		System.out.println("@postLoad on id " + this.getCustomerId() + " name " + this.getCustomerName() + " email "
+				+ this.getCustomerEmail());
+
 	}
 
 }
