@@ -11,29 +11,30 @@ import jakarta.persistence.Table;
 @Table(name="Product")
 public class Product implements Serializable {
 
-	public int ProductID;
-	public String ProductName;
+	public int productID;
+	public String productName;
 	public double ProductPrice;
 	public String ProductInfo;
-	public int FarmId;
-
+	public Farm farmId;
+//orderproduct??
+	
 	@Id
 	@Column(name="ProductId")
 	public int getProductID() {
-		return ProductID;
+		return productID;
 	}
 
 	public void setProductID(int productID) {
-		ProductID = productID;
+		productID = productID;
 	}
 	
 	@Column(name="ProductName")
 	public String getProductName() {
-		return ProductName;
+		return productName;
 	}
 
 	public void setProductName(String productName) {
-		ProductName = productName;
+		productName = productName;
 	}
 	
 	@Column(name="ProductPrice")
@@ -55,16 +56,25 @@ public class Product implements Serializable {
 	}
 	
 	@Column(name="FarmId")
-	public int getFarmId() {
-		return FarmId;
+	public Farm getFarmId() {
+		return farmId;
 	}
 
 	public void setFarmId(int farmId) {
-		FarmId = farmId;
+		farmId = farmId;
 	}
 
 	public Product() {
-		// TODO Auto-generated constructor stub
+		
+	}
+
+	public Product(int productID, String productName, double productPrice, String productInfo, Farm farmId) {
+		super();
+		productID = productID;
+		productName = productName;
+		ProductPrice = productPrice;
+		ProductInfo = productInfo;
+		farmId = farmId;
 	}
 
 }
