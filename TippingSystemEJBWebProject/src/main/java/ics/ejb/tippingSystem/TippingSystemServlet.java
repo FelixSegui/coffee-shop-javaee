@@ -1,5 +1,6 @@
 package ics.ejb.tippingSystem;
 
+import jakarta.ejb.EJB;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -8,17 +9,16 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.io.PrintWriter;
 
-/**
- * Servlet implementation class TippingSystemServlet
- */
+import ics.ejb.tippingSystem.facade.FacadeLocal;
+
+//@WebServlet("TippingSystemServlet")
 public class TippingSystemServlet extends HttpServlet {
 	private static final long serialVersionUID = 1L;
 
-	/**
-	 * Default constructor.
-	 */
+	@EJB
+	FacadeLocal facade;
 	public TippingSystemServlet() {
-		// TODO Auto-generated constructor stub
+		super();
 	}
 
 	/**
@@ -34,7 +34,20 @@ public class TippingSystemServlet extends HttpServlet {
 		out.println("<meta charset=\"ISO-8859-1\"></head>");
 		out.println("<body>");
 		out.println("</body></html>");
-	}
+		
+		out.println("<h2>Product</h2>");
+
+		Product product = facade.findByProductId(2);
+		if (product != null) {
+		out.print("<p>" + product.getProductName() + " ");
+		out.print(product.getProductPrice()+" kr </p>");
+		}
+		else {
+		out.print("<p>" + "Filmen finns inte."+ "</p>");
+		}
+		out.println("</body></html>");
+		out.close(); }
+	
 
 	/**
 	 * @see HttpServlet#doGet(HttpServletRequest request, HttpServletResponse
