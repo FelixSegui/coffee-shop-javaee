@@ -1,5 +1,6 @@
-package ics.ejb.tippingSystem;
+package ics.eao.tippingSystem;
 
+import ics.ejb.tippingSystem.Product;
 import jakarta.ejb.Local;
 
 @Local

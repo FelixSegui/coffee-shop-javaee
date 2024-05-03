@@ -2,8 +2,8 @@ package ics.ejb.tippingSystem.facade;
 
 import ics.ejb.tippingSystem.Customer;
 import ics.eao.tippingSystem.CustomerEAOLocal;
+import ics.eao.tippingSystem.ProductEAOLocal;
 import ics.ejb.tippingSystem.Product;
-import ics.ejb.tippingSystem.ProductEAOLocal;
 import jakarta.ejb.EJB;
 import jakarta.ejb.Stateless;
 
