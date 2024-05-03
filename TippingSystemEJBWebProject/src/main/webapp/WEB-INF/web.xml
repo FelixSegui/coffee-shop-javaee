@@ -6,10 +6,7 @@
     <servlet-name>TippingSystemServlet</servlet-name>
     <servlet-class>ics.ejb.tippingSystem.TippingSystemServlet</servlet-class>
   </servlet>
-  <servlet-mapping>
-    <servlet-name>TippingSystemServlet</servlet-name>
-    <url-pattern>/TippingSystemServlet</url-pattern>
-  </servlet-mapping>
+
   <display-name>TippingSystemEJBWebProject</display-name>
   <welcome-file-list>
     <welcome-file>index.html</welcome-file>
