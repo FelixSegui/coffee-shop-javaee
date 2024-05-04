@@ -71,8 +71,8 @@ public Product() {
 	public void setProductInfo(String productInfo) {
 		ProductInfo = productInfo;
 	}
-	@OneToOne(mappedBy="Product", fetch=FetchType.EAGER, optional = false) 
-	@Column(name="FarmId")
+	@OneToOne(optional=false) 
+	@JoinColumn(name="FarmId", referencedColumnName="FarmId")
 	public Farm getFarm() {
 		return farm;
 	}

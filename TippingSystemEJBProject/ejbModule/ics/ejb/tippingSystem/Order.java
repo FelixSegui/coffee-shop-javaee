@@ -40,8 +40,8 @@ public int getOrderId() {
 	public void setOrderId(int orderId) {
 		orderId = orderId;
 	}
-	@ManyToOne(fetch=FetchType.EAGER)
-	@JoinColumn(name="CustomerId", referencedColumnName="CustomerId", foreignKey=@ForeignKey(name="Fk_Order_Customer_CustomerId"))
+	@ManyToOne(fetch=FetchType.EAGER, optional=false)
+	@JoinColumn(name="CustomerId", referencedColumnName="CustomerId")
 	public Customer getCustomer() {
 		return customer;
 	}
