@@ -1,39 +1,57 @@
 package ics.ejb.tippingSystem;
 
 import java.io.Serializable;
+import java.util.Set;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
+import jakarta.persistence.FetchType;
+import jakarta.persistence.ForeignKey;
 import jakarta.persistence.Id;
+import jakarta.persistence.JoinColumn;
+import jakarta.persistence.JoinTable;
+import jakarta.persistence.ManyToMany;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
+import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
 @Entity
+//named query
+
+@NamedQueries({ @NamedQuery(name = "Product.findAll", query = "SELECT p FROM Product p") })
+
 @Table(name="Product")
 public class Product implements Serializable {
 
-	public int ProductID;
-	public String ProductName;
-	public double ProductPrice;
-	public String ProductInfo;
-	public int FarmId;
+	private int productID;
+	private String productName;
+	private double ProductPrice;
+	private String ProductInfo;
+	private Farm farm;
+	private Set <Order> orders;
+
+public Product() {
+		
+	}
 
 	@Id
 	@Column(name="ProductId")
 	public int getProductID() {
-		return ProductID;
+		return productID;
 	}
 
 	public void setProductID(int productID) {
-		ProductID = productID;
+		productID = productID;
 	}
 	
 	@Column(name="ProductName")
 	public String getProductName() {
-		return ProductName;
+		return productName;
 	}
 
 	public void setProductName(String productName) {
-		ProductName = productName;
+		productName = productName;
 	}
 	
 	@Column(name="ProductPrice")
@@ -53,18 +71,33 @@ public class Product implements Serializable {
 	public void setProductInfo(String productInfo) {
 		ProductInfo = productInfo;
 	}
+	@OneToOne(optional=false) 
+	@JoinColumn(name="FarmId", referencedColumnName="FarmId")
+	public Farm getFarm() {
+		return farm;
+	}
+
+	public void setFarm(Farm farm) {
+		farm = farm;
+	}
+
+@ManyToMany 
+@JoinTable(name="OrderProduct", 
+joinColumns=
+@JoinColumn(name="ProductId", referencedColumnName="ProductId"),
+inverseJoinColumns=
+@JoinColumn(name="OrderId", referencedColumnName="OrderId"))
+	public Set<Order> getOrders() {
+		return orders;
+	}
+
+	public void setOrders(Set<Order> orders) {
+		this.orders = orders;
+	}
+
+
+
 	
-	@Column(name="FarmId")
-	public int getFarmId() {
-		return FarmId;
-	}
 
-	public void setFarmId(int farmId) {
-		FarmId = farmId;
-	}
-
-	public Product() {
-		// TODO Auto-generated constructor stub
-	}
-
+	
 }

@@ -8,12 +8,15 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.EntityListeners;
 import jakarta.persistence.FetchType;
 import jakarta.persistence.Id;
+import jakarta.persistence.NamedQueries;
+import jakarta.persistence.NamedQuery;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.PostLoad;
 import jakarta.persistence.Table;
 
 @Entity
 
+@NamedQueries({ @NamedQuery(name = "Customer.findAll", query = "SELECT c FROM Customer c") })
 @Table(name = "Customer")
 
 public class Customer implements Serializable {
@@ -51,13 +54,12 @@ public class Customer implements Serializable {
 	public void setCustomerEmail(String customerEmail) {
 		this.customerEmail = customerEmail;
 	}
-	
-	@OneToMany(mappedBy = "Order", fetch = FetchType.EAGER)
-	
+
+@OneToMany(mappedBy="customers")
 	public Set<Order> getOrders() {
 		return orders;
 	}
-	
+
 	public void setOrders(Set<Order> orders) {
 		this.orders = orders;
 	}
