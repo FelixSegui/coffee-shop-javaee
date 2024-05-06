@@ -24,7 +24,7 @@ public class Order implements Serializable {
 	
 	private int orderId;
 	private double tipAmount;
-	//private Reseller reseller;
+	private Reseller reseller;
 	private Customer customer;
 	private Set <Product> products;
 	
@@ -38,7 +38,7 @@ public int getOrderId() {
 		return orderId;
 	}
 	public void setOrderId(int orderId) {
-		orderId = orderId;
+		this.orderId = orderId;
 	}
 	@ManyToOne(fetch=FetchType.EAGER, optional=false)
 	@JoinColumn(name="CustomerId", referencedColumnName="CustomerId")
@@ -46,24 +46,24 @@ public int getOrderId() {
 		return customer;
 	}
 	public void setCustomer(Customer customer) {
-		customer = customer;
+		this.customer = customer;
 	}
-	/*@ManyToOne(fetch=FetchType.EAGER)
+	@ManyToOne(fetch=FetchType.EAGER)
 	@JoinColumn(name="ResellerId", referencedColumnName="ResellerId", foreignKey=@ForeignKey(name="Fk_Order_Reseller_ResellerId"))
 	public Reseller getReseller() {
 		return reseller;
 	}
 	public void setReseller(Reseller reseller) {
-		reseller = reseller;
-	}*/
+		this.reseller = reseller;
+	}
 	@Column(name="TipAmount")
 	public double getTipAmount() {
 		return tipAmount;
 	}
 	public void setTipAmount(double tipAmount) {
-		tipAmount = tipAmount;
+		this.tipAmount = tipAmount;
 	}
-	@ManyToMany(mappedBy="Order", fetch=FetchType.EAGER)
+	@ManyToMany(mappedBy="orders", fetch=FetchType.EAGER)
 	public Set<Product> getProducts() {
 		return products;
 	}

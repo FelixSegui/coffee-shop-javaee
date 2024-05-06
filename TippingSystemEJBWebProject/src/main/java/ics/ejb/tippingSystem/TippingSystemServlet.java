@@ -55,6 +55,17 @@ public class TippingSystemServlet extends HttpServlet {
 			out.print(customer.getCustomerEmail() + "</p>");
 			
 		}
+		out.println("<h2>Reseller</h2>");
+
+		Reseller reseller = facade.findByResellerId(2);
+		if (reseller != null) {
+			out.print("<p>" + reseller.getResellerName() + " ");
+			out.print(reseller.getResellerAddress() + "</p>");
+		}
+		else {
+			out.print("<p>" + "Resellern finns inte." + "</p>");
+		}
+		
 		out.close(); }
 	
 
