@@ -55,7 +55,7 @@ public class Customer implements Serializable {
 		this.customerEmail = customerEmail;
 	}
 
-@OneToMany(mappedBy="customers")
+@OneToMany(mappedBy="customer")
 	public Set<Order> getOrders() {
 		return orders;
 	}

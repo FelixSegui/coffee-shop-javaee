@@ -18,7 +18,7 @@ public class Farm implements Serializable{
 private int farmId;
 private String farmName;
 private String farmAddress;
-private String totalTip; //string eller boolean?
+private double totalTip; //string eller boolean?
 private Product product;
 
 @Id
@@ -28,7 +28,7 @@ public int getFarmId() {
 }
 
 public void setFarmId(int farmId) {
-	farmId = farmId;
+	this.farmId = farmId;
 }
 @Column(name="FarmName")
 public String getFarmName() {
@@ -47,11 +47,11 @@ public void setFarmAddress(String farmAddress) {
 	this.farmAddress = farmAddress;
 }
 @Column(name="TotalTip")
-public String getTotalTip() {
+public double getTotalTip() {
 	return totalTip;
 }
 
-public void setTotalTip(String totalTip) {
+public void setTotalTip(double totalTip) {
 	this.totalTip = totalTip;
 }
 

@@ -21,72 +21,69 @@ import jakarta.persistence.Table;
 
 @NamedQueries({ @NamedQuery(name = "Product.findAll", query = "SELECT p FROM Product p") })
 
-@Table(name="Product")
+@Table(name = "Product")
 public class Product implements Serializable {
 
 	private int productID;
 	private String productName;
-	private double ProductPrice;
-	private String ProductInfo;
+	private double productPrice;
+	private String productInfo;
 	private Farm farm;
-	private Set <Order> orders;
+	private Set<Order> orders;
 
-public Product() {
-		
+	public Product() {
+
 	}
 
 	@Id
-	@Column(name="ProductId")
+	@Column(name = "ProductId")
 	public int getProductID() {
 		return productID;
 	}
 
 	public void setProductID(int productID) {
-		productID = productID;
+		this.productID = productID;
 	}
-	
-	@Column(name="ProductName")
+
+	@Column(name = "ProductName")
 	public String getProductName() {
 		return productName;
 	}
 
 	public void setProductName(String productName) {
-		productName = productName;
+		this.productName = productName;
 	}
-	
-	@Column(name="ProductPrice")
+
+	@Column(name = "ProductPrice")
 	public double getProductPrice() {
-		return ProductPrice;
+		return productPrice;
 	}
 
 	public void setProductPrice(double productPrice) {
-		ProductPrice = productPrice;
+		this.productPrice = productPrice;
 	}
-	
-	@Column(name="ProductInfo")
+
+	@Column(name = "ProductInfo")
 	public String getProductInfo() {
-		return ProductInfo;
+		return productInfo;
 	}
 
 	public void setProductInfo(String productInfo) {
-		ProductInfo = productInfo;
+		this.productInfo = productInfo;
 	}
-	@OneToOne(optional=false) 
-	@JoinColumn(name="FarmId", referencedColumnName="FarmId")
+
+	@OneToOne(optional = false)
+	@JoinColumn(name = "FarmId", referencedColumnName = "FarmId")
 	public Farm getFarm() {
 		return farm;
 	}
 
 	public void setFarm(Farm farm) {
-		farm = farm;
+		this.farm = farm;
 	}
 
-@ManyToMany 
-@JoinTable(name="OrderProduct", 
-joinColumns=
-@JoinColumn(name="ProductId", referencedColumnName="ProductId"),
-inverseJoinColumns=
-@JoinColumn(name="OrderId", referencedColumnName="OrderId"))
+	@ManyToMany
+	@JoinTable(name = "OrderProduct", joinColumns = @JoinColumn(name = "ProductId", referencedColumnName = "ProductId"), inverseJoinColumns = @JoinColumn(name = "OrderId", referencedColumnName = "OrderId"))
 	public Set<Order> getOrders() {
 		return orders;
 	}
@@ -95,9 +92,4 @@ inverseJoinColumns=
 		this.orders = orders;
 	}
 
-
-
-	
-
-	
 }

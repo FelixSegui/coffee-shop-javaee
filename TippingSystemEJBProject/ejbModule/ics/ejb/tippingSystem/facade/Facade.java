@@ -3,7 +3,9 @@ package ics.ejb.tippingSystem.facade;
 import ics.ejb.tippingSystem.Customer;
 import ics.eao.tippingSystem.CustomerEAOLocal;
 import ics.eao.tippingSystem.ProductEAOLocal;
+import ics.eao.tippingSystem.ResellerEAOLocal;
 import ics.ejb.tippingSystem.Product;
+import ics.ejb.tippingSystem.Reseller;
 import jakarta.ejb.EJB;
 import jakarta.ejb.Stateless;
 
@@ -13,6 +15,8 @@ public class Facade implements FacadeLocal {
 	private ProductEAOLocal ProductEAO;
 	@EJB
 	private CustomerEAOLocal CustomerEAO;
+	@EJB
+	private ResellerEAOLocal ResellerEAO;
 
 	/**
 	 * Default constructor.
@@ -26,9 +30,11 @@ public class Facade implements FacadeLocal {
 	}
 
 	public Customer findByCustomerId(int CustomerId) {
-
 		return CustomerEAO.findByCustomerId(CustomerId);
-
+	}
+	
+	public Reseller findByResellerId(int resellerId) {
+		return ResellerEAO.findByResellerId(resellerId);
 	}
 
 }
