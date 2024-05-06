@@ -1,6 +1,9 @@
 package ics.ejb.tippingSystem.facade;
 
 import ics.ejb.tippingSystem.Customer;
+
+import java.util.List;
+
 import ics.eao.tippingSystem.CustomerEAOLocal;
 import ics.eao.tippingSystem.ProductEAOLocal;
 import ics.eao.tippingSystem.ResellerEAOLocal;
@@ -18,16 +21,21 @@ public class Facade implements FacadeLocal {
 	@EJB
 	private ResellerEAOLocal ResellerEAO;
 
-	/**
-	 * Default constructor.
-	 */
+	
+	
 	public Facade() {
-// TODO Auto-generated constructor stub
+
 	}
 
 	public Product findByProductId(int ProductId) {
 		return ProductEAO.findByProductId(ProductId);
 	}
+	
+	public List<Product> findAllProducts() {
+		return ProductEAO.findAllProducts();
+	}
+	
+	
 
 	public Customer findByCustomerId(int CustomerId) {
 		return CustomerEAO.findByCustomerId(CustomerId);

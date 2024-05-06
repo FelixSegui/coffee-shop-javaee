@@ -72,7 +72,7 @@ public class Product implements Serializable {
 		this.productInfo = productInfo;
 	}
 
-	@OneToOne(optional = false)
+	@OneToOne//(optional = false)
 	@JoinColumn(name = "FarmId", referencedColumnName = "FarmId")
 	public Farm getFarm() {
 		return farm;

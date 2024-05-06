@@ -27,7 +27,7 @@ public class Customer implements Serializable {
 	private Set<Order> orders;
 
 	@Id
-	@Column(name = "customerId")
+	@Column(name = "CustomerId")
 	public int getCustomerId() {
 		return customerId;
 	}
@@ -36,7 +36,7 @@ public class Customer implements Serializable {
 		this.customerId = customerId;
 	}
 
-	@Column(name = "customerName")
+	@Column(name = "CustomerName")
 	public String getCustomerName() {
 		return customerName;
 	}
@@ -45,7 +45,7 @@ public class Customer implements Serializable {
 		this.customerName = customerName;
 	}
 
-	@Column(name = "customerEmail")
+	@Column(name = "CustomerEmail")
 
 	public String getCustomerEmail() {
 		return customerEmail;
@@ -55,7 +55,7 @@ public class Customer implements Serializable {
 		this.customerEmail = customerEmail;
 	}
 
-@OneToMany(mappedBy="customer")
+@OneToMany(mappedBy="customer", fetch=FetchType.EAGER)
 	public Set<Order> getOrders() {
 		return orders;
 	}

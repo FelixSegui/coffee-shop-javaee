@@ -8,6 +8,7 @@ import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.util.List;
 
 import ics.ejb.tippingSystem.facade.FacadeLocal;
 
@@ -36,7 +37,51 @@ public class TippingSystemServlet extends HttpServlet {
 		out.println("</body></html>");
 		
 		out.println("<h2>Product</h2>");
+		
+//denna funkar i servlet. dock inte i jsp.
+		
+		List <Product> productlist = facade.findAllProducts();
+		for (Product product : productlist) {
+			out.print("<p>" + product.getProductName() + " ");
+			out.print(product.getProductPrice() + " kr </p>");
+			out.print("<p>" + product.getProductInfo() + "</p>");
+			
+		}
+		
+		//i want a table that shows all products from the facade.findAllProducts() method
+		//table should have 3 columns: Product Name, Product Price, Product Info
+		
+		out.println("<h2>Product</h2>");
+		out.println("<table border=\"1\">");
+		out.println("<tr>");
+		out.println("<th>Product Name</th>");
+		out.println("<th>Product Price</th>");
+		out.println("<th>Product Info</th>");
+		out.println("</tr>");
+		for (Product product : productlist) {
+			out.println("<tr>");
+			out.println("<td>" + product.getProductName() + "</td>");
+			out.println("<td>" + product.getProductPrice() + "</td>");
+			out.println("<td>" + product.getProductInfo() + "</td>");
+			out.println("</tr>");
+			
+						
+			out.println("<td><form action=\"AddToCartServlet\" method=\"post\">");
+			out.println("<input type=\"hidden\" name=\"productId\" value=\"" + product.getProductID() + "\">");
+			out.println("<input type=\"submit\" value=\"Add to Cart\">");
+			out.println("</form></td>");
+			
+		
+		
+		
+		}
+		
+		
+			
+		
+		
 
+		
 		Product product = facade.findByProductId(2);
 		if (product != null) {
 		out.print("<p>" + product.getProductName() + " ");
