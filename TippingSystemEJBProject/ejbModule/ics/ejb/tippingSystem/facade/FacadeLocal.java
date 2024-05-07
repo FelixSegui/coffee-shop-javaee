@@ -1,5 +1,7 @@
 package ics.ejb.tippingSystem.facade;
 
+import java.util.List;
+
 import ics.ejb.tippingSystem.Customer;
 import ics.ejb.tippingSystem.Product;
 import ics.ejb.tippingSystem.Reseller;
@@ -10,4 +12,5 @@ public interface FacadeLocal {
 public Product findByProductId(int ProductId);
 public Customer findByCustomerId(int CustomerId);
 public Reseller findByResellerId(int resellerId);
+List<Product> findAllProducts();
 }

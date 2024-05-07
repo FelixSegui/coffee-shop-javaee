@@ -17,62 +17,69 @@ import jakarta.persistence.Table;
 
 @Entity
 
-@NamedQueries({ @NamedQuery(name = "Order.findAll", query = "SELECT o FROM Order o") })
+@NamedQueries({ @NamedQuery(name = "Order.findAll", query = "SELECT o FROM Order o"),
+		@NamedQuery(name = "Order.findOrderById", query = "SELECT o FROM Order o WHERE o.orderId = :orderId"),
+		@NamedQuery(name = "Order.findOrderByCustomerId", query = "SELECT o FROM Order o WHERE o.customer.customerId = :customerId") })
 
-@Table(name="Order")
+@Table(name = "Order")
 public class Order implements Serializable {
-	
+
 	private int orderId;
 	private double tipAmount;
 	private Reseller reseller;
 	private Customer customer;
-	private Set <Product> products;
-	
-	
-public Order() {
-		
+	private Set<Product> products;
+
+	public Order() {
+
 	}
+
 	@Id
-	@Column(name="OrderId")
-public int getOrderId() {
+	@Column(name = "OrderId")
+	public int getOrderId() {
 		return orderId;
 	}
+
 	public void setOrderId(int orderId) {
 		this.orderId = orderId;
 	}
-	@ManyToOne(fetch=FetchType.EAGER, optional=false)
-	@JoinColumn(name="CustomerId", referencedColumnName="CustomerId")
+
+	@ManyToOne(fetch = FetchType.EAGER, optional = false)
+	@JoinColumn(name = "CustomerId", referencedColumnName = "CustomerId")
 	public Customer getCustomer() {
 		return customer;
 	}
+
 	public void setCustomer(Customer customer) {
 		this.customer = customer;
 	}
-	@ManyToOne(fetch=FetchType.EAGER)
-	@JoinColumn(name="ResellerId", referencedColumnName="ResellerId", foreignKey=@ForeignKey(name="Fk_Order_Reseller_ResellerId"))
+
+	@ManyToOne(fetch = FetchType.EAGER)
+	@JoinColumn(name = "ResellerId", referencedColumnName = "ResellerId", foreignKey = @ForeignKey(name = "Fk_Order_Reseller_ResellerId"))
 	public Reseller getReseller() {
 		return reseller;
 	}
+
 	public void setReseller(Reseller reseller) {
 		this.reseller = reseller;
 	}
-	@Column(name="TipAmount")
+
+	@Column(name = "TipAmount")
 	public double getTipAmount() {
 		return tipAmount;
 	}
+
 	public void setTipAmount(double tipAmount) {
 		this.tipAmount = tipAmount;
 	}
-	@ManyToMany(mappedBy="orders", fetch=FetchType.EAGER)
+
+	@ManyToMany(mappedBy = "orders", fetch = FetchType.EAGER)
 	public Set<Product> getProducts() {
 		return products;
 	}
+
 	public void setProducts(Set<Product> products) {
 		this.products = products;
 	}
-	
-	
-	}
 
-
-
+}

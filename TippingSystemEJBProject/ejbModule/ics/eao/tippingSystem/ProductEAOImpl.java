@@ -1,5 +1,7 @@
 package ics.eao.tippingSystem;
 
+import java.util.List;
+
 import ics.ejb.tippingSystem.Product;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
@@ -20,5 +22,9 @@ public class ProductEAOImpl implements ProductEAOLocal {
 	}
 	public Product findByProductId(int ProductId){
 	return em.find(Product.class, ProductId);
+	}
+	@Override
+	public List<Product> findAllProducts() {
+	    return em.createNamedQuery("Product.findAll", Product.class).getResultList();
 	}
 }
