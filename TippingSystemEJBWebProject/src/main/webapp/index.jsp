@@ -63,7 +63,7 @@
                     <td><%= product.getProductName() %></td>
                     <td><%= product.getProductInfo() %></td>
                     <td><%= product.getProductPrice() %> kr</td>
-                    <td><input type="button" name="btnAdd" value="Add Order"></td>
+                    <td><input type="button" name="btnAdd" value="Add Product"></td>
                 </tr>
             <% 
                     }
