@@ -24,8 +24,6 @@ public class TippingSystemServlet extends HttpServlet {
 		List<Product> products = facade.findAllProducts();
 		request.setAttribute("products", products);
 		
-		System.out.println("products: " + products);
-
 		request.getRequestDispatcher("/index.jsp").forward(request, response);
 	}
 

@@ -3,5 +3,9 @@
   <persistence-unit name="LabEJBSql">
 	<jta-data-source>java:jboss/datasources/jdbc/dsLabs</jta-data-source>
 	<non-jta-data-source>java:jboss/datasources/jdbc/dsLabs</non-jta-data-source>
+	<properties>
+        <property name="hibernate.dialect" value="org.hibernate.dialect.SQLServerDialect"/>
+        <property name="hibernate.hbm2ddl.auto" value="update"/>
+        </properties>
   </persistence-unit>
 </persistence>
