@@ -10,46 +10,49 @@ import java.io.IOException;
 import java.util.List;
 
 import ics.ejb.tippingSystem.facade.FacadeLocal;
+
 @WebServlet("/TippingSystemServlet")
 public class TippingSystemServlet extends HttpServlet {
-    private static final long serialVersionUID = 1L;
+	private static final long serialVersionUID = 1L;
 
-    @EJB
-    FacadeLocal facade;
+	@EJB
+	FacadeLocal facade;
 
-    protected void doGet(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
-        String action = request.getParameter("action");
-        if (action != null && action.equalsIgnoreCase("add")) {
-            addToCart(request);
-        }
-        // You can add more actions like "remove", "update" here
+	protected void doGet(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
+		// Always prepare the products and cart for display
+		List<Product> products = facade.findAllProducts();
+		request.setAttribute("products", products);
 
-        List<Product> products = facade.findAllProducts();
-        request.setAttribute("products", products);
-        Cart cart = (Cart) request.getSession().getAttribute("cart");
-        if (cart == null) {
-            cart = new Cart();
-            request.getSession().setAttribute("cart", cart);
-        }
-        request.setAttribute("cart", cart);
-        request.getRequestDispatcher("/index.jsp").forward(request, response);
-    }
+		Cart cart = (Cart) request.getSession().getAttribute("cart");
+		if (cart == null) {
+			cart = new Cart();
+			request.getSession().setAttribute("cart", cart);
+		}
+		request.setAttribute("cart", cart);
 
-    protected void doPost(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
-        doGet(request, response);
-    }
+		request.getRequestDispatcher("/index.jsp").forward(request, response);
+	}
 
-    private void addToCart(HttpServletRequest request) {
-        int productId = Integer.parseInt(request.getParameter("productId"));
-        int quantity = Integer.parseInt(request.getParameter("quantity"));
-        Product product = facade.findByProductId(productId);  // Ensure this method exists in your facade
-        Cart cart = (Cart) request.getSession().getAttribute("cart");
-        if (cart == null) {
-            cart = new Cart();
-            request.getSession().setAttribute("cart", cart);
-        }
-        cart.addProduct(product, quantity);
-    }
+	protected void doPost(HttpServletRequest request, HttpServletResponse response)
+			throws ServletException, IOException {
+		String action = request.getParameter("action");
+		if (action != null && action.equalsIgnoreCase("add")) {
+			addToCart(request);
+		}
+		// Redirect to doGet to avoid re-posting data on refresh
+		response.sendRedirect("TippingSystemServlet");
+	}
+
+	private void addToCart(HttpServletRequest request) {
+		int productId = Integer.parseInt(request.getParameter("productId"));
+		int quantity = Integer.parseInt(request.getParameter("quantity"));
+		Product product = facade.findByProductId(productId); // Ensure this method exists in your facade
+		Cart cart = (Cart) request.getSession().getAttribute("cart");
+		if (cart == null) {
+			cart = new Cart();
+			request.getSession().setAttribute("cart", cart);
+		}
+		cart.addProduct(product, quantity);
+	}
 }
