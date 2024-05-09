@@ -44,5 +44,12 @@ public class Facade implements FacadeLocal {
 	public Reseller findByResellerId(int resellerId) {
 		return ResellerEAO.findByResellerId(resellerId);
 	}
+	
+    @Override
+    public List<Product> findAllProducts() {
+        return ProductEAO.findAllProducts();  // Assuming ProductEAOLocal has this method.
+    }
+    
+    
 
 }

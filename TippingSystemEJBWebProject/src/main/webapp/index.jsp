@@ -1,22 +1,23 @@
-<%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
-<%@ page import="java.util.List" %>
-<%@ page import="ics.ejb.tippingSystem.Order" %>
-<%@ page import="ics.ejb.tippingSystem.Reseller" %>
-<%@ page import="ics.ejb.tippingSystem.Farm" %>
-<%@ page import="ics.ejb.tippingSystem.Customer" %>
-<%@ page import="ics.ejb.tippingSystem.Product" %>
-<%@ page import="ics.eao.tippingSystem.ResellerEAOImpl" %>
-<%@ page import="ics.eao.tippingSystem.CustomerEAOImpl" %>
-<%@ page import="ics.eao.tippingSystem.ProductEAOImpl" %>
-<%@ page import="ics.eao.tippingSystem.ResellerEAOLocal" %>
-<%@ page import="ics.eao.tippingSystem.CustomerEAOLocal" %>
-<%@ page import="ics.eao.tippingSystem.ProductEAOLocal" %>
-<%@ page import="ics.ejb.tippingSystem.facade.Facade" %>
-<%@ page import="ics.ejb.tippingSystem.facade.FacadeLocal" %>
-<%@ page import="ics.exceptions.tippingSystem.MyExceptions" %>
-<%@ page import="ics.ejb.tippingSystem.TippingSystemServlet" %>
 
-
+<%@ page language="java" contentType="text/html; charset=UTF-8"
+	pageEncoding="UTF-8"%>
+<%@ page import="java.util.List"%>
+<%@ page import="ics.ejb.tippingSystem.Order"%>
+<%@ page import="ics.ejb.tippingSystem.Reseller"%>
+<%@ page import="ics.ejb.tippingSystem.Farm"%>
+<%@ page import="ics.ejb.tippingSystem.Customer"%>
+<%@ page import="ics.ejb.tippingSystem.Product"%>
+<%@ page import="ics.ejb.tippingSystem.Cart"%>
+<%@ page import="ics.eao.tippingSystem.ResellerEAOImpl"%>
+<%@ page import="ics.eao.tippingSystem.CustomerEAOImpl"%>
+<%@ page import="ics.eao.tippingSystem.ProductEAOImpl"%>
+<%@ page import="ics.eao.tippingSystem.ResellerEAOLocal"%>
+<%@ page import="ics.eao.tippingSystem.CustomerEAOLocal"%>
+<%@ page import="ics.eao.tippingSystem.ProductEAOLocal"%>
+<%@ page import="ics.ejb.tippingSystem.facade.Facade"%>
+<%@ page import="ics.ejb.tippingSystem.facade.FacadeLocal"%>
+<%@ page import="ics.ejb.tippingSystem.TippingSystemServlet"%>
+<%@ page import="java.util.Map" %>
 
 <!DOCTYPE html>
 <html>
@@ -24,8 +25,21 @@
     <meta charset="UTF-8">
     <title>Coffee Order</title>
     <style>
-   
-        /* Add your CSS styles here */
+
+        body {
+            display: flex;
+            justify-content: space-between;
+        }
+        .container {
+            display: flex;
+            width: 100%;
+        }
+        .product-list, .cart {
+            flex: 1;
+            padding: 10px;
+            box-sizing: border-box;
+        }
+
         table {
             width: 100%;
             border-collapse: collapse;
@@ -36,47 +50,75 @@
             border-bottom: 1px solid #ddd;
         }
     </style>
-    
+
 </head>
 <body>
-
 <header>
     <nav>
-        <h1 style="flex-grow:1; text-align:center;">Coffee Order</h1>
-        <a href="#checkout">Checkout</a> <a href="#info">About</a>
+        <h1>Coffee Order</h1>
+        <a href="#checkout">Checkout</a>
+        <a href="#info">About</a>
     </nav>
 </header>
-<main>
-    <h2>New Coffee Order</h2>
-     <table>
-        <thead>
+<main class="container">
+    <div class="product-list">
+        <h2>New Coffee Order</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Description</th>
+                    <th>Price</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% 
+                    List<Product> products = (List<Product>) request.getAttribute("products");
+                    if (products != null) {
+                        for (Product product : products) {
+                %>
+                    <tr>
+                        <td><%= product.getProductName() %></td>
+                        <td><%= product.getProductInfo() %></td>
+                        <td><%= product.getProductPrice() %> kr</td>
+                        <td><form method="POST" action="TippingSystemServlet?action=add&productId=<%= product.getProductID() %>">
+                            <input type="number" name="quantity" value="1" min="1" style="width: 50px;">
+                            <input type="submit" value="Add to Cart">
+                        </form></td>
+                    </tr>
+                <% 
+                        }
+                    }
+                %>
+            </tbody>
+        </table>
+    </div>
+    <div class="cart">
+        <h2>Your Cart</h2>
+        <table>
             <tr>
                 <th>Product</th>
-                <th>Description</th>
-                <th>Price</th>
+                <th>Quantity</th>
+                <th>Subtotal</th>
             </tr>
-        </thead>
-        <tbody>
-         <div class="grid-container">
-        <% 
-                List<Product> findAllProducts = (List<Product>) request.getAttribute("products");
-                if(findAllProducts != null) {
-                    for(Product product: findAllProducts) {
-            %>
-            <tr>
-                <td><%= product.getProductName() %></td>
-                <td><%= product.getProductInfo() %></td>
-                <td><%= product.getProductPrice() %></td>
-            </tr>
-            <input type="button" name="btnAdd" id="btnAdd" value="Add Order">
             <% 
-  
-            }
-        }
-        %>
- 
-        </tbody>
-    </table>
+                Cart cart = (Cart) session.getAttribute("cart");
+                if (cart != null) {
+                    for (Map.Entry<Product, Integer> entry : cart.getProductsInCart().entrySet()) {
+            %>
+                <tr>
+                    <td><%= entry.getKey().getProductName() %></td>
+                    <td><%= entry.getValue() %></td>
+                    <td><%= entry.getKey().getProductPrice() * entry.getValue() %> kr</td>
+                </tr>
+            <% 
+                    }
+                }
+            %>
+        </table>
+    </div>
+
 </main>
 
 </body>

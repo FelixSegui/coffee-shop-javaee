@@ -8,5 +8,8 @@ import jakarta.ejb.Local;
 @Local
 public interface ProductEAOLocal {
 	public Product findByProductId(int ProductId); 
-	public List <Product> findAllProducts();
+
+	public List<Product> findAllProducts();
+	
+
 }

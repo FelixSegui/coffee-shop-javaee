@@ -24,11 +24,9 @@ public class ProductEAOImpl implements ProductEAOLocal {
 	public Product findByProductId(int ProductId){
 	return em.find(Product.class, ProductId);
 	}
-	
-	public List <Product> findAllProducts(){
-		TypedQuery<Product> query = em.createNamedQuery("Product.findAll", Product.class);
-		return query.getResultList();
-		
-		}
-}
 
+	@Override
+	public List<Product> findAllProducts() {
+	    return em.createNamedQuery("Product.findAll", Product.class).getResultList();
+	}
+}
