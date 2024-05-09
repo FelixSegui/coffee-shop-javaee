@@ -21,16 +21,21 @@ public class Facade implements FacadeLocal {
 	@EJB
 	private ResellerEAOLocal ResellerEAO;
 
-	/**
-	 * Default constructor.
-	 */
+	
+	
 	public Facade() {
-// TODO Auto-generated constructor stub
+
 	}
 
 	public Product findByProductId(int ProductId) {
 		return ProductEAO.findByProductId(ProductId);
 	}
+	
+	public List<Product> findAllProducts() {
+		return ProductEAO.findAllProducts();
+	}
+	
+	
 
 	public Customer findByCustomerId(int CustomerId) {
 		return CustomerEAO.findByCustomerId(CustomerId);

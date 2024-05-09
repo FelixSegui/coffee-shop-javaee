@@ -7,6 +7,9 @@ import jakarta.servlet.http.HttpServlet;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
+
+import java.io.PrintWriter;
+
 import java.util.List;
 
 import ics.ejb.tippingSystem.facade.FacadeLocal;
@@ -20,6 +23,7 @@ public class TippingSystemServlet extends HttpServlet {
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
+
 		// Always prepare the products and cart for display
 		List<Product> products = facade.findAllProducts();
 		request.setAttribute("products", products);

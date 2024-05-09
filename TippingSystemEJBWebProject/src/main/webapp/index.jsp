@@ -1,3 +1,4 @@
+
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
 <%@ page import="java.util.List"%>
@@ -18,13 +19,13 @@
 <%@ page import="ics.ejb.tippingSystem.TippingSystemServlet"%>
 <%@ page import="java.util.Map" %>
 
-
 <!DOCTYPE html>
 <html>
 <head>
     <meta charset="UTF-8">
     <title>Coffee Order</title>
     <style>
+
         body {
             display: flex;
             justify-content: space-between;
@@ -38,6 +39,7 @@
             padding: 10px;
             box-sizing: border-box;
         }
+
         table {
             width: 100%;
             border-collapse: collapse;
@@ -48,6 +50,7 @@
             border-bottom: 1px solid #ddd;
         }
     </style>
+
 </head>
 <body>
 <header>
@@ -115,6 +118,7 @@
             %>
         </table>
     </div>
+
 </main>
 
 </body>

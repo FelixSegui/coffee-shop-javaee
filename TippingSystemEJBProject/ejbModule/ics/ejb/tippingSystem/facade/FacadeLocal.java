@@ -13,6 +13,6 @@ public interface FacadeLocal {
 public Product findByProductId(int ProductId);
 public Customer findByCustomerId(int CustomerId);
 public Reseller findByResellerId(int resellerId);
-List<Product> findAllProducts();
+public List<Product> findAllProducts();
 
 }

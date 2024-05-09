@@ -21,11 +21,12 @@ import jakarta.persistence.Table;
 		@NamedQuery(name = "Order.findOrderById", query = "SELECT o FROM Order o WHERE o.orderId = :orderId"),
 		@NamedQuery(name = "Order.findOrderByCustomerId", query = "SELECT o FROM Order o WHERE o.customer.customerId = :customerId") })
 
+
 @Table(name = "Order")
 public class Order implements Serializable {
 
 	private int orderId;
-	private double tipAmount;
+	//private double tipAmount;
 	private Reseller reseller;
 	private Customer customer;
 	private Set<Product> products;
@@ -44,8 +45,10 @@ public class Order implements Serializable {
 		this.orderId = orderId;
 	}
 
+
 	@ManyToOne(fetch = FetchType.EAGER, optional = false)
 	@JoinColumn(name = "CustomerId", referencedColumnName = "CustomerId")
+
 	public Customer getCustomer() {
 		return customer;
 	}
@@ -64,6 +67,7 @@ public class Order implements Serializable {
 		this.reseller = reseller;
 	}
 
+
 	@Column(name = "TipAmount")
 	public double getTipAmount() {
 		return tipAmount;
@@ -71,9 +75,12 @@ public class Order implements Serializable {
 
 	public void setTipAmount(double tipAmount) {
 		this.tipAmount = tipAmount;
+
 	}
 
-	@ManyToMany(mappedBy = "orders", fetch = FetchType.EAGER)
+	
+	@ManyToMany(mappedBy="orders", fetch=FetchType.EAGER)
+
 	public Set<Product> getProducts() {
 		return products;
 	}
