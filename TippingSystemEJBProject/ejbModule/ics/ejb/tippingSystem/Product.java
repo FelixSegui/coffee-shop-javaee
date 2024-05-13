@@ -4,6 +4,7 @@ import java.io.Serializable;
 import java.util.Objects;
 import java.util.Set;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -14,39 +15,44 @@ import jakarta.persistence.JoinTable;
 import jakarta.persistence.ManyToMany;
 import jakarta.persistence.NamedQueries;
 import jakarta.persistence.NamedQuery;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.OneToOne;
 import jakarta.persistence.Table;
 
 @Entity
-//named query
-
-@NamedQueries({ @NamedQuery(name = "Product.findAll", query = "SELECT p FROM Product p") })
-
 @Table(name = "Product")
+@NamedQueries({ @NamedQuery(name = "Product.findAll", query = "SELECT p FROM Product p") })
 public class Product implements Serializable {
-
-	private int productID;
-	private String productName;
-	private double productPrice;
-	private String productInfo;
-	private Farm farm;
-	private Set<Order> orders;
-
-	public Product() {
-
-	}
 
 	@Id
 	@Column(name = "ProductId")
-	public int getProductID() {
-		return productID;
-	}
-
-	public void setProductID(int productID) {
-		this.productID = productID;
-	}
+	private int productId;
 
 	@Column(name = "ProductName")
+	private String productName;
+
+	@Column(name = "ProductPrice")
+	private double productPrice;
+
+	@Column(name = "ProductInfo")
+	private String productInfo;
+
+	@OneToOne(optional = false)
+	@JoinColumn(name = "FarmId", referencedColumnName = "FarmId")
+	private Farm farm;
+
+	@OneToMany(mappedBy = "product", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+	private Set<OrderProduct> orderProducts;
+
+	// Standard getters and setters, equals, and hashCode
+	public int getProductId() {
+		return productId;
+	}
+
+	public void setProductId(int productId) {
+		this.productId = productId;
+	}
+
 	public String getProductName() {
 		return productName;
 	}
@@ -55,7 +61,6 @@ public class Product implements Serializable {
 		this.productName = productName;
 	}
 
-	@Column(name = "ProductPrice")
 	public double getProductPrice() {
 		return productPrice;
 	}
@@ -64,7 +69,6 @@ public class Product implements Serializable {
 		this.productPrice = productPrice;
 	}
 
-	@Column(name = "ProductInfo")
 	public String getProductInfo() {
 		return productInfo;
 	}
@@ -73,8 +77,6 @@ public class Product implements Serializable {
 		this.productInfo = productInfo;
 	}
 
-	@OneToOne(optional = false)
-	@JoinColumn(name = "FarmId", referencedColumnName = "FarmId")
 	public Farm getFarm() {
 		return farm;
 	}
@@ -83,27 +85,26 @@ public class Product implements Serializable {
 		this.farm = farm;
 	}
 
-	@ManyToMany
-	@JoinTable(name = "OrderProduct", joinColumns = @JoinColumn(name = "ProductId", referencedColumnName = "ProductId"), inverseJoinColumns = @JoinColumn(name = "OrderId", referencedColumnName = "OrderId"))
-	public Set<Order> getOrders() {
-		return orders;
+	public Set<OrderProduct> getOrderProducts() {
+		return orderProducts;
 	}
 
-	public void setOrders(Set<Order> orders) {
-		this.orders = orders;
+	public void setOrderProducts(Set<OrderProduct> orderProducts) {
+		this.orderProducts = orderProducts;
 	}
-	
+
 	@Override
-    public boolean equals(Object o) {
-        if (this == o) return true;
-        if (o == null || getClass() != o.getClass()) return false;
-        Product product = (Product) o;
-        return productID == product.productID;
-    }
+	public boolean equals(Object o) {
+		if (this == o)
+			return true;
+		if (o == null || getClass() != o.getClass())
+			return false;
+		Product product = (Product) o;
+		return productId == product.productId;
+	}
 
-    @Override
-    public int hashCode() {
-        return Objects.hash(productID);
-    }
-
+	@Override
+	public int hashCode() {
+		return Objects.hash(productId);
+	}
 }
