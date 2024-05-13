@@ -113,19 +113,27 @@ th, td {
 				<tr>
 					<td><%=entry.getKey().getProductName()%></td>
 					<td><%=entry.getValue()%></td>
-					<td><%=entry.getKey().getProductPrice() * entry.getValue()%>
-						kr</td>
+					<td><%=entry.getKey().getProductPrice() * entry.getValue()%> kr</td>
 					<td><form method="POST" action="TippingSystemServlet">
 							<input type="hidden" name="action" value="remove"> 
 							<input type="hidden" name="productId" value="<%=entry.getKey().getProductID()%>"> 
 							<input type="submit" value="Remove from cart">
 						</form></td>
 				</tr>
+				
 				<%
+				
 				}
+					
 				}
 				%>
-			</table>
+			
+				<tr>
+					<td></td>
+					<td>Total:</td>
+					<td><%=cart.getTotalCost()%> kr</td>
+					</table>	
+			
 		</div>
 
 	</main>
