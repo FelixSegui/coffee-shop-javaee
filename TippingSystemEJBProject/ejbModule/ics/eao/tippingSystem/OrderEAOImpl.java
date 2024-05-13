@@ -31,5 +31,7 @@ public class OrderEAOImpl implements OrderEAOLocal {
 	public List<Order> findAllOrders() {
 		return em.createNamedQuery("Order.findAll", Order.class).getResultList();
 	}
+	
+	
 
 }
