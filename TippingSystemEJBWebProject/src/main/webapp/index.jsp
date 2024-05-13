@@ -111,12 +111,17 @@
                     <td><%= entry.getKey().getProductName() %></td>
                     <td><%= entry.getValue() %></td>
                     <td><%= entry.getKey().getProductPrice() * entry.getValue() %> kr</td>
+                           </form> </td>
                 </tr>
             <% 
                     }
                 }
             %>
-        </table>
+				<tr>
+					<td>Total</td>
+					<td></td>
+					<td><%=cart.getTotalCost()%> kr</td>
+			</table>
     </div>
 
 </main>
