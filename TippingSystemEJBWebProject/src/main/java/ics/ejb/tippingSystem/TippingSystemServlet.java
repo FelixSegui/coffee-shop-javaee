@@ -50,7 +50,7 @@ public class TippingSystemServlet extends HttpServlet {
 		}  else if (action.equalsIgnoreCase("executeOrder")) {
 			  executeOrder(request); }
 			 
-		}
+		
 		// go to checkout from buttom and redirect to checkout.jsp
 			else if (action != null && action.equalsIgnoreCase("checkout")) {
 				 String tipOptionStr = request.getParameter("tip");
@@ -90,7 +90,7 @@ public class TippingSystemServlet extends HttpServlet {
 			cart.removeProduct(product);
 		}
 	}
-	}
+	
 	
 	
 	

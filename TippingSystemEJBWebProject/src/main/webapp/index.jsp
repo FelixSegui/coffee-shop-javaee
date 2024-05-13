@@ -144,43 +144,6 @@ th, td {
 					</tr>
 				</tbody>
 			</table>
-				<tr>
-					<th>Product</th>
-					<th>Quantity</th>
-					<th>Subtotal</th>
-				</tr>
-				<%
-				Cart cart = (Cart) session.getAttribute("cart");
-				if (cart != null) {
-					for (Map.Entry<Product, Integer> entry : cart.getProductsInCart().entrySet()) {
-				%>
-				<tr>
-					<td><%=entry.getKey().getProductName()%></td>
-					<td><%=entry.getValue()%></td>
-					<td><%=entry.getKey().getProductPrice() * entry.getValue()%> kr</td>
-					<td><form method="POST" action="TippingSystemServlet">
-							<input type="hidden" name="action" value="remove"> 
-							<input type="hidden" name="productId" value="<%=entry.getKey().getProductID()%>"> 
-							<input type="submit" value="Remove from cart">
-						</form></td>
-				</tr>
-				
-				<%
-				
-				}
-					
-				}
-				%>
-			
-				<tr>
-					<td></td>
-					<td>Total:</td>
-					<td><%=cart.getTotalCost()%> kr</td>
-					</table>
-			<form method="POST" action="TippingSystemServlet?action=checkout">
-				<input type="hidden" name="action" value="checkout"> <input
-					type="submit" value="Checkout">
-					</form>
 		</div>
 	</main>
 </body>
