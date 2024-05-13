@@ -26,6 +26,19 @@ public class OrderEAOImpl implements OrderEAOLocal {
 	public Order findByOrderId(int orderId) {
 		return em.find(Order.class, orderId);
 	}
+
+	@Override
+	public List<Order> findOrdersByCustomerId(int customerId) {
+	    return em.createQuery("SELECT o FROM Order o WHERE o.customer.customerId = :customerId", Order.class)
+	             .setParameter("customerId", customerId)
+	             .getResultList();
+	}
+	
+	@Override
+	public void updateOrder(Order order) {
+		em.merge(order);
+	}
+
 	
 	@Override
 	public List<Order> findAllOrders() {

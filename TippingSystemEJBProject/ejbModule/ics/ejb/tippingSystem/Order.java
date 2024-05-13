@@ -88,5 +88,14 @@ public class Order implements Serializable {
 	public void setOrderProducts(Set<OrderProduct> orderProducts) {
 		this.orderProducts = orderProducts;
 	}
+	
+	public void distributeTip(double tipAmount) {
+	    this.setTipAmount(tipAmount);
+	    double individualTip = tipAmount / this.orderProducts.size();
+	    for (OrderProduct op : this.orderProducts) {
+	        op.setTipAmount(individualTip);
+	    }
+	}
+
 
 }

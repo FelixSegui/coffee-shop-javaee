@@ -152,6 +152,35 @@ th, td {
                 </tbody>
             </table>
         </div>
+         <h3>Your Orders</h3>
+    <table>
+        <tr>
+            <th>Order ID</th>
+            <th>Date</th>
+            <th>Total</th>
+            <th>Tip</th>
+            <th>Actions</th>
+        </tr>
+        <%
+        List<Order> orders = (List<Order>) request.getAttribute("customerOrders");
+        for (Order order : orders) {
+        %>
+        <tr>
+            <td><%= order.getOrderId() %></td>
+            <td><%= order.getTipAmount() %></td>
+            <td>
+                <form action="TippingSystemServlet" method="POST">
+                    <input type="hidden" name="action" value="addTip">
+                    <input type="hidden" name="orderId" value="<%= order.getOrderId() %>">
+                    <input type="number" name="tipAmount" placeholder="Enter tip amount" min="0" step="any">
+                    <input type="submit" value="Add Tip">
+                </form>
+            </td>
+        </tr>
+        <%
+        }
+        %>
+    </table>
     </main>
 </body>
 </html>
