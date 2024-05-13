@@ -22,11 +22,13 @@ import jakarta.persistence.Table;
 		@NamedQuery(name = "Order.findOrderByCustomerId", query = "SELECT o FROM Order o WHERE o.customer.customerId = :customerId") })
 
 
-@Table(name = "Order")
+@Table(name = "[Order]")
 public class Order implements Serializable {
+	
+	 private static final long serialVersionUID = 1L;
 
 	private int orderId;
-	//private double tipAmount;
+	private double tipAmount;
 	private Reseller reseller;
 	private Customer customer;
 	private Set<Product> products;

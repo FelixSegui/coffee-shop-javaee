@@ -1,6 +1,7 @@
 package ics.ejb.tippingSystem;
 
 import java.io.Serializable;
+import java.util.Objects;
 import java.util.Set;
 
 import jakarta.persistence.Column;
@@ -72,7 +73,7 @@ public class Product implements Serializable {
 		this.productInfo = productInfo;
 	}
 
-	@OneToOne//(optional = false)
+	@OneToOne(optional = false)
 	@JoinColumn(name = "FarmId", referencedColumnName = "FarmId")
 	public Farm getFarm() {
 		return farm;
@@ -91,5 +92,18 @@ public class Product implements Serializable {
 	public void setOrders(Set<Order> orders) {
 		this.orders = orders;
 	}
+	
+	@Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Product product = (Product) o;
+        return productID == product.productID;
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(productID);
+    }
 
 }

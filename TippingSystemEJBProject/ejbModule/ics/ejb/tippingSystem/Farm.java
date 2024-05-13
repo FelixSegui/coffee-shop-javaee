@@ -18,7 +18,7 @@ public class Farm implements Serializable{
 private int farmId;
 private String farmName;
 private String farmAddress;
-//private double totalTip; //string eller boolean?
+private double totalTip; //string eller boolean?
 private Product product;
 
 @Id
@@ -46,7 +46,7 @@ public String getFarmAddress() {
 public void setFarmAddress(String farmAddress) {
 	this.farmAddress = farmAddress;
 }
-/*
+
 @Column(name="TotalTip")
 public double getTotalTip() {
 	return totalTip;
@@ -54,7 +54,7 @@ public double getTotalTip() {
 
 public void setTotalTip(double totalTip) {
 	this.totalTip = totalTip;
-}*/
+}
 
 @OneToOne(mappedBy="farm", fetch=FetchType.EAGER)
 public Product getProduct() {

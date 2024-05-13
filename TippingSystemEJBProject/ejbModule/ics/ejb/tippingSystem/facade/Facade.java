@@ -30,9 +30,6 @@ public class Facade implements FacadeLocal {
 	public Product findByProductId(int ProductId) {
 		return ProductEAO.findByProductId(ProductId);
 	}
-	
-	
-	
 
 	public Customer findByCustomerId(int CustomerId) {
 		return CustomerEAO.findByCustomerId(CustomerId);
