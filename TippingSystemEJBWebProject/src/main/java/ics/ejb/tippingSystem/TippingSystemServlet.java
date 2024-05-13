@@ -43,6 +43,8 @@ public class TippingSystemServlet extends HttpServlet {
 		String action = request.getParameter("action");
 		if (action != null && action.equalsIgnoreCase("add")) {
 			addToCart(request);
+		} else if (action.equalsIgnoreCase("remove")) {
+			removeFromCart(request);
 		}
 		// Redirect to doGet to avoid re-posting data on refresh
 		response.sendRedirect("TippingSystemServlet");
@@ -59,4 +61,14 @@ public class TippingSystemServlet extends HttpServlet {
 		}
 		cart.addProduct(product, quantity);
 	}
+
+	private void removeFromCart(HttpServletRequest request) {
+		int productId = Integer.parseInt(request.getParameter("productId"));
+		Product product = facade.findByProductId(productId); // Ensure this method is implemented to fetch the product
+		Cart cart = (Cart) request.getSession().getAttribute("cart");
+		if (cart != null && product != null) {
+			cart.removeProduct(product);
+		}
+	}
+
 }
