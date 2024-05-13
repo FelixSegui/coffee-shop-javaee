@@ -132,8 +132,11 @@ th, td {
 					<td></td>
 					<td>Total:</td>
 					<td><%=cart.getTotalCost()%> kr</td>
-					</table>	
-			
+					</table>
+			<form method="POST" action="TippingSystemServlet?action=checkout">
+				<input type="hidden" name="action" value="checkout"> <input
+					type="submit" value="Checkout">
+					</form>
 		</div>
 
 	</main>
