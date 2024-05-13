@@ -10,7 +10,6 @@ import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
 
-import java.io.PrintWriter;
 import java.util.HashSet;
 import java.util.List;
 
@@ -47,12 +46,9 @@ public class TippingSystemServlet extends HttpServlet {
 			addToCart(request);
 		} else if (action.equalsIgnoreCase("remove")) {
 			removeFromCart(request);
-		} // else if (action.equalsIgnoreCase("checkout")) {
-			// Implement checkout logic here }
-		else if (action.equalsIgnoreCase("executeOrder")) {
-			executeOrder(request);
-		}
-		// Redirect to doGet to avoid re-posting data on refresh
+		}  else if (action.equalsIgnoreCase("executeOrder")) {
+			  executeOrder(request); }
+			 
 		response.sendRedirect("TippingSystemServlet");
 	}
 
@@ -78,24 +74,30 @@ public class TippingSystemServlet extends HttpServlet {
 	}
 
 	private void executeOrder(HttpServletRequest request) {
-	    HttpSession session = request.getSession();
-	    Cart cart = (Cart) session.getAttribute("cart");
-	    if (cart != null && !cart.isEmpty()) {
-	        Order order = new Order();
-	        // Assuming you have a way to set the customer, perhaps from the session
-	        Customer customer = (Customer) session.getAttribute("customer");
-	        if (customer != null) {
-	            order.setCustomer(customer);
-	        }
-	        // Set other order properties if necessary, e.g., tip amount or reseller
-	        order.setProducts(new HashSet<>(cart.getProductsInCart().keySet()));
-	        order = facade.createOrder(order);  // Assuming you have a method to save the order
-	        if (order != null && order.getOrderId() > 0) {
-	            session.setAttribute("cart", new Cart());  // Clear the cart after the order is placed
-	            request.setAttribute("orderSuccess", "Order placed successfully!");
-	        } else {
-	            request.setAttribute("orderError", "Failed to place the order.");
-	        }
-	    }
+		HttpSession session = request.getSession();
+		Cart cart = (Cart) session.getAttribute("cart");
 
+		if (cart != null && !cart.isEmpty()) {
+			Order order = new Order();
+
+			Customer customer = facade.findByCustomerId(1); // Fetch customer with ID 1
+			Reseller reseller = facade.findByResellerId(1); // Fetch reseller with ID 1
+
+			if (customer != null && reseller != null) {
+				order.setCustomer(customer);
+				order.setReseller(reseller);
+				order.setProducts(new HashSet<>(cart.getProductsInCart().keySet()));
+
+				facade.createOrder(order);
+				session.setAttribute("cart", new Cart());
+				session.setAttribute("orderStatus", "Order placed successfully!");
+
+			} else {
+				session.setAttribute("orderStatus", "Failed to place the order.");
+
+			}
+
+		}
+
+	}
 }

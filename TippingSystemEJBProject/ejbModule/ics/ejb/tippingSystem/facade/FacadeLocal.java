@@ -14,5 +14,6 @@ public Product findByProductId(int ProductId);
 public Customer findByCustomerId(int CustomerId);
 public Reseller findByResellerId(int resellerId);
 public List<Product> findAllProducts();
+public Order createOrder(Order order);
 
 }
