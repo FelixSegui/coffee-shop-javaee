@@ -25,6 +25,7 @@ public class Facade implements FacadeLocal {
 	@EJB
 	private OrderEAOLocal OrderEAO;
 	
+	
 
 	
 	
@@ -44,10 +45,26 @@ public class Facade implements FacadeLocal {
 		return ResellerEAO.findByResellerId(resellerId);
 	}
 	
+	public Order findByOrderId(int orderId) {
+		return OrderEAO.findByOrderId(orderId);
+	}
+	
+	public void updateOrder(Order order) {
+		OrderEAO.updateOrder(order);
+	}
+	
+	
     @Override
     public List<Product> findAllProducts() {
         return ProductEAO.findAllProducts();  // Assuming ProductEAOLocal has this method.
     }
+  
+    @Override
+    public List<Order> findOrdersByCustomerId(int customerId) {
+        return OrderEAO.findOrdersByCustomerId(customerId);
+    }
+
+
     
     @Override
 	public Order createOrder(Order order) {

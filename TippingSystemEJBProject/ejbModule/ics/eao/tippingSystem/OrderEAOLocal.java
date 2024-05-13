@@ -14,6 +14,9 @@ public interface OrderEAOLocal {
 
 	List<Order> findAllOrders();
 	
+	List<Order> findOrdersByCustomerId(int customerId);
+
+	void updateOrder(Order order);
 	
 	
 	

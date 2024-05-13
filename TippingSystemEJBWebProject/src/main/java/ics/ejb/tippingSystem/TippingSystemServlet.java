@@ -1,6 +1,7 @@
 package ics.ejb.tippingSystem;
 
 import jakarta.ejb.EJB;
+import jakarta.persistence.EntityManager;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -15,6 +16,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
+import ics.eao.tippingSystem.OrderEAOImpl;
 import ics.ejb.tippingSystem.facade.FacadeLocal;
 
 @WebServlet("/TippingSystemServlet")
@@ -30,6 +32,9 @@ public class TippingSystemServlet extends HttpServlet {
 		// Always prepare the products and cart for display
 		List<Product> products = facade.findAllProducts();
 		request.setAttribute("products", products);
+		
+		List<Order> orders = facade.findOrdersByCustomerId(1);
+		request.setAttribute("customerOrders", orders);
 
 		Cart cart = (Cart) request.getSession().getAttribute("cart");
 		if (cart == null) {
@@ -39,7 +44,11 @@ public class TippingSystemServlet extends HttpServlet {
 		request.setAttribute("cart", cart);
 
 		request.getRequestDispatcher("/index.jsp").forward(request, response);
-	}
+
+	
+		}
+
+	
 
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
 			throws ServletException, IOException {
@@ -49,27 +58,17 @@ public class TippingSystemServlet extends HttpServlet {
 		} else if (action.equalsIgnoreCase("remove")) {
 			removeFromCart(request);
 
-		}  else if (action.equalsIgnoreCase("executeOrder")) {
-			  executeOrder(request); }
-			 
-		
-		// go to checkout from buttom and redirect to checkout.jsp
-			else if (action != null && action.equalsIgnoreCase("checkout")) {
-				 String tipOptionStr = request.getParameter("tip");
-		        double tip = 0.0;
-		        if (tipOptionStr != null && !tipOptionStr.isEmpty()) {
-		            double tipOption = Double.parseDouble(tipOptionStr) / 100.0;
-		          
-		        }
-		        // Forward the request to checkout.jsp
-				
-		        request.getRequestDispatcher("/checkout.jsp").forward(request, response);
-		        return;
+		} else if (action.equalsIgnoreCase("executeOrder")) {
+			executeOrder(request);
+
+		} else if (action != null && action.equalsIgnoreCase("addTip")) {
+			addTip(request);
 		}
 
 		// Redirect to doGet to avoid re-posting data on refresh
 
 		response.sendRedirect("TippingSystemServlet");
+
 	}
 
 	private void addToCart(HttpServletRequest request) {
@@ -93,43 +92,53 @@ public class TippingSystemServlet extends HttpServlet {
 		}
 	}
 
-
-
 	private void executeOrder(HttpServletRequest request) {
-	    HttpSession session = request.getSession();
-	    Cart cart = (Cart) session.getAttribute("cart");
+		HttpSession session = request.getSession();
+		Cart cart = (Cart) session.getAttribute("cart");
 
-	    if (cart != null && !cart.isEmpty()) {
-	        Order order = new Order();
-	        Customer customer = facade.findByCustomerId(1); // Assuming single customer for simplicity
-	        Reseller reseller = facade.findByResellerId(1); // Assuming single reseller for simplicity
+		if (cart != null && !cart.isEmpty()) {
+			Order order = new Order();
+			Customer customer = facade.findByCustomerId(1); // Assuming single customer for simplicity
+			Reseller reseller = facade.findByResellerId(1); // Assuming single reseller for simplicity
 
-	        if (customer != null && reseller != null) {
-	            order.setCustomer(customer);
-	            order.setReseller(reseller);
+			if (customer != null && reseller != null) {
+				order.setCustomer(customer);
+				order.setReseller(reseller);
 
-	            Set<OrderProduct> orderProducts = new HashSet<>();
-	            for (Map.Entry<Product, Integer> entry : cart.getProductsInCart().entrySet()) {
-	                OrderProduct orderProduct = new OrderProduct();
-	                orderProduct.setProduct(entry.getKey());
-	                orderProduct.setOrder(order);
-	                orderProduct.setQuantity(entry.getValue());
+				Set<OrderProduct> orderProducts = new HashSet<>();
+				for (Map.Entry<Product, Integer> entry : cart.getProductsInCart().entrySet()) {
+					OrderProduct orderProduct = new OrderProduct();
+					orderProduct.setProduct(entry.getKey());
+					orderProduct.setOrder(order);
+					orderProduct.setQuantity(entry.getValue());
 
-	                orderProducts.add(orderProduct);
-	            }
+					orderProducts.add(orderProduct);
+				}
 
-	            order.setOrderProducts(orderProducts);
-	            facade.createOrder(order); // Handle transaction boundaries as needed
+				order.setOrderProducts(orderProducts);
+				facade.createOrder(order); // Handle transaction boundaries as needed
 
-	            session.setAttribute("cart", new Cart());
-	            session.setAttribute("orderStatus", "Order placed successfully!");
-	        } else {
-	            session.setAttribute("orderStatus", "Failed to place the order due to missing customer or reseller.");
-	        }
-	    } else {
-	        session.setAttribute("orderStatus", "Cart is empty.");
-	    }
+				session.setAttribute("cart", new Cart());
+				session.setAttribute("orderStatus", "Order placed successfully!");
+			} else {
+				session.setAttribute("orderStatus", "Failed to place the order due to missing customer or reseller.");
+			}
+		} else {
+			session.setAttribute("orderStatus", "Cart is empty.");
+		}
+	}
+
+	private void addTip(HttpServletRequest request) {
+		int orderId = Integer.parseInt(request.getParameter("orderId"));
+		double tipAmount = Double.parseDouble(request.getParameter("tipAmount"));
+		Order order = facade.findByOrderId(orderId);
+		if (order != null) {
+			order.distributeTip(tipAmount);
+			facade.updateOrder(order); // Make sure to handle transaction and persistence context properly
+			request.getSession().setAttribute("tipStatus", "Tip added successfully!");
+		} else {
+			request.getSession().setAttribute("tipStatus", "Order not found.");
+		}
 	}
 
 }
-
