@@ -46,9 +46,27 @@ public class TippingSystemServlet extends HttpServlet {
 			addToCart(request);
 		} else if (action.equalsIgnoreCase("remove")) {
 			removeFromCart(request);
+
 		}  else if (action.equalsIgnoreCase("executeOrder")) {
 			  executeOrder(request); }
 			 
+		}
+		// go to checkout from buttom and redirect to checkout.jsp
+			else if (action != null && action.equalsIgnoreCase("checkout")) {
+				 String tipOptionStr = request.getParameter("tip");
+		        double tip = 0.0;
+		        if (tipOptionStr != null && !tipOptionStr.isEmpty()) {
+		            double tipOption = Double.parseDouble(tipOptionStr) / 100.0;
+		          
+		        }
+		        // Forward the request to checkout.jsp
+				
+		        request.getRequestDispatcher("/checkout.jsp").forward(request, response);
+		        return;
+		}
+
+		// Redirect to doGet to avoid re-posting data on refresh
+
 		response.sendRedirect("TippingSystemServlet");
 	}
 
@@ -72,6 +90,12 @@ public class TippingSystemServlet extends HttpServlet {
 			cart.removeProduct(product);
 		}
 	}
+	}
+	
+	
+	
+
+
 
 	private void executeOrder(HttpServletRequest request) {
 		HttpSession session = request.getSession();
@@ -101,3 +125,4 @@ public class TippingSystemServlet extends HttpServlet {
 
 	}
 }
+
