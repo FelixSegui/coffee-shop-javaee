@@ -3,6 +3,7 @@ package ics.ejb.tippingSystem;
 import java.io.Serializable;
 import java.util.Set;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -15,6 +16,7 @@ import jakarta.persistence.ManyToMany;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.NamedQueries;
 import jakarta.persistence.NamedQuery;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
 
 @Entity
@@ -23,25 +25,30 @@ import jakarta.persistence.Table;
 		@NamedQuery(name = "Order.findOrderById", query = "SELECT o FROM Order o WHERE o.orderId = :orderId"),
 		@NamedQuery(name = "Order.findOrderByCustomerId", query = "SELECT o FROM Order o WHERE o.customer.customerId = :customerId") })
 
-
 @Table(name = "[Order]")
 public class Order implements Serializable {
-	
-	 private static final long serialVersionUID = 1L;
 
-	private int orderId;
-	private double tipAmount;
-	private Reseller reseller;
-	private Customer customer;
-	private Set<Product> products;
-
-	public Order() {
-
-	}
+	private static final long serialVersionUID = 1L;
 
 	@Id
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Column(name = "OrderId")
+	private int orderId;
+
+	@Column(name = "TipAmount")
+	private double tipAmount;
+
+	@ManyToOne(fetch = FetchType.EAGER, optional = false)
+	@JoinColumn(name = "CustomerId", referencedColumnName = "CustomerId")
+	private Customer customer;
+
+	@ManyToOne(fetch = FetchType.EAGER)
+	@JoinColumn(name = "ResellerId", referencedColumnName = "ResellerId", foreignKey = @ForeignKey(name = "Fk_Order_Reseller_ResellerId"))
+	private Reseller reseller;
+
+	@OneToMany(mappedBy = "order", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+	private Set<OrderProduct> orderProducts;
+
 	public int getOrderId() {
 		return orderId;
 	}
@@ -50,9 +57,13 @@ public class Order implements Serializable {
 		this.orderId = orderId;
 	}
 
+	public double getTipAmount() {
+		return tipAmount;
+	}
 
-	@ManyToOne(fetch = FetchType.EAGER, optional = false)
-	@JoinColumn(name = "CustomerId", referencedColumnName = "CustomerId")
+	public void setTipAmount(double tipAmount) {
+		this.tipAmount = tipAmount;
+	}
 
 	public Customer getCustomer() {
 		return customer;
@@ -62,8 +73,6 @@ public class Order implements Serializable {
 		this.customer = customer;
 	}
 
-	@ManyToOne(fetch = FetchType.EAGER)
-	@JoinColumn(name = "ResellerId", referencedColumnName = "ResellerId", foreignKey = @ForeignKey(name = "Fk_Order_Reseller_ResellerId"))
 	public Reseller getReseller() {
 		return reseller;
 	}
@@ -72,26 +81,12 @@ public class Order implements Serializable {
 		this.reseller = reseller;
 	}
 
-
-	@Column(name = "TipAmount")
-	public double getTipAmount() {
-		return tipAmount;
+	public Set<OrderProduct> getOrderProducts() {
+		return orderProducts;
 	}
 
-	public void setTipAmount(double tipAmount) {
-		this.tipAmount = tipAmount;
-
-	}
-
-	
-	@ManyToMany(mappedBy="orders", fetch=FetchType.EAGER)
-
-	public Set<Product> getProducts() {
-		return products;
-	}
-
-	public void setProducts(Set<Product> products) {
-		this.products = products;
+	public void setOrderProducts(Set<OrderProduct> orderProducts) {
+		this.orderProducts = orderProducts;
 	}
 
 }

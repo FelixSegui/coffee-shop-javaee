@@ -12,6 +12,8 @@ import java.io.IOException;
 
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
+import java.util.Set;
 
 import ics.ejb.tippingSystem.facade.FacadeLocal;
 
@@ -90,39 +92,44 @@ public class TippingSystemServlet extends HttpServlet {
 			cart.removeProduct(product);
 		}
 	}
-	
-	
-	
-	
 
 
 
 	private void executeOrder(HttpServletRequest request) {
-		HttpSession session = request.getSession();
-		Cart cart = (Cart) session.getAttribute("cart");
+	    HttpSession session = request.getSession();
+	    Cart cart = (Cart) session.getAttribute("cart");
 
-		if (cart != null && !cart.isEmpty()) {
-			Order order = new Order();
+	    if (cart != null && !cart.isEmpty()) {
+	        Order order = new Order();
+	        Customer customer = facade.findByCustomerId(1); // Assuming single customer for simplicity
+	        Reseller reseller = facade.findByResellerId(1); // Assuming single reseller for simplicity
 
-			Customer customer = facade.findByCustomerId(1); // Fetch customer with ID 1
-			Reseller reseller = facade.findByResellerId(1); // Fetch reseller with ID 1
+	        if (customer != null && reseller != null) {
+	            order.setCustomer(customer);
+	            order.setReseller(reseller);
 
-			if (customer != null && reseller != null) {
-				order.setCustomer(customer);
-				order.setReseller(reseller);
-				order.setProducts(new HashSet<>(cart.getProductsInCart().keySet()));
+	            Set<OrderProduct> orderProducts = new HashSet<>();
+	            for (Map.Entry<Product, Integer> entry : cart.getProductsInCart().entrySet()) {
+	                OrderProduct orderProduct = new OrderProduct();
+	                orderProduct.setProduct(entry.getKey());
+	                orderProduct.setOrder(order);
+	                orderProduct.setQuantity(entry.getValue());
 
-				facade.createOrder(order);
-				session.setAttribute("cart", new Cart());
-				session.setAttribute("orderStatus", "Order placed successfully!");
+	                orderProducts.add(orderProduct);
+	            }
 
-			} else {
-				session.setAttribute("orderStatus", "Failed to place the order.");
+	            order.setOrderProducts(orderProducts);
+	            facade.createOrder(order); // Handle transaction boundaries as needed
 
-			}
-
-		}
-
+	            session.setAttribute("cart", new Cart());
+	            session.setAttribute("orderStatus", "Order placed successfully!");
+	        } else {
+	            session.setAttribute("orderStatus", "Failed to place the order due to missing customer or reseller.");
+	        }
+	    } else {
+	        session.setAttribute("orderStatus", "Cart is empty.");
+	    }
 	}
+
 }
 
