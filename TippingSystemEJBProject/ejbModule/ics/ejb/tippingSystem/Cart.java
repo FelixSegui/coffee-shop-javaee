@@ -18,9 +18,7 @@ public class Cart {
     public void setProductQuantity(Product product, int quantity) {
         if (quantity > 0) {
             products.put(product, quantity);
-        } else {
-            removeProduct(product);
-        }
+        } 
     }
 
     public int getProductQuantity(Product product) {
