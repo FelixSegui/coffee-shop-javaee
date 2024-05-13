@@ -29,36 +29,32 @@ body {
 	display: flex;
 	justify-content: space-between;
 }
-
 .container {
 	display: flex;
 	width: 100%;
 }
-
 .product-list, .cart {
 	flex: 1;
 	padding: 10px;
 	box-sizing: border-box;
 }
-
 table {
 	width: 100%;
 	border-collapse: collapse;
 }
-
 th, td {
 	padding: 8px;
 	text-align: left;
 	border-bottom: 1px solid #ddd;
 }
 </style>
-
 </head>
 <body>
 	<header>
 		<nav>
 			<h1>Coffee Order</h1>
-			<a href="#checkout">Checkout</a> <a href="#info">About</a>
+			<a href="#checkout">Checkout</a>
+			<a href="#info">About</a>
 		</nav>
 	</header>
 	<main class="container">
@@ -83,15 +79,17 @@ th, td {
 						<td><%=product.getProductName()%></td>
 						<td><%=product.getProductInfo()%></td>
 						<td><%=product.getProductPrice()%> kr</td>
-						<td><form method="POST"
-								action="TippingSystemServlet?action=add&productId=<%=product.getProductID()%>">
-								<input type="number" name="quantity" value="1" min="1"
-									style="width: 50px;"> <input type="submit"
-									value="Add to Cart">
-							</form></td>
+						<td>
+							<form method="POST" action="TippingSystemServlet">
+								<input type="hidden" name="action" value="add">
+								<input type="hidden" name="productId" value="<%=product.getProductID()%>">
+								<input type="number" name="quantity" value="1" min="1" style="width: 50px;">
+								<input type="submit" value="Add to Cart">
+							</form>
+						</td>
 					</tr>
 					<%
-					}
+						}
 					}
 					%>
 				</tbody>
@@ -100,6 +98,52 @@ th, td {
 		<div class="cart">
 			<h2>Your Cart</h2>
 			<table>
+
+				<thead>
+					<tr>
+						<th>Product</th>
+						<th>Quantity</th>
+						<th>Subtotal</th>
+						<th>Action</th>
+					</tr>
+				</thead>
+				<tbody>
+					<%
+					Cart cart = (Cart) session.getAttribute("cart");
+					if (cart != null && !cart.getProductsInCart().isEmpty()) {
+						for (Map.Entry<Product, Integer> entry : cart.getProductsInCart().entrySet()) {
+					%>
+					<tr>
+						<td><%=entry.getKey().getProductName()%></td>
+						<td><%=entry.getValue()%></td>
+						<td><%=entry.getKey().getProductPrice() * entry.getValue()%> kr</td>
+						<td>
+							<form method="POST" action="TippingSystemServlet">
+								<input type="hidden" name="action" value="remove">
+								<input type="hidden" name="productId" value="<%=entry.getKey().getProductID()%>">
+								<input type="submit" value="Remove from cart">
+							</form>
+						</td>
+					</tr>
+					<%
+						}
+					}
+					%>
+					<tr>
+						<td></td>
+						<td>Total:</td>
+						<td><%=cart.getTotalCost()%> kr</td>
+					</tr>
+					<tr>
+						<td colspan="4" style="text-align:right;">
+							<form method="POST" action="TippingSystemServlet">
+								<input type="hidden" name="action" value="executeOrder">
+								<input type="submit" value="Place Order">
+							</form>
+						</td>
+					</tr>
+				</tbody>
+			</table>
 				<tr>
 					<th>Product</th>
 					<th>Quantity</th>
@@ -138,8 +182,6 @@ th, td {
 					type="submit" value="Checkout">
 					</form>
 		</div>
-
 	</main>
-
 </body>
 </html>
