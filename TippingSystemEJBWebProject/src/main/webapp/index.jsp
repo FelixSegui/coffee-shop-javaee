@@ -134,7 +134,7 @@ th, td {
                     </tr>
                     <tr>
                         <td colspan="4" style="text-align:right;">
-                            <form method="POST" action="TippingSystemServlet">
+                            <form method="POST" action="checkout.jsp">
                                 <input type="hidden" name="action" value="executeOrder">
                                 <input type="submit" value="Place Order">
                             </form>
@@ -152,8 +152,11 @@ th, td {
                 </tbody>
             </table>
         </div>
-         <h3>Your Orders</h3>
+        
+        <div class="order-history">
+         <h2>Order History</h2>
     <table>
+        <thead>
         <tr>
             <th>Order ID</th>
             <th>Date</th>
@@ -161,6 +164,8 @@ th, td {
             <th>Tip</th>
             <th>Actions</th>
         </tr>
+        </thead>
+        <tbody>
         <%
         List<Order> orders = (List<Order>) request.getAttribute("customerOrders");
         for (Order order : orders) {
