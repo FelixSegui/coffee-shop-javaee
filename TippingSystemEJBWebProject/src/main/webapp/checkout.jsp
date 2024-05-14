@@ -52,61 +52,80 @@ th, td {
 	border-bottom: 1px solid #ddd;
 }
 
+    
+
+    .tip-section {
+        /* Display the tip section as a block element */
+        display: flex;
+        flex-direction: column;
+        /* Add some margin to separate it from the cart */
+        margin-top: 20px; /* Adjust as needed */
+    }
+
+    .total-section {
+        /* Ensure the total section takes up the full width */
+        width: 100%;
+        /* Display the total section as a block element */
+        display: block;
+        /* Add some margin to separate it from the cart and tip section */
+        margin-top: 20px; /* Adjust as needed */
+        /* Make the total text bold */
+        font-weight: bold;
+    }
+
 
 </style>
 </head>
 <body>
 
 <div class="cart">
-			<h2>Your Cart</h2>
-			<table>
-				<tr>
-					<th>Product</th>
-					<th>Quantity</th>
-					<th>Subtotal</th>
-				</tr>
-				<%
-				Cart cart = (Cart) session.getAttribute("cart");
-				if (cart != null) {
-					for (Map.Entry<Product, Integer> entry : cart.getProductsInCart().entrySet()) {
-				%>
-				<tr>
-					<td><%=entry.getKey().getProductName()%></td>
-					<td><%=entry.getValue()%></td>
-					<td><%=entry.getKey().getProductPrice() * entry.getValue()%> kr</td>
-					<td><form method="POST" action="TippingSystemServlet">
-							<input type="hidden" name="action" value="remove"> 
-							<input type="hidden" name="productId" value="<%=entry.getKey().getProductID()%>"> 
-							<input type="submit" value="Remove from cart">
-						</form></td>
-				</tr>
-				
-				<%
-				
-				}
-					
-				}
-				%>
-			
-				<tr>
-					<td></td>
-					<td>Total:</td>
-					<td><%=cart.getTotalCost()%> kr</td>
-					</table>
-
-			
-			
-			<form method="POST" action="TippingSystemServlet?action=checkout">
-   
-    <label for="tip">Add Tip:</label>
-   <input type="radio" id="tip-10" name="tip" value="10">
-    <label for="tip-10">10%</label>
-    <input type="radio" id="tip-20" name="tip" value="20">
-    <label for="tip-20">20%</label>
-    <input type="radio" id="tip-none" name="tip" value="0" checked>
-    <label for="tip-none">No Tip</label>
-
-</form>
+    <h2>Your Cart</h2>
+    <table>
+        <tr>
+            <th>Product</th>
+            <th>Quantity</th>
+            <th>Subtotal</th>
+            <th>Action</th>
+        </tr>
+        <% 
+        Cart cart = (Cart) session.getAttribute("cart");
+        if (cart != null) {
+            for (Map.Entry<Product, Integer> entry : cart.getProductsInCart().entrySet()) {
+        %>
+        <tr>
+            <td><%= entry.getKey().getProductName() %></td>
+            <td><%= entry.getValue() %></td>
+            <td><%= entry.getKey().getProductPrice() * entry.getValue() %> kr</td>
+            <td>
+                <form method="POST" action="TippingSystemServlet">
+                    <input type="hidden" name="action" value="remove"> 
+                    <input type="hidden" name="productId" value="<%= entry.getKey().getProductId() %>"> 
+                    <input type="submit" value="Remove from cart">
+                </form>
+            </td>
+        </tr>
+        <% 
+            }
+        }
+        %>
+    </table>
 </div>
+
+<div class="tip-section">
+    <form method="POST" action="TippingSystemServlet">
+        <input type="hidden" name="action" value="addTip">
+        <input type="number" name="tipAmount" placeholder="Enter tip amount" min="0" step="any">
+        <input type="submit" value="Add Tip">
+    </form>
+</div>
+
+<div class="total-section">
+    <strong>Total: <%= cart.getTotalCost() %> kr</strong>
+</div>
+
+<form method="POST" action="TippingSystemServlet?action=checkout">
+    <!-- Your form content goes here -->
+</form>
+
 </body>
 </html>
