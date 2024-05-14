@@ -21,6 +21,13 @@
 <!DOCTYPE html>
 <html>
 <head>
+<link rel="stylesheet" type="text/css" href="css/RestClientWeatherCss.css">
+<script src="${pageContext.request.contextPath}webapp/js/RestClientWeather.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script
+
+src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js">
+</script>
 <meta charset="UTF-8">
 <title>Coffee Order</title>
 <style>
@@ -117,6 +124,31 @@ form input[type=number] {
     width: 60px;
     margin-right: 10px;
 }
+  aside {
+            margin-left: 20px; /* Adjust margin as needed */
+            width: 300px; /* Adjust width as needed */
+            position: fixed; /* Keep it fixed on the left side */
+            top: 80px; /* Adjust top position to avoid overlapping with header */
+        }
+
+        #asideTable {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white; /* Ensure background is white */
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+
+        #asideTable th, #asideTable td {
+            padding: 8px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        #asideTable th {
+            background-color: #0077b6;
+            color: white;
+        }
 </style>
 </head>
 <body>
@@ -127,6 +159,28 @@ form input[type=number] {
             <a href="#info">About</a>
         </nav>
     </header>
+    <aside>
+<table id="asideTable">
+<tr>
+<th><span id="city"></span></th>
+<th><span></span></th>
+<th><span></span></th>
+<th><span id="ipNbr"></span></th>
+</tr>
+<tr>
+<td><span id="degree"></span></td>
+<td><span id="weather"></span></td>
+<td><span></span></td>
+<td><span></span></td>
+</tr>
+<tr>
+<td colspan="4"><span id="sunrise"></span></td>
+</tr>
+<tr>
+<td colspan="4"><span id="sunset"></span></td>
+</tr>
+</table>
+</aside>
     <main class="container">
         <div class="product-list">
             <h2>New Coffee Order</h2>
@@ -262,3 +316,50 @@ form input[type=number] {
     </main>
 </body>
 </html>
+<script>
+$(document).ready(function(){
+getLocation();
+});//End ready function
+function getLocation() {
+if (navigator.geolocation) {
+navigator.geolocation.getCurrentPosition(showPosition);} else {
+alert("Geolocation is not supported by this browser.");
+}
+}
+function showPosition(position) {
+var lat = position.coords.latitude;
+var long = position.coords.longitude;
+//alert("latx: " + lat + " long: " + long);
+ParseJsonFile(position);
+}
+function ParseJsonFile(position) {
+var lat = position.coords.latitude;
+var long = position.coords.longitude;
+//alert("lat: " + lat + " long: " + long);
+$.ajax({
+method: "GET",
+url:
+"https://api.openweathermap.org/data/2.5/weather?lat="+lat+"&lon="+long+"&units=metric"+ "&APPID=YOUR_OPENWEATHERMAP_API_KEY",
+error: ajaxWeatherReturn_Error,
+success: ajaxWeatherReturn_Success
+})
+function ajaxWeatherReturn_Success(result, status, xhr) {
+var sunrise = result.sys.sunrise;
+var sunset = result.sys.sunset;
+var sunriseDate = new Date(sunrise*1000);
+var timeStrSunrise = sunriseDate.toLocaleTimeString();
+var sunsetDate = new Date(sunset*1000);
+var timeStrSunset = sunsetDate.toLocaleTimeString();
+var city = result.name;
+$("#city").text(city);
+$("#sunrise").text("Sunrise: "+timeStrSunrise);
+$("#sunset").text("Sunset: "+timeStrSunset);
+$("#weather").text(result.weather[0].main);
+$("#degree").text(result.main.temp+" \u2103");
+}//ajaxWeatherReturn_Success
+function ajaxWeatherReturn_Error(result, status, xhr) {
+alert("Error i OpenWeaterMap Ajax");
+console.log("Ajax-find movie: "+status);
+}
+}//ParseJsonFile
+</script>
