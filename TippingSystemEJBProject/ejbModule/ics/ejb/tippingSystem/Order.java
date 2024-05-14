@@ -46,7 +46,7 @@ public class Order implements Serializable {
 	@JoinColumn(name = "ResellerId", referencedColumnName = "ResellerId", foreignKey = @ForeignKey(name = "Fk_Order_Reseller_ResellerId"))
 	private Reseller reseller;
 
-	@OneToMany(mappedBy = "order", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+	@OneToMany(mappedBy = "order", fetch = FetchType.EAGER, cascade = CascadeType.ALL)
 	private Set<OrderProduct> orderProducts;
 
 	public int getOrderId() {
