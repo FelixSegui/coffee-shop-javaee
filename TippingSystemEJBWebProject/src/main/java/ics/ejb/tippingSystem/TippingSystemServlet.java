@@ -111,6 +111,7 @@ public class TippingSystemServlet extends HttpServlet {
 					orderProduct.setProduct(entry.getKey());
 					orderProduct.setOrder(order);
 					orderProduct.setQuantity(entry.getValue());
+					orderProduct.setTipAmount(0.0);
 
 					orderProducts.add(orderProduct);
 				}

@@ -1,4 +1,3 @@
-
 <%@ page language="java" contentType="text/html; charset=UTF-8"
 	pageEncoding="UTF-8"%>
 <%@ page import="java.util.List"%>
@@ -26,26 +25,97 @@
 <title>Coffee Order</title>
 <style>
 body {
-    display: flex;
-    justify-content: space-between;
+    font-family: 'Arial', sans-serif;
+    background-color: #f4f4f9;
+    margin: 0;
+    padding: 20px;
+    color: #333;
 }
+
+header {
+    background: #005f73;
+    color: #fff;
+    padding: 10px 20px;
+    text-align: center;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    margin: 0 10px;
+}
+
 .container {
     display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 20px;
+    position: relative;
+}
+
+.product-list, .cart, .order-history {
+    background: white;
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    margin: 10px 0;
     width: 100%;
 }
-.product-list, .cart {
-    flex: 1;
-    padding: 10px;
-    box-sizing: border-box;
+
+.product-list {
+    margin-top: 60px; /* Add some top margin to avoid overlap */
 }
+
+.cart {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    width: 300px;
+}
+
 table {
     width: 100%;
     border-collapse: collapse;
 }
+
 th, td {
     padding: 8px;
     text-align: left;
     border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: #0077b6;
+    color: white;
+}
+
+input[type=number], input[type=submit] {
+    padding: 8px;
+    margin-top: 5px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+input[type=submit] {
+    background-color: #00b4d8;
+    color: white;
+    cursor: pointer;
+    border: none;
+}
+
+input[type=submit]:hover {
+    background-color: #0077b6;
+}
+
+form {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+form input[type=number] {
+    width: 60px;
+    margin-right: 10px;
 }
 </style>
 </head>
@@ -85,6 +155,43 @@ th, td {
                                 <input type="hidden" name="productId" value="<%=product.getProductId()%>">
                                 <input type="number" name="quantity" value="1" min="1" style="width: 50px;">
                                 <input type="submit" value="Add to Cart">
+                            </form>
+                        </td>
+                    </tr>
+                    <%
+                        }
+                    }
+                    %>
+                </tbody>
+            </table>
+        </div>
+        <div class="order-history">
+            <h2>Order History</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order ID</th>
+                        <th>Date</th>
+                        <th>Total</th>
+                        <th>Tip</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <%
+                    List<Order> orders = (List<Order>) request.getAttribute("customerOrders");
+                    if (orders != null) {
+                        for (Order order : orders) {
+                    %>
+                    <tr>
+                        <td><%= order.getOrderId() %></td>
+                        <td><%= order.getTipAmount() %></td>
+                        <td>
+                            <form action="TippingSystemServlet" method="POST">
+                                <input type="hidden" name="action" value="addTip">
+                                <input type="hidden" name="orderId" value="<%= order.getOrderId() %>">
+                                <input type="number" name="tipAmount" placeholder="Enter tip amount" min="0" step="any">
+                                <input type="submit" value="Add Tip">
                             </form>
                         </td>
                     </tr>
@@ -152,40 +259,6 @@ th, td {
                 </tbody>
             </table>
         </div>
-        
-        <div class="order-history">
-         <h2>Order History</h2>
-    <table>
-        <thead>
-        <tr>
-            <th>Order ID</th>
-            <th>Date</th>
-            <th>Total</th>
-            <th>Tip</th>
-            <th>Actions</th>
-        </tr>
-        </thead>
-        <tbody>
-        <%
-        List<Order> orders = (List<Order>) request.getAttribute("customerOrders");
-        for (Order order : orders) {
-        %>
-        <tr>
-            <td><%= order.getOrderId() %></td>
-            <td><%= order.getTipAmount() %></td>
-            <td>
-                <form action="TippingSystemServlet" method="POST">
-                    <input type="hidden" name="action" value="addTip">
-                    <input type="hidden" name="orderId" value="<%= order.getOrderId() %>">
-                    <input type="number" name="tipAmount" placeholder="Enter tip amount" min="0" step="any">
-                    <input type="submit" value="Add Tip">
-                </form>
-            </td>
-        </tr>
-        <%
-        }
-        %>
-    </table>
     </main>
 </body>
 </html>

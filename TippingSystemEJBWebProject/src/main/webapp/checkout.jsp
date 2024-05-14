@@ -25,56 +25,34 @@
 <meta charset="ISO-8859-1">
 <title>Coffee Order</title>
 <style>
-body {
-	display: flex;
-	justify-content: space-between;
+/* Continue using the main styles from the ordering page */
+.tip-section, .total-section {
+    background: white;
+    padding: 20px;
+    margin-top: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    border-radius: 8px;
 }
 
-.container {
-	display: flex;
-	width: 100%;
+.tip-section form, .total-section strong {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 10px 0;
 }
 
-.product-list, .cart {
-	flex: 1;
-	padding: 10px;
-	box-sizing: border-box;
+.tip-section input[type=number] {
+    flex-grow: 1;
+    margin-right: 10px;
 }
 
-table {
-	width: 100%;
-	border-collapse: collapse;
+.total-section {
+    font-size: 1.2em;
+    font-weight: bold;
 }
-
-th, td {
-	padding: 8px;
-	text-align: left;
-	border-bottom: 1px solid #ddd;
-}
-
-    
-
-    .tip-section {
-        /* Display the tip section as a block element */
-        display: flex;
-        flex-direction: column;
-        /* Add some margin to separate it from the cart */
-        margin-top: 20px; /* Adjust as needed */
-    }
-
-    .total-section {
-        /* Ensure the total section takes up the full width */
-        width: 100%;
-        /* Display the total section as a block element */
-        display: block;
-        /* Add some margin to separate it from the cart and tip section */
-        margin-top: 20px; /* Adjust as needed */
-        /* Make the total text bold */
-        font-weight: bold;
-    }
-
-
 </style>
+
+
 </head>
 <body>
 
