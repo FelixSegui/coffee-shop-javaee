@@ -243,7 +243,7 @@ form input[type=number] {
                         <td colspan="4" style="text-align:right;">
                             <form method="POST" action="checkout.jsp">
                                 <input type="hidden" name="action" value="executeOrder">
-                                <input type="submit" value="Place Order">
+                                <input type="submit" value="Proceed to checkout">
                             </form>
                         </td>
                     </tr>
