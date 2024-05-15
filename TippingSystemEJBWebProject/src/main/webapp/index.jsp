@@ -39,17 +39,24 @@ body {
     color: #333;
 }
 
-header {
-    background: #005f73;
-    color: #fff;
-    padding: 10px 20px;
-    text-align: center;
+header h1 {
+    margin: 50px;
+    flex-grow: 1;    
+}
+
+nav {
+    display: flex;
+    gap: 10px;
 }
 
 nav a {
     color: #fff;
     text-decoration: none;
-    margin: 0 10px;
+    padding: 5px 10px;
+    background-color: #0077b6;
+    border-radius: 4px;
+    font-size: 14px;
+
 }
 
 .container {
@@ -153,12 +160,13 @@ form input[type=number] {
 </head>
 <body>
     <header>
-        <nav>
-            <h1>Coffee Order</h1>
-            <a href="#checkout">Checkout</a>
-            <a href="#info">About</a>
-            <a href="orderHistory.jsp">Order History</a>
-        </nav>
+        <h1>Coffee Order</h1>
+    
+<nav>
+    <a href="TippingSystemServlet?destination=info">About</a>
+    <a href="TippingSystemServlet?destination=orderHistory">Order History</a>
+</nav>
+
     </header>
     <aside>
 <table id="asideTable">
@@ -261,7 +269,6 @@ form input[type=number] {
                     <tr>
                         <td colspan="4" style="text-align:right;">
                             <form method="POST" action="checkout.jsp">
-                                <input type="hidden" name="action" value="executeOrder">
                                 <input type="submit" value="Proceed to checkout">
                             </form>
                         </td>

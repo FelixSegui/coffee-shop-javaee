@@ -96,6 +96,17 @@ public class Order implements Serializable {
 	        op.setTipAmount(individualTip);
 	    }
 	}
+	
+	public double getTotalCost() {
+	    double totalCost = 0;
+	    if (orderProducts != null) {
+	        for (OrderProduct op : orderProducts) {
+	            totalCost += op.getProduct().getProductPrice() * op.getQuantity();
+	        }
+	    }
+	    return totalCost;
+	}
+
 
 
 }

@@ -27,49 +27,72 @@ public class TippingSystemServlet extends HttpServlet {
 	FacadeLocal facade;
 
 	protected void doGet(HttpServletRequest request, HttpServletResponse response)
-			throws ServletException, IOException {
+		    throws ServletException, IOException {
+		    
+		    List<Product> products = facade.findAllProducts();
+		    request.setAttribute("products", products);
+		    
+		    List<Order> orders = facade.findOrdersByCustomerId(1);
+		    if (orders == null) {
+		        orders = facade.findOrdersByCustomerId(1);
+		        request.getSession().setAttribute("customerOrders", orders);
+		    }
+		    request.setAttribute("customerOrders", orders);
+		    
+		    List<Farm> farms = facade.findAllFarms();
+		    request.setAttribute("farms", farms);
+		    if (farms != null) {
+	            for (Farm farm : farms) {
+	                if (farm.getProduct() != null) {
+	                    double totalTips = farm.getProduct().getOrderProducts().stream()
+	                                            .mapToDouble(OrderProduct::getTipAmount)
+	                                            .sum();
+	                    farm.setTotalTip(totalTips); // Assuming you have a setter for this purpose
+	                }
+	            }
+	        }
+	        request.setAttribute("farms", farms);
 
-		// Always prepare the products and cart for display
-		List<Product> products = facade.findAllProducts();
-		request.setAttribute("products", products);
-		
-		List<Order> orders = facade.findOrdersByCustomerId(1);
-		request.setAttribute("customerOrders", orders);
 
-		Cart cart = (Cart) request.getSession().getAttribute("cart");
-		if (cart == null) {
-			cart = new Cart();
-			request.getSession().setAttribute("cart", cart);
+		    Cart cart = (Cart) request.getSession().getAttribute("cart");
+		    if (cart == null) {
+		        cart = new Cart();
+		        request.getSession().setAttribute("cart", cart);
+		    }
+		    request.setAttribute("cart", cart);
+
+		    String destination = request.getParameter("destination");
+		    if ("orderHistory".equals(destination)) {
+		        request.getRequestDispatcher("/orderHistory.jsp").forward(request, response);
+		    } else {
+		        request.getRequestDispatcher("/index.jsp").forward(request, response);
+		    }
 		}
-		request.setAttribute("cart", cart);
 
-		request.getRequestDispatcher("/index.jsp").forward(request, response);
-
-	
-		}
 
 	
 
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)
-			throws ServletException, IOException {
-		String action = request.getParameter("action");
-		if (action != null && action.equalsIgnoreCase("add")) {
-			addToCart(request);
-		} else if (action.equalsIgnoreCase("remove")) {
-			removeFromCart(request);
+		    throws ServletException, IOException {
+		    String action = request.getParameter("action");
+		    if (action != null && action.equalsIgnoreCase("add")) {
+		        addToCart(request);
+		    } else if (action.equalsIgnoreCase("remove")) {
+		        removeFromCart(request);
+		    } else if (action.equalsIgnoreCase("executeOrder")) {
+		        executeOrder(request);
+		    } else if (action != null && action.equalsIgnoreCase("addTip")) {
+		        addTip(request);
+		    }
 
-		} else if (action.equalsIgnoreCase("executeOrder")) {
-			executeOrder(request);
+		    // Fetch orders and set them in the session before redirecting
+		    List<Order> orders = facade.findOrdersByCustomerId(1);
+		    request.getSession().setAttribute("customerOrders", orders);
 
-		} else if (action != null && action.equalsIgnoreCase("addTip")) {
-			addTip(request);
+		    // Redirect to doGet to avoid re-posting data on refresh
+		    response.sendRedirect("TippingSystemServlet");
 		}
 
-		// Redirect to doGet to avoid re-posting data on refresh
-
-		response.sendRedirect("TippingSystemServlet");
-
-	}
 
 	private void addToCart(HttpServletRequest request) {
 		int productId = Integer.parseInt(request.getParameter("productId"));

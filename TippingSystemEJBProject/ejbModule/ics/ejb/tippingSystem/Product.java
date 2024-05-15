@@ -92,6 +92,12 @@ public class Product implements Serializable {
 	public void setOrderProducts(Set<OrderProduct> orderProducts) {
 		this.orderProducts = orderProducts;
 	}
+	
+    public double calculateTotalTips() {
+        return this.orderProducts.stream()
+                .mapToDouble(OrderProduct::getTipAmount)
+                .sum();
+    }
 
 	@Override
 	public boolean equals(Object o) {
