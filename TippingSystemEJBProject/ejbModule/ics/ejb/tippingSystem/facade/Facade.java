@@ -1,11 +1,13 @@
 package ics.ejb.tippingSystem.facade;
 
 import ics.ejb.tippingSystem.Customer;
+import ics.ejb.tippingSystem.Farm;
 import ics.ejb.tippingSystem.Order;
 
 import java.util.List;
 
 import ics.eao.tippingSystem.CustomerEAOLocal;
+import ics.eao.tippingSystem.FarmEAOLocal;
 import ics.eao.tippingSystem.OrderEAOLocal;
 import ics.eao.tippingSystem.ProductEAOLocal;
 import ics.eao.tippingSystem.ResellerEAOLocal;
@@ -24,6 +26,8 @@ public class Facade implements FacadeLocal {
 	private ResellerEAOLocal ResellerEAO;
 	@EJB
 	private OrderEAOLocal OrderEAO;
+	@EJB
+	private FarmEAOLocal FarmEAO;
 	
 	
 
@@ -63,6 +67,11 @@ public class Facade implements FacadeLocal {
     public List<Order> findOrdersByCustomerId(int customerId) {
         return OrderEAO.findOrdersByCustomerId(customerId);
     }
+    
+    @Override
+	public List<Farm> findAllFarms() {
+		return FarmEAO.findAllFarms();
+	}
 
 
     

@@ -86,6 +86,15 @@
             }
         }
         %>
+                            <tr>
+        
+                        <td colspan="4" style="text-align:right;">
+                            <form method="POST" action="TippingSystemServlet">
+                                <input type="hidden" name="action" value="executeOrder">
+                                <input type="submit" value="Execute Order">
+                            </form>
+                        </td>
+                    </tr>
     </table>
 </div>
 

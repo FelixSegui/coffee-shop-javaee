@@ -3,6 +3,7 @@ package ics.ejb.tippingSystem.facade;
 import java.util.List;
 
 import ics.ejb.tippingSystem.Customer;
+import ics.ejb.tippingSystem.Farm;
 import ics.ejb.tippingSystem.Order;
 import ics.ejb.tippingSystem.Product;
 import ics.ejb.tippingSystem.Reseller;
@@ -18,6 +19,7 @@ List<Order> findOrdersByCustomerId(int customerId);
 public Order findByOrderId(int orderId);
 public Order createOrder(Order order);
 public void updateOrder(Order order);
+List<Farm> findAllFarms();
 
 
 }
