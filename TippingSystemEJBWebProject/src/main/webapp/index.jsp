@@ -157,6 +157,7 @@ form input[type=number] {
             <h1>Coffee Order</h1>
             <a href="#checkout">Checkout</a>
             <a href="#info">About</a>
+            <a href="orderHistory.jsp">Order History</a>
         </nav>
     </header>
     <aside>
@@ -219,43 +220,7 @@ form input[type=number] {
                 </tbody>
             </table>
         </div>
-        <div class="order-history">
-            <h2>Order History</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Order ID</th>
-                        <th>Date</th>
-                        <th>Total</th>
-                        <th>Tip</th>
-                        <th>Actions</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <%
-                    List<Order> orders = (List<Order>) request.getAttribute("customerOrders");
-                    if (orders != null) {
-                        for (Order order : orders) {
-                    %>
-                    <tr>
-                        <td><%= order.getOrderId() %></td>
-                        <td><%= order.getTipAmount() %></td>
-                        <td>
-                            <form action="TippingSystemServlet" method="POST">
-                                <input type="hidden" name="action" value="addTip">
-                                <input type="hidden" name="orderId" value="<%= order.getOrderId() %>">
-                                <input type="number" name="tipAmount" placeholder="Enter tip amount" min="0" step="any">
-                                <input type="submit" value="Add Tip">
-                            </form>
-                        </td>
-                    </tr>
-                    <%
-                        }
-                    }
-                    %>
-                </tbody>
-            </table>
-        </div>
+       
         <div class="cart">
             <h2>Your Cart</h2>
             <table>
@@ -344,16 +309,7 @@ error: ajaxWeatherReturn_Error,
 success: ajaxWeatherReturn_Success
 })
 function ajaxWeatherReturn_Success(result, status, xhr) {
-var sunrise = result.sys.sunrise;
-var sunset = result.sys.sunset;
-var sunriseDate = new Date(sunrise*1000);
-var timeStrSunrise = sunriseDate.toLocaleTimeString();
-var sunsetDate = new Date(sunset*1000);
-var timeStrSunset = sunsetDate.toLocaleTimeString();
-var city = result.name;
-$("#city").text(city);
-$("#sunrise").text("Sunrise: "+timeStrSunrise);
-$("#sunset").text("Sunset: "+timeStrSunset);
+
 $("#weather").text(result.weather[0].main);
 $("#degree").text(result.main.temp+" \u2103");
 }//ajaxWeatherReturn_Success
