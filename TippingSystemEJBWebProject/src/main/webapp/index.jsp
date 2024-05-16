@@ -83,9 +83,15 @@ nav a {
 .cart {
     position: fixed;
     top: 20px;
-    right: 20px;
-    width: 300px;
+    right: 50px;  /* Adjust this value to find the right balance */
+    width: 500px;
+    padding: 10px;
+    background-color: #fff;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    overflow: auto;
 }
+
 
 table {
     width: 100%;
