@@ -40,13 +40,14 @@ body {
 }
 
 header h1 {
-    margin: 50px;
+    margin: 50px;	
     flex-grow: 1;    
 }
 
 nav {
     display: flex;
-    gap: 10px;
+    gap: 20px;
+    margin-left: 830px;
 }
 
 nav a {
@@ -160,7 +161,9 @@ form input[type=number] {
 </head>
 <body>
     <header>
-        <h1>Coffee Order</h1>
+        <div style="margin: 0 auto; width: max-content;">
+        <img src="${pageContext.request.contextPath}/images/ISprojektLoggaSysa14.png" alt="Logo" style="display: block; width: 220px; height: auto;">
+    </div>
     
 <nav>
     <a href="TippingSystemServlet?destination=info">About</a>

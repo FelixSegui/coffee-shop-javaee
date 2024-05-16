@@ -41,7 +41,7 @@ public class Product implements Serializable {
 	@JoinColumn(name = "FarmId", referencedColumnName = "FarmId")
 	private Farm farm;
 
-	@OneToMany(mappedBy = "product", fetch = FetchType.LAZY, cascade = CascadeType.ALL)
+	@OneToMany(mappedBy = "product", fetch = FetchType.EAGER, cascade = CascadeType.ALL)
 	private Set<OrderProduct> orderProducts;
 
 	// Standard getters and setters, equals, and hashCode
