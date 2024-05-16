@@ -21,6 +21,17 @@
 <!DOCTYPE html>
 <html>
 <head>
+<script>
+function validateQuantity(input) {
+    if (input.value > 10) {
+        input.setCustomValidity('You can only order up to 10 coffees at a time.');
+    } else {
+        input.setCustomValidity(''); // Clear the message if the value is valid
+    }
+    input.reportValidity(); // Optionally, trigger the validation message immediately
+}
+</script>
+
 <link rel="stylesheet" type="text/css" href="css/RestClientWeatherCss.css">
 <script src="${pageContext.request.contextPath}webapp/js/RestClientWeather.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -83,9 +94,15 @@ nav a {
 .cart {
     position: fixed;
     top: 20px;
-    right: 20px;
-    width: 300px;
+    right: 50px;  /* Adjust this value to find the right balance */
+    width: 500px;
+    padding: 10px;
+    background-color: #fff;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    overflow: auto;
 }
+
 
 table {
     width: 100%;
@@ -199,7 +216,7 @@ form input[type=number] {
                         <th>Product</th>
                         <th>Description</th>
                         <th>Price</th>
-                        <th>Action</th>
+                        <th>Quantity</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -213,10 +230,10 @@ form input[type=number] {
                         <td><%=product.getProductInfo()%></td>
                         <td><%=product.getProductPrice()%> kr</td>
                         <td>
-                            <form method="POST" action="TippingSystemServlet">
+                            <form method="POST" action="TippingSystemServlet" onsubmit="return this.checkValidity();">
                                 <input type="hidden" name="action" value="add">
                                 <input type="hidden" name="productId" value="<%=product.getProductId()%>">
-                                <input type="number" name="quantity" value="1" min="1" style="width: 50px;">
+                                <input type="number" name="quantity" value="1" min="1" max="10" oninput="validateQuantity(this)" style="width: 50px;" required>
                                 <input type="submit" value="Add to Cart">
                             </form>
                         </td>
