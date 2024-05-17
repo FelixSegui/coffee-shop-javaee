@@ -47,7 +47,7 @@
 </head>
 <body>
     <div class="container">
-        <a href="index.jsp">
+        <a href="http://localhost:8080/TippingSystemEJBWebProject/TippingSystemServlet">
             <img src="${pageContext.request.contextPath}/images/ISprojektLoggaSysa14.png" alt="Logo">
         </a>
         <h1>About Us</h1>
