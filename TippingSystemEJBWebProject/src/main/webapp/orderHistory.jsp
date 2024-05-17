@@ -146,14 +146,11 @@ option {
    </a>
     </div>
 		<nav>
-<<<<<<< HEAD
 			<a href="about.jsp">About</a> <a
 				href="TippingSystemServlet?destination=orderHistory">Order
 				History</a>
-=======
-			<a href="about.jsp">About</a> 
+
 				
->>>>>>> 64108aa36f8d7338e0e64ead8e7bafef83243e83
 		</nav>
 		
    
@@ -169,9 +166,7 @@ option {
 
     <header>
         <h1>Coffee Order History</h1>
-        <nav>
-            <a href="about.jsp">About</a> <a href="TippingSystemServlet?destination=orderHistory">Order History</a>
-        </nav>
+        
     </header>
     <main class="container">
         <div class="select-container">
