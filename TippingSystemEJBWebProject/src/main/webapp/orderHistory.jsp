@@ -29,6 +29,7 @@ header h1 {
 nav {
 	display: flex;
 	gap: 10px;
+	justify-content: center;
 }
 
 nav a {
@@ -44,8 +45,8 @@ nav a {
 	display: flex;
 	flex-direction: column;
 	align-items: flex-start;
-	margin-top: 20px;
-	position: relative;
+	margin-top: 10px;
+	position: left;
 }
 
 .order-history, .farm-tips {
@@ -137,12 +138,18 @@ option {
 </head>
 <body>
 	<header>
-		<h1>Coffee Order History</h1>
+		
+		 <div style="margin: 0 auto; width: max-content;">
+       <a href="TippingSystemServlet">
+        <img src="${pageContext.request.contextPath}/images/ISprojektLoggaSysa14.png" alt="Logo" style="display: block; width: 220px; height: auto;">
+   </a>
+    </div>
 		<nav>
-			<a href="about.jsp">About</a> <a
-				href="TippingSystemServlet?destination=orderHistory">Order
-				History</a>
+			<a href="about.jsp">About</a> 
+				
 		</nav>
+		
+   
 	</header>
 <main class="container">
 <%
