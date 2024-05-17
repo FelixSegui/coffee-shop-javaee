@@ -154,7 +154,7 @@ form input[type=number] {
 <body>
 
  <div style="text-align: center; margin-top: 20px;">
-    <a href="index.jsp">
+    <a href="http://localhost:8080/TippingSystemEJBWebProject/TippingSystemServlet">
         <img src="${pageContext.request.contextPath}/images/ISprojektLoggaSysa14.png" alt="Logo" style="max-width: 250px;">
     </a>
 </div>
