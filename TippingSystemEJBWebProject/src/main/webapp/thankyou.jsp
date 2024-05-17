@@ -96,13 +96,14 @@ form input[type=number] {
 <body>
 <title>Coffee Order</title>
 <header>
- <div style="margin: 0 auto; width: max-content;">
+<div style="margin: 0 auto; width: max-content;">
+       <a href="TippingSystemServlet">
         <img src="${pageContext.request.contextPath}/images/ISprojektLoggaSysa14.png" alt="Logo" style="display: block; width: 220px; height: auto;">
-    </div>
+   </a> </div>
 		
 		<nav>
 			<a href="about.jsp">About</a>
-			 <a href="index.jsp"> New Order</a>
+			 
 		</nav>
 	</header>
 	<br>

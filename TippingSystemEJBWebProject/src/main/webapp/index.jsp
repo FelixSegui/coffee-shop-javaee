@@ -86,7 +86,7 @@ nav a {
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
     border-radius: 8px;
     margin: 10px 0;
-    width: 100%;
+    width: 50%;
 }
 
 .product-list {

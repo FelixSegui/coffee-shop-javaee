@@ -107,6 +107,7 @@ form input[type=number] {
     max-width: 300px; /* Anpassa bredden efter ditt innehåll */
     margin: 20px auto;
     position: relative;
+    
 }
 
 select#orderType {

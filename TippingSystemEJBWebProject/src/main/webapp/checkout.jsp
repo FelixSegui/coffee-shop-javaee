@@ -25,135 +25,141 @@
 <title>Coffee Order</title>
 <style>
 body {
-    font-family: 'Arial', sans-serif;
-    background-color: #f4f4f9;
-    margin: 0;
-    padding: 20px;
-    color: #333;
+	font-family: 'Arial', sans-serif;
+	background-color: #f4f4f9;
+	margin: 0;
+	padding: 20px;
+	color: #333;
 }
 
 header h1 {
-    margin: 50px;    
-    flex-grow: 1;    
+	margin: 50px;
+	flex-grow: 1;
 }
 
 nav {
-    display: flex;
-    gap: 10px;
+	display: flex;
+	gap: 10px;
 }
 
 nav a {
-    color: #fff;
-    text-decoration: none;
-    padding: 5px 10px;
-    background-color: #0077b6;
-    border-radius: 4px;
-    font-size: 14px;
+	color: #fff;
+	text-decoration: none;
+	padding: 5px 10px;
+	background-color: #0077b6;
+	border-radius: 4px;
+	font-size: 14px;
 }
 
 .container {
-        display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
 }
 
 .product-list, .cart, .order-history {
-    background: white;
-    padding: 20px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-    border-radius: 8px;
-    margin: 10px 0;
-    width: 100%;
+	background: white;
+	padding: 20px;
+	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+	border-radius: 8px;
+	margin: 10px 0;
+	width: 100%;
 }
 
 .product-list {
-    margin-top: 60px; /* Add some top margin to avoid overlap */
+	margin-top: 10px; /* Add some top margin to avoid overlap */
 }
 
+
 .cart {
-    position: fixed;
-    top: 30px;
-    left: 20px;
-    width: 300px;
+	position: relative;
+	top: 30px;
+	left: 20px;
+	width: 300px;
 }
 
 table {
-    width: 100%;
-    border-collapse: collapse;
+	width: 100%;
+	
+	border-collapse: collapse;
 }
 
 th, td {
-    padding: 8px;
-    text-align: left;
-    border-bottom: 1px solid #ddd;
+	padding: 8px;
+	text-align: left;
+	border-bottom: 1px solid #ddd;
 }
 
 th {
-    background-color: #0077b6;
-    color: white;
+	background-color: #0077b6;
+	color: white;
 }
 
 input[type=number], input[type=submit] {
-    padding: 8px;
-    margin-top: 5px;
-    border-radius: 4px;
-    border: 1px solid #ccc;
+	padding: 8px;
+	margin-top: 5px;
+	border-radius: 4px;
+	border: 1px solid #ccc;
 }
 
 input[type=submit] {
-    background-color: #00b4d8;
-    color: white;
-    cursor: pointer;
-    border: none;
+	background-color: #00b4d8;
+	color: white;
+	cursor: pointer;
+	border: none;
 }
 
 input[type=submit]:hover {
-    background-color: #0077b6;
+	background-color: #0077b6;
 }
 
 form {
-    display: flex;
-    justify-content: flex-start;
-    align-items: center;
+	display: flex;
+	justify-content: flex-start;
+	align-items: center;
 }
 
 form input[type=number] {
-    width: 60px;
-    margin-right: 10px;
+	width: 60px;
+	margin-right: 10px;
 }
 
 .tip-section, .total-section {
-    position: relative; 
-    top: 275px; 
-    background: white;
-    padding: 20px;
-    margin-top: 20px;
-    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-    border-radius: 8px;
+	position: relative;
+	top: 275px;
+	background: white;
+	padding: 20px;
+	margin-top: 20px;
+	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+	border-radius: 8px;
 }
 
 .tip-section form, .total-section strong {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin: 10px 0;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	margin: 10px 0;
 }
 
 .tip-section input[type=number] {
-    flex-grow: 1;
-    margin-right: 10px;
+	flex-grow: 1;
+	margin-right: 10px;
 }
 
 .total-section {
-    font-size: 1.2em;
-    font-weight: bold;
+	font-size: 1.2em;
+	font-weight: bold;
 }
+
+
 </style>
 </head>
 <body>
 
 <div class="cart" style="width: max-content;">
     <h2>Your Cart</h2>
+    <div class= "table-container">
+ 
     <table>
         <tr>
             <th>Product</th>
@@ -182,15 +188,9 @@ form input[type=number] {
             }
         }
         %>
-        <tr> 
-            <td colspan="4" style="text-align:right;"> 
-                <form method="POST" action="thankyouorder.jsp"> 
-                    <input type="hidden" name="action" value="executeOrder"> 
-                    <input type="submit" value="Execute Order"> 
-                </form> 
-            </td> 
-        </tr> 
+        
     </table>
+</div>
 </div>
 
 <div class="tip-section">
@@ -203,11 +203,15 @@ form input[type=number] {
 
 <div class="total-section">
     <strong>Total: <%= cart.getTotalCost() %> kr</strong>
-</div>
 
-<form method="POST" action="TippingSystemServlet?action=checkout">
-    <!-- Your form content goes here -->
-</form>
+		 <form method="POST" action="thanksorder.jsp"> 
+		 
+		 <input type="hidden" name="action" value="executeOrder"> 
+			<input type="submit" value="Execute Order">
+		</form>
+	</div>
+	
+	
 
 </body>
 </html>
