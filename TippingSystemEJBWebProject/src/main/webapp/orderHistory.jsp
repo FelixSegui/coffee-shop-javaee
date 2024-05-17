@@ -7,169 +7,152 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <link rel="stylesheet" type="text/css" href="css/style.css">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
-    <meta charset="UTF-8">
-    <title>Coffee Order History</title>
-    <style>
-        body {
-            font-family: 'Arial', sans-serif;
-            background-color: #f4f4f9;
-            margin: 0;
-            padding: 20px;
-            color: #333;
-        }
 
-        header h1 {
-            margin: 50px;
-            flex-grow: 1;
-        }
+<link rel="stylesheet" type="text/css" href="css/style.css">
+<script
+	src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
+<meta charset="UTF-8">
+<title>Coffee Order History</title>
+<style>
+body {
+	font-family: 'Arial', sans-serif;
+	background-color: #f4f4f9;
+	margin: 0;
+	padding: 20px;
+	color: #333;
+}
 
-        nav {
-            display: flex;
-            gap: 10px;
-        }
+header h1 {
+	margin: 50px;
+	flex-grow: 1;
+}
 
-        nav a {
-            color: #fff;
-            text-decoration: none;
-            padding: 5px 10px;
-            background-color: #0077b6;
-            border-radius: 4px;
-            font-size: 14px;
-        }
+nav {
+	display: flex;
+	gap: 10px;
+	justify-content: center;
+}
 
-        .container {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-start;
-            margin-top: 20px;
-            position: relative;
-        }
+nav a {
+	color: #fff;
+	text-decoration: none;
+	padding: 5px 10px;
+	background-color: #0077b6;
+	border-radius: 4px;
+	font-size: 14px;
+}
 
-        .order-history, .farm-tips {
-            background: white;
-            padding: 20px;
-            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-            border-radius: 8px;
-            margin: 10px 0;
-            width: 100%;
-        }
+.container {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	margin-top: 10px;
+	position: left;
+}
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            overflow-x: auto;
-        }
+.order-history, .farm-tips {
+	background: white;
+	padding: 20px;
+	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+	border-radius: 8px;
+	margin: 10px 0;
+	width: 100%;
+}
 
-        th, td {
-            padding: 8px;
-            text-align: left;
-            border-bottom: 1px solid #ddd;
-            transition: background-color 0.3s ease-in-out;
-        }
+table {
+	width: 100%;
+	border-collapse: collapse;
+}
 
-        th:hover, td:hover {
-            background-color: #e2e2f2;
-        }
+th, td {
+	padding: 8px;
+	text-align: left;
+	border-bottom: 1px solid #ddd;
+}
 
-        input[type=number], input[type=submit] {
-            padding: 8px;
-            margin-top: 5px;
-            border-radius: 4px;
-            border: 1px solid #ccc;
-        }
+th {
+	background-color: #0077b6;
+	color: white;
+}
 
-        input[type=submit] {
-            background-color: #00b4d8;
-            color: white;
-            cursor: pointer;
-            border: none;
-            transition: background-color 0.2s ease;
-        }
+input[type=number], input[type=submit] {
+	padding: 8px;
+	margin-top: 5px;
+	border-radius: 4px;
+	border: 1px solid #ccc;
+}
 
-        input[type=submit]:hover {
-            background-color: #0056b3;
-        }
+input[type=submit] {
+	background-color: #00b4d8;
+	color: white;
+	cursor: pointer;
+	border: none;
+}
 
-        form {
-            display: flex;
-            justify-content: flex-start;
-            align-items: center;
-        }
+input[type=submit]:hover {
+	background-color: #0077b6;
+}
 
-        form input[type=number] {
-            width: 60px;
-            margin-right: 10px;
-        }
+form {
+	display: flex;
+	justify-content: flex-start;
+	align-items: center;
+}
 
-        .select-container {
-            max-width: 300px;
-            margin: 20px auto;
-            position: relative;
-        }
+form input[type=number] {
+	width: 60px;
+	margin-right: 10px;
+}
 
-        select#orderType {
-            width: 100%;
-            padding: 10px;
-            border: 2px solid #0077b6;
-            border-radius: 5px;
-            background-color: #f4f4f9;
-            color: #333;
-            font-size: 16px;
-            cursor: pointer;
-        }
+.select-container {
+    max-width: 300px; /* Anpassa bredden efter ditt innehåll */
+    margin: 20px auto;
+    position: relative;
+}
 
-        select#orderType:hover {
-            background-color: #e2e2f2;
-        }
+select#orderType {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #0077b6; /* Blå kantlinje */
+    border-radius: 5px;
+    background-color: #f4f4f9; /* Ljus bakgrund */
+    color: #333;
+    font-size: 16px;
+    cursor: pointer;
+}
 
-        select#orderType:focus {
-            outline: none;
-            border-color: #0056b3;
-        }
+select#orderType:hover {
+    background-color: #e2e2f2; /* Ljusare bakgrund vid hover */
+}
 
-        option {
-            padding: 10px;
-        }
+select#orderType:focus {
+    outline: none;
+    border-color: #0056b3; /* Mörkare blå vid fokus */
+}
 
-        .tipped-order {
-            background-color: #f0f0f0;
-        }
+/* För att snygga till <option>-elementen ytterligare */
+option {
+    padding: 10px;
+}
 
-        .toast {
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            padding: 10px 20px;
-            background-color: #0077b6;
-            color: white;
-            border-radius: 4px;
-            z-index: 1000;
-            display: none;
-        }
-    </style>
-    <script>
-        $(document).ready(function() {
-            $('#orderType').change(function() {
-                var selectedType = $(this).val();
-                $('tr').show(); // Visa alla rader först
-                if (selectedType !== 'all') {
-                    $('tr').not('.' + selectedType).hide(); // Dölj rader som inte matchar den valda typen
-                }
-            });
-
-            $('form').submit(function(event) {
-                event.preventDefault(); // Förhindra att formuläret skickas direkt
-                var formData = $(this).serialize();
-                $.post('TippingSystemServlet', formData, function(response) {
-                    $('.toast').text('Tip added successfully!').fadeIn(400).delay(2000).fadeOut('slow');
-                });
-            });
-        });
-    </script>
+</style>
 </head>
 <body>
+	<header>
+		
+		 <div style="margin: 0 auto; width: max-content;">
+       <a href="TippingSystemServlet">
+        <img src="${pageContext.request.contextPath}/images/ISprojektLoggaSysa14.png" alt="Logo" style="display: block; width: 220px; height: auto;">
+   </a>
+    </div>
+		<nav>
+			<a href="about.jsp">About</a> 
+				
+		</nav>
+		
+   
+	</header>
+<main class="container">
 <%
     // Initialize 'orderType' from request parameter or set it to "all" by default
     String orderType = request.getParameter("orderType");

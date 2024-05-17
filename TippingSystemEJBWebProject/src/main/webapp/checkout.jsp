@@ -124,7 +124,7 @@ form input[type=number] {
 
 .tip-section, .total-section {
     position: relative; 
-    top: 275px; 
+    top: 90px; 
     background: white;
     padding: 20px;
     margin-top: 20px;
@@ -148,9 +148,16 @@ form input[type=number] {
     font-size: 1.2em;
     font-weight: bold;
 }
+
 </style>
 </head>
 <body>
+
+ <div style="text-align: center; margin-top: 20px;">
+    <a href="index.jsp">
+        <img src="${pageContext.request.contextPath}/images/ISprojektLoggaSysa14.png" alt="Logo" style="max-width: 250px;">
+    </a>
+</div>
 
 <div class="cart" style="width: max-content;">
     <h2>Your Cart</h2>
@@ -184,7 +191,7 @@ form input[type=number] {
         %>
         <tr> 
             <td colspan="4" style="text-align:right;"> 
-                <form method="POST" action="TippingSystemServlet"> 
+                <form method="POST" action="thankyouorder.jsp"> 
                     <input type="hidden" name="action" value="executeOrder"> 
                     <input type="submit" value="Execute Order"> 
                 </form> 

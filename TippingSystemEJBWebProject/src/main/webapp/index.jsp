@@ -191,12 +191,7 @@ form input[type=number] {
     </header>
     <aside>
 <table id="asideTable">
-<tr>
-<th><span id="city"></span></th>
-<th><span></span></th>
-<th><span></span></th>
-<th><span id="ipNbr"></span></th>
-</tr>
+
 <tr>
 <td><span id="degree"></span></td>
 <td><span id="weather"></span></td>
