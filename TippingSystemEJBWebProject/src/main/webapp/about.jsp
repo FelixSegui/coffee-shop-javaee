@@ -47,11 +47,9 @@
 </head>
 <body>
     <div class="container">
-<<<<<<< HEAD
-        <a href="http://localhost:8080/TippingSystemEJBWebProject/TippingSystemServlet">
-=======
+    
        <a href="http://localhost:8080/TippingSystemEJBWebProject/TippingSystemServlet">
->>>>>>> c342f8effb02199a948ac8201817ac910499238b
+
             <img src="${pageContext.request.contextPath}/images/ISprojektLoggaSysa14.png" alt="Logo">
         </a>
         <h1>About Us</h1>
