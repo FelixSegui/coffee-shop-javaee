@@ -20,6 +20,8 @@ public Order findByOrderId(int orderId);
 public Order createOrder(Order order);
 public void updateOrder(Order order);
 List<Farm> findAllFarms();
+List<Order> findTippedOrders();
+List<Order> findUntippedOrders();
 
 
 }
