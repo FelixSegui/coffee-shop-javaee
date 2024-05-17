@@ -1,0 +1,135 @@
+@charset "ISO-8859-1";
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #f4f4f9;
+    margin: 0;
+    padding: 20px;
+    color: #333;
+}
+
+header h1 {
+    margin: 50px;	
+    flex-grow: 1;    
+}
+
+nav {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    width: 100%;
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    padding: 5px 10px;
+    background-color: #0077b6;
+    border-radius: 4px;
+    font-size: 14px;
+
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    margin-top: 20px;
+    position: relative;
+}
+
+.product-list, .cart, .order-history {
+    background: white;
+    padding: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    margin: 10px 0;
+    width: 100%;
+}
+
+.product-list {
+    margin-top: 60px; /* Add some top margin to avoid overlap */
+}
+
+.cart {
+    position: fixed;
+    top: 20px;
+    right: 50px;  /* Adjust this value to find the right balance */
+    width: 500px;
+    padding: 10px;
+    background-color: #fff;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+    overflow: auto;
+}
+
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 8px;
+    text-align: left;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: #0077b6;
+    color: white;
+}
+
+input[type=number], input[type=submit] {
+    padding: 8px;
+    margin-top: 5px;
+    border-radius: 4px;
+    border: 1px solid #ccc;
+}
+
+input[type=submit] {
+    background-color: #00b4d8;
+    color: white;
+    cursor: pointer;
+    border: none;
+}
+
+input[type=submit]:hover {
+    background-color: #0077b6;
+}
+
+form {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+}
+
+form input[type=number] {
+    width: 60px;
+    margin-right: 10px;
+}
+  aside {
+            margin-left: 20px; /* Adjust margin as needed */
+            width: 300px; /* Adjust width as needed */
+            position: fixed; /* Keep it fixed on the left side */
+            top: 80px; /* Adjust top position to avoid overlapping with header */
+        }
+
+        #asideTable {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white; /* Ensure background is white */
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-radius: 8px;
+        }
+
+        #asideTable th, #asideTable td {
+            padding: 8px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        #asideTable th {
+            background-color: #0077b6;
+            color: white;
+        }
