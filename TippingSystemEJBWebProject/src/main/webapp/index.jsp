@@ -58,7 +58,8 @@ header h1 {
 nav {
     display: flex;
     gap: 20px;
-    margin-left: 830px;
+    justify-content: center;
+    width: 100%;
 }
 
 nav a {
@@ -183,7 +184,7 @@ form input[type=number] {
     </div>
     
 <nav>
-    <a href="TippingSystemServlet?destination=info">About</a>
+    <a href="about.jsp">About</a>
     <a href="TippingSystemServlet?destination=orderHistory">Order History</a>
 </nav>
 
