@@ -139,7 +139,7 @@ option {
 	<header>
 		<h1>Coffee Order History</h1>
 		<nav>
-			<a href="TippingSystemServlet?destination=info">About</a> <a
+			<a href="about.jsp">About</a> <a
 				href="TippingSystemServlet?destination=orderHistory">Order
 				History</a>
 		</nav>
