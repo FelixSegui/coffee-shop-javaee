@@ -125,13 +125,15 @@ form input[type=number] {
 }
 
 .tip-section, .total-section {
-	position: relative;
-	top: 275px;
-	background: white;
-	padding: 20px;
-	margin-top: 20px;
-	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-	border-radius: 8px;
+
+    position: relative; 
+    top: 90px; 
+    background: white;
+    padding: 20px;
+    margin-top: 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    border-radius: 8px;
+
 }
 
 .tip-section form, .total-section strong {
@@ -155,6 +157,12 @@ form input[type=number] {
 </style>
 </head>
 <body>
+
+ <div style="text-align: center; margin-top: 20px;">
+    <a href="http://localhost:8080/TippingSystemEJBWebProject/TippingSystemServlet">
+        <img src="${pageContext.request.contextPath}/images/ISprojektLoggaSysa14.png" alt="Logo" style="max-width: 250px;">
+    </a>
+</div>
 
 <div class="cart" style="width: max-content;">
     <h2>Your Cart</h2>
