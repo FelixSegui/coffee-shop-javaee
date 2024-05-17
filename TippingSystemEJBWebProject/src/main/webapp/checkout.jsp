@@ -180,6 +180,9 @@ form input[type=number] {
                 <form method="POST" action="TippingSystemServlet">
                     <input type="hidden" name="action" value="remove"> 
                     <input type="hidden" name="productId" value="<%= entry.getKey().getProductId() %>"> 
+                     <% if (entry.getValue() > 1) { %>
+                            <input type="hidden" name="quantity" value="1"> 
+                        <% } %>
                     <input type="submit" value="Remove from cart">
                 </form>
             </td>
@@ -194,6 +197,7 @@ form input[type=number] {
 </div>
 
 <div class="tip-section">
+   
     <form method="POST" action="TippingSystemServlet">
         <input type="hidden" name="action" value="addTip">
         <input type="number" name="tipAmount" placeholder="Enter tip amount" min="0" step="any">

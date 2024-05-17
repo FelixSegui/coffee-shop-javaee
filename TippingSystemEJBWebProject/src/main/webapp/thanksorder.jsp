@@ -1,5 +1,8 @@
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="ISO-8859-1"%>
+    <%@ page import="ics.ejb.tippingSystem.OrderProduct"%>
+    <%@ page import="ics.ejb.tippingSystem.Order"%>	
+    
 <!DOCTYPE html>
 <html>
 <head>
@@ -21,6 +24,10 @@ header h1 {
 }
 
 body h2 {
+	text-align: center;
+}
+
+body h3 {
 	text-align: center;
 }
 
@@ -111,6 +118,15 @@ form input[type=number] {
 	<br>
 	<br>
 <h2>Thank you for your order!</h2>
+<%
+String orderId = request.getParameter("orderId");
+		if (orderId != null) {
+            orderId = (String) session.getAttribute("orderId");
+            }
+%>
+<h3>Your order <%= orderId %> will be ready for you soon</h3>
+
+
 
 
 </body>
