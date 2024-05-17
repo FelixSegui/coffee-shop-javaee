@@ -1,7 +1,6 @@
 package ics.ejb.tippingSystem;
 
 import jakarta.ejb.EJB;
-import jakarta.persistence.EntityManager;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.annotation.WebServlet;
 import jakarta.servlet.http.HttpServlet;
@@ -10,66 +9,66 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
-
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 
-import ics.eao.tippingSystem.OrderEAOImpl;
 import ics.ejb.tippingSystem.facade.FacadeLocal;
 
 @WebServlet("/TippingSystemServlet")
 public class TippingSystemServlet extends HttpServlet {
-	private static final long serialVersionUID = 1L;
+    private static final long serialVersionUID = 1L;
 
-	@EJB
-	FacadeLocal facade;
+    @EJB
+    private FacadeLocal facade;
 
-	protected void doGet(HttpServletRequest request, HttpServletResponse response)
-		    throws ServletException, IOException {
-		    
-		    List<Product> products = facade.findAllProducts();
-		    request.setAttribute("products", products);
-		    
-		    List<Order> orders = facade.findOrdersByCustomerId(1);
-		    if (orders == null) {
-		        orders = facade.findOrdersByCustomerId(1);
-		        request.getSession().setAttribute("customerOrders", orders);
-		    }
-		    request.setAttribute("customerOrders", orders);
-		    
-		    List<Farm> farms = facade.findAllFarms();
-		    request.setAttribute("farms", farms);
-		    if (farms != null) {
-	            for (Farm farm : farms) {
-	                if (farm.getProduct() != null) {
-	                    double totalTips = farm.getProduct().getOrderProducts().stream()
-	                                            .mapToDouble(OrderProduct::getTipAmount)
-	                                            .sum();
-	                    farm.setTotalTip(totalTips); // Assuming you have a setter for this purpose
-	                }
-	            }
-	        }
-	        request.setAttribute("farms", farms);
+    protected void doGet(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+    	
+    	List<Product> products = facade.findAllProducts();
+	    request.setAttribute("products", products);
+	    
+	    
+        String destination = request.getParameter("destination");
+        if ("orderHistory".equals(destination)) {
+            handleOrderHistory(request, response);
+        } else {
+            // handle other destinations or default view
+            request.getRequestDispatcher("/index.jsp").forward(request, response);
+        }
+    }
 
+    private void handleOrderHistory(HttpServletRequest request, HttpServletResponse response)
+            throws ServletException, IOException {
+        String orderType = request.getParameter("orderType");
+        List<Order> orders;
 
-		    Cart cart = (Cart) request.getSession().getAttribute("cart");
-		    if (cart == null) {
-		        cart = new Cart();
-		        request.getSession().setAttribute("cart", cart);
-		    }
-		    request.setAttribute("cart", cart);
+        if ("tipped".equals(orderType)) {
+            orders = facade.findTippedOrders();
+        } else if ("untipped".equals(orderType)) {
+            orders = facade.findUntippedOrders();
+        } else {
+            orders = facade.findOrdersByCustomerId(1);  // or use findAllOrders if applicable
+        }
 
-		    String destination = request.getParameter("destination");
-		    if ("orderHistory".equals(destination)) {
-		        request.getRequestDispatcher("/orderHistory.jsp").forward(request, response);
-		    } else {
-		        request.getRequestDispatcher("/index.jsp").forward(request, response);
-		    }
-		}
+        request.setAttribute("customerOrders", orders);
+        List<Farm> farms = facade.findAllFarms();
+        request.setAttribute("farms", farms);
 
+        if (farms != null) {
+            for (Farm farm : farms) {
+                if (farm.getProduct() != null) {
+                    double totalTips = farm.getProduct().getOrderProducts().stream()
+                            .mapToDouble(OrderProduct::getTipAmount)
+                            .sum();
+                    farm.setTotalTip(totalTips); // Assuming you have a setter for this purpose
+                }
+            }
+        }
 
+        request.getRequestDispatcher("/orderHistory.jsp").forward(request, response);
+    }
 	
 
 	protected void doPost(HttpServletRequest request, HttpServletResponse response)

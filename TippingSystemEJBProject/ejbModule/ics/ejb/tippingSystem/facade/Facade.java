@@ -80,6 +80,14 @@ public class Facade implements FacadeLocal {
 		return OrderEAO.createOrder(order); // Assuming OrderEAOLocal has this method.
 	}
     
+    public List<Order> findTippedOrders() {
+        return OrderEAO.findTippedOrders();
+    }
+
+    public List<Order> findUntippedOrders() {
+        return OrderEAO.findUntippedOrders();
+    }
+    
     
 
 }

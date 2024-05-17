@@ -101,6 +101,38 @@ form input[type=number] {
 	width: 60px;
 	margin-right: 10px;
 }
+
+.select-container {
+    max-width: 300px; /* Anpassa bredden efter ditt innehåll */
+    margin: 20px auto;
+    position: relative;
+}
+
+select#orderType {
+    width: 100%;
+    padding: 10px;
+    border: 2px solid #0077b6; /* Blå kantlinje */
+    border-radius: 5px;
+    background-color: #f4f4f9; /* Ljus bakgrund */
+    color: #333;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+select#orderType:hover {
+    background-color: #e2e2f2; /* Ljusare bakgrund vid hover */
+}
+
+select#orderType:focus {
+    outline: none;
+    border-color: #0056b3; /* Mörkare blå vid fokus */
+}
+
+/* För att snygga till <option>-elementen ytterligare */
+option {
+    padding: 10px;
+}
+
 </style>
 </head>
 <body>
@@ -112,9 +144,25 @@ form input[type=number] {
 				History</a>
 		</nav>
 	</header>
-	<main class="container">
+<main class="container">
+<%
+    String orderType = request.getParameter("orderType");
+    if (orderType == null) {
+        orderType = "all"; 
+    }
+%>
+    <div class="select-container">
+        <select id="orderType" onchange="window.location.href='TippingSystemServlet?destination=orderHistory&orderType=' + this.value;">
+            <option value="all" <%= "all".equals(orderType) ? "selected" : "" %>>All Orders</option>      
+            <option value="untipped" <%= "untipped".equals(orderType) ? "selected" : "" %>>Untipped Orders</option>
+            <option value="tipped" <%= "tipped".equals(orderType) ? "selected" : "" %>>Tipped Orders</option>
+        </select>
+    </div>
+	
 		<div class="order-history">
-			<h2>Untipped Orders</h2>
+
+
+<h2><%= "tipped".equals(orderType) ? "Tipped Orders" : "untipped".equals(orderType) ? "Untipped Orders" : "All Orders" %></h2>
 			<table>
 				<thead>
 					<tr>
@@ -126,27 +174,30 @@ form input[type=number] {
 				</thead>
 				<tbody>
 					<%
+					
 					List<Order> orders = (List<Order>) request.getAttribute("customerOrders");
 					if (orders != null) {
-						for (Order order : orders) {
-							if (order.getTipAmount() == 0) { // Display only untipped orders
+					    for (Order order : orders) {
+					        String tipAction = (order.getTipAmount() > 0) ?
+					            String.format("%.2f", order.getTipAmount()) + " kr" :
+					            "<form action=\"TippingSystemServlet\" method=\"POST\">" +
+					            "<input type=\"hidden\" name=\"action\" value=\"addTip\">" +
+					            "<input type=\"hidden\" name=\"orderId\" value=\"" + order.getOrderId() + "\">" +
+					            "<input type=\"number\" name=\"tipAmount\" placeholder=\"Enter tip amount\" min=\"0\" step=\"any\">" +
+					            "<input type=\"submit\" value=\"Add Tip\"></form>";
 					%>
-					<tr>
-						<td><%=order.getOrderId()%></td>
-						<td>$<%=String.format("%.2f", order.getTotalCost())%></td>
-						<td>
-							<ul>
-								<%
-								for (OrderProduct op : order.getOrderProducts()) {
-								%>
-								<li><%=op.getProduct().getProductName()%> - Quantity: <%=op.getQuantity()%>,
-									Price: $<%=String.format("%.2f", op.getProduct().getProductPrice())%></li>
-								<%
-								}
-								%>
-							</ul>
-						</td>
-						<td>
+					        <tr>
+					            <td><%=order.getOrderId()%></td>
+					            <td><%=String.format("%.2f", order.getTotalCost())%> kr</td>
+					            <td>
+					                <ul>
+					                    <% for (OrderProduct op : order.getOrderProducts()) { %>
+					                    <li><%=op.getProduct().getProductName()%> - Quantity: <%=op.getQuantity()%>,
+					                        Price: <%=String.format("%.2f", op.getProduct().getProductPrice())%> kr</li>
+					                    <% } %>
+					                </ul>
+					            </td>
+					            <td>
 							<form action="TippingSystemServlet" method="POST">
 								<input type="hidden" name="action" value="addTip"> <input
 									type="hidden" name="orderId" value="<%=order.getOrderId()%>">
@@ -159,7 +210,7 @@ form input[type=number] {
 					<%
 					}
 					}
-					}
+					
 					%>
 				</tbody>
 			</table>
@@ -181,7 +232,7 @@ form input[type=number] {
 					%>
 					<tr>
 						<td><%=farm.getFarmName()%></td>
-						<td>$<%=String.format("%.2f", farm.getTotalTip())%></td>
+						<td><%=String.format("%.2f", farm.getTotalTip())%> kr</td>
 					</tr>
 					<%
 					}

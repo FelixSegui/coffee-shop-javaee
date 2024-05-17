@@ -45,6 +45,16 @@ public class OrderEAOImpl implements OrderEAOLocal {
 		return em.createNamedQuery("Order.findAll", Order.class).getResultList();
 	}
 	
+    @Override
+    public List<Order> findTippedOrders() {
+        return em.createQuery("SELECT o FROM Order o WHERE o.tipAmount > 0", Order.class).getResultList();
+    }
+
+    @Override
+    public List<Order> findUntippedOrders() {
+        return em.createQuery("SELECT o FROM Order o WHERE o.tipAmount = 0", Order.class).getResultList();
+    }
+	
 	
 
 }

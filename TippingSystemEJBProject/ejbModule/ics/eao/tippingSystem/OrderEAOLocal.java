@@ -17,6 +17,10 @@ public interface OrderEAOLocal {
 	List<Order> findOrdersByCustomerId(int customerId);
 
 	void updateOrder(Order order);
+
+	List<Order> findTippedOrders();
+
+	List<Order> findUntippedOrders();
 	
 	
 	
