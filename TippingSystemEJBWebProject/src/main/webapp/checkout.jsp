@@ -184,7 +184,7 @@ form input[type=number] {
         %>
         <tr> 
             <td colspan="4" style="text-align:right;"> 
-                <form method="POST" action="TippingSystemServlet"> 
+                <form method="POST" action="thankyouorder.jsp"> 
                     <input type="hidden" name="action" value="executeOrder"> 
                     <input type="submit" value="Execute Order"> 
                 </form> 
