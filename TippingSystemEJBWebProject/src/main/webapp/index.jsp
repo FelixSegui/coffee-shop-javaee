@@ -152,7 +152,7 @@ form input[type=number] {
 }
   aside {
             margin-left: 20px; /* Adjust margin as needed */
-            width: 300px; /* Adjust width as needed */
+            width: 200px; /* Adjust width as needed */
             position: fixed; /* Keep it fixed on the left side */
             top: 80px; /* Adjust top position to avoid overlapping with header */
         }
@@ -200,14 +200,6 @@ form input[type=number] {
 <tr>
 <td><span id="degree"></span></td>
 <td><span id="weather"></span></td>
-<td><span></span></td>
-<td><span></span></td>
-</tr>
-<tr>
-<td colspan="4"><span id="sunrise"></span></td>
-</tr>
-<tr>
-<td colspan="4"><span id="sunset"></span></td>
 </tr>
 </table>
 </aside>

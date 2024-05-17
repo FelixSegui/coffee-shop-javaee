@@ -185,6 +185,7 @@ option {
 					            "<input type=\"hidden\" name=\"orderId\" value=\"" + order.getOrderId() + "\">" +
 					            "<input type=\"number\" name=\"tipAmount\" placeholder=\"Enter tip amount\" min=\"0\" step=\"any\">" +
 					            "<input type=\"submit\" value=\"Add Tip\"></form>";
+					            
 					%>
 					        <tr>
 					            <td><%=order.getOrderId()%></td>
@@ -198,7 +199,7 @@ option {
 					                </ul>
 					            </td>
 					            <td>
-							<form action="TippingSystemServlet" method="POST">
+							<form action="thankyou.jsp" method="POST">
 								<input type="hidden" name="action" value="addTip"> <input
 									type="hidden" name="orderId" value="<%=order.getOrderId()%>">
 								<input type="number" name="tipAmount"
