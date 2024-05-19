@@ -21,6 +21,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+<link rel="stylesheet" type="text/css" href="css/footer.css">
 <meta charset="ISO-8859-1">
 <title>Coffee Order</title>
 <style>
@@ -215,6 +216,8 @@ form input[type=number] {
 <form method="POST" action="TippingSystemServlet?action=checkout">
     <!-- Your form content goes here -->
 </form>
-
+      <footer>
+        <jsp:include page="footer.jsp" />
+    </footer>
 </body>
 </html>
