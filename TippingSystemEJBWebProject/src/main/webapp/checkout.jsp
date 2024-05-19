@@ -1,5 +1,4 @@
-<%@ page language="java" contentType="text/html; charset=ISO-8859-1"
-    pageEncoding="ISO-8859-1"%>
+<%@ page language="java" contentType="text/html; charset=ISO-8859-1" pageEncoding="ISO-8859-1"%>
 <%@ page import="java.util.List"%>
 <%@ page import="ics.ejb.tippingSystem.Order"%>
 <%@ page import="ics.ejb.tippingSystem.Reseller"%>
@@ -23,6 +22,7 @@
 <head>
 <meta charset="ISO-8859-1">
 <title>Coffee Order</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
 <style>
 body {
     font-family: 'Arial', sans-serif;
@@ -50,9 +50,23 @@ nav a {
     border-radius: 4px;
     font-size: 14px;
 }
+button {
+    padding: 5px 10px;
+    background-color: #00b4d8;
+    color: white;
+    border-radius: 4px;
+    border: none;
+    cursor: pointer;
+    font-size: 14px; /* Adjust the font size as needed */
+}
+
+button:hover {
+    background-color: #0077b6; /* Darker blue on hover */
+}
+
 
 .container {
-        display: flex;
+    display: flex;
     flex-direction: column;
     align-items: flex-start;
 }
@@ -149,12 +163,79 @@ form input[type=number] {
     font-weight: bold;
 }
 
+.modal {
+    display: none; /* Hidden by default */
+    position: fixed; /* Stay in place */
+    z-index: 1; /* Sit on top */
+    left: 0;
+    top: 0;
+    width: 100%; /* Full width */
+    height: 100%; /* Full height */
+    overflow: auto; /* Enable scroll if needed */
+    background-color: rgb(0,0,0); /* Fallback color */
+    background-color: rgba(0,0,0,0.4); /* Black w/ opacity */
+}
+
+.modal-content {
+    background-color: #fefefe;
+    margin: 15% auto; /* 15% from the top and centered */
+    padding: 20px;
+    border: 1px solid #888;
+    width: 30%; /* Could be more or less, depending on screen size */
+}
+
+.close {
+    color: #aaa;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+}
+
+.close:hover,
+.close:focus {
+    color: black;
+    text-decoration: none;
+    cursor: pointer;
+}
 </style>
+<script>
+function openModal() {
+    // Först skapa ordern
+    var xhr = new XMLHttpRequest();
+    xhr.open('POST', 'TippingSystemServlet', true);
+    xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+    xhr.onreadystatechange = function() {
+        if (xhr.readyState == 4 && xhr.status == 200) {
+            // När ordern har skapats, öppna modalen
+            document.getElementById('myModal').style.display = 'block';
+        }
+    };
+    xhr.send('action=executeOrder');
+}
+
+function closeModal() {
+    document.getElementById('myModal').style.display = 'none';
+}
+
+function submitTip() {
+    var tipAmount = document.getElementById('tipAmount').value;
+    var xhr = new XMLHttpRequest();
+    xhr.open('POST', 'TippingSystemServlet', true);
+    xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+    xhr.onreadystatechange = function() {
+        if (xhr.readyState == 4 && xhr.status == 200) {
+            closeModal();
+            window.location.href = 'thankyou.jsp'; // Redirect to a thank you page
+        }
+    };
+    xhr.send('action=finalizeOrder&tipAmount=' + tipAmount);
+}
+</script>
 </head>
 <body>
 
- <div style="text-align: center; margin-top: 20px;">
-    <a href="http://localhost:8080/TippingSystemEJBWebProject/TippingSystemServlet">
+<div style="text-align: center; margin-top: 20px;">
+    <a href="TippingSystemServlet">
         <img src="${pageContext.request.contextPath}/images/ISprojektLoggaSysa14.png" alt="Logo" style="max-width: 250px;">
     </a>
 </div>
@@ -191,13 +272,20 @@ form input[type=number] {
         %>
         <tr> 
             <td colspan="4" style="text-align:right;"> 
-                <form method="POST" action="thankyouorder.jsp"> 
-                    <input type="hidden" name="action" value="executeOrder"> 
-                    <input type="submit" value="Execute Order"> 
-                </form> 
+                <button type="button" onclick="openModal()">Execute Order</button>
             </td> 
         </tr> 
     </table>
+</div>
+
+<!-- Modal for adding tip -->
+<div id="myModal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal()">&times;</span>
+        <h2>Add Tip to Your Order</h2>
+        <input type="number" id="tipAmount" placeholder="Enter tip amount" min="0" step="any" style="width: 100%;">
+        <button onclick="submitTip()">Add Tip and Confirm Order</button>
+    </div>
 </div>
 
 <div class="tip-section">
@@ -211,10 +299,6 @@ form input[type=number] {
 <div class="total-section">
     <strong>Total: <%= cart.getTotalCost() %> kr</strong>
 </div>
-
-<form method="POST" action="TippingSystemServlet?action=checkout">
-    <!-- Your form content goes here -->
-</form>
 
 </body>
 </html>

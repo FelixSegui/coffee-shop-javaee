@@ -102,7 +102,7 @@ form input[type=number] {
 		
 		<nav>
 			<a href="about.jsp">About</a>
-			 <a href="index.jsp"> New Order</a>
+			 <a href="TippingSystemServlet"> New Order</a>
 		</nav>
 	</header>
 	<br>
