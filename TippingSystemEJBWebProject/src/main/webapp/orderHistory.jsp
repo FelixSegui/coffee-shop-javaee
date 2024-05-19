@@ -8,6 +8,7 @@
 <html>
 <head>
     <link rel="stylesheet" type="text/css" href="css/style.css">
+    <link rel="stylesheet" type="text/css" href="css/footer.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
     <meta charset="UTF-8">
     <title>Coffee Order History</title>
@@ -245,5 +246,8 @@
         </div>
     </main>
     <div class="toast"></div>
+          <footer>
+        <jsp:include page="footer.jsp" />
+    </footer>
 </body>
 </html>
