@@ -23,53 +23,17 @@ public class TippingSystemServlet extends HttpServlet {
     @EJB
     private FacadeLocal facade;
 
-    protected void doGet(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
-    	
-    	List<Product> products = facade.findAllProducts();
-	    request.setAttribute("products", products);
-	    
-	    
+    protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        List<Product> products = facade.findAllProducts();
+        request.setAttribute("products", products);
+
         String destination = request.getParameter("destination");
         if ("orderHistory".equals(destination)) {
             handleOrderHistory(request, response);
         } else {
-            // handle other destinations or default view
             request.getRequestDispatcher("/index.jsp").forward(request, response);
         }
     }
-
-    private void handleOrderHistory(HttpServletRequest request, HttpServletResponse response)
-            throws ServletException, IOException {
-        String orderType = request.getParameter("orderType");
-        List<Order> orders;
-
-        if ("tipped".equals(orderType)) {
-            orders = facade.findTippedOrders();
-        } else if ("untipped".equals(orderType)) {
-            orders = facade.findUntippedOrders();
-        } else {
-            orders = facade.findOrdersByCustomerId(1);  // or use findAllOrders if applicable
-        }
-
-        request.setAttribute("customerOrders", orders);
-        List<Farm> farms = facade.findAllFarms();
-        request.setAttribute("farms", farms);
-
-        if (farms != null) {
-            for (Farm farm : farms) {
-                if (farm.getProduct() != null) {
-                    double totalTips = farm.getProduct().getOrderProducts().stream()
-                            .mapToDouble(OrderProduct::getTipAmount)
-                            .sum();
-                    farm.setTotalTip(totalTips); // Assuming you have a setter for this purpose
-                }
-            }
-        }
-
-        request.getRequestDispatcher("/orderHistory.jsp").forward(request, response);
-    }
-	
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
     	    throws ServletException, IOException {
@@ -87,7 +51,9 @@ public class TippingSystemServlet extends HttpServlet {
     	            addTip(request);
     	        } else if (action.equalsIgnoreCase("decrement")) {
     	            decrementProductQuantity(request); // Handle the decrement action
-    	        }
+    	        } else if ("finalizeOrder".equalsIgnoreCase(action)) {
+                  finalizeOrder(request, response);
+        }
     	    }
 
     	    // Fetch orders and set them in the session before redirecting
@@ -102,24 +68,6 @@ public class TippingSystemServlet extends HttpServlet {
     	    }
     	}
 
-
-    private void decrementProductQuantity(HttpServletRequest request) {
-        int productId = Integer.parseInt(request.getParameter("productId"));
-        Product product = facade.findByProductId(productId); // Ensure this method is implemented to fetch the product
-        Cart cart = (Cart) request.getSession().getAttribute("cart");
-        if (cart != null && product != null) {
-            if (cart.getProductsInCart().containsKey(product)) {
-                int quantity = cart.getProductsInCart().get(product);
-                if (quantity > 1) {
-                    cart.getProductsInCart().put(product, quantity - 1);
-                } else {
-                    cart.removeProduct(product);
-                }
-            }
-        }
-    }
-
-
 	private void addToCart(HttpServletRequest request) {
 		int productId = Integer.parseInt(request.getParameter("productId"));
 		int quantity = Integer.parseInt(request.getParameter("quantity"));
@@ -130,22 +78,6 @@ public class TippingSystemServlet extends HttpServlet {
 			request.getSession().setAttribute("cart", cart);
 		}
 		cart.addProduct(product, quantity);
-	}
-
-	private void removeFromCart(HttpServletRequest request) {
-	    int productId = Integer.parseInt(request.getParameter("productId"));
-	    Product product = facade.findByProductId(productId); // Ensure this method is implemented to fetch the product
-	    Cart cart = (Cart) request.getSession().getAttribute("cart");
-	    if (cart != null && product != null) {
-	        if (cart.getProductsInCart().containsKey(product)) {
-	            int quantity = cart.getProductsInCart().get(product);
-	            if (quantity > 1) {
-	                cart.getProductsInCart().put(product, quantity - 1);
-	            } else {
-	                cart.removeProduct(product);
-	            }
-	        }
-	    }
 	}
 
 
@@ -186,17 +118,75 @@ public class TippingSystemServlet extends HttpServlet {
 		}
 	}
 
-	private void addTip(HttpServletRequest request) {
-		int orderId = Integer.parseInt(request.getParameter("orderId"));
-		double tipAmount = Double.parseDouble(request.getParameter("tipAmount"));
-		Order order = facade.findByOrderId(orderId);
-		if (order != null) {
-			order.distributeTip(tipAmount);
-			facade.updateOrder(order); // Make sure to handle transaction and persistence context properly
-			request.getSession().setAttribute("tipStatus", "Tip added successfully!");
-		} else {
-			request.getSession().setAttribute("tipStatus", "Order not found.");
-		}
-	}
+    private void addTip(HttpServletRequest request) {
+        int orderId = Integer.parseInt(request.getParameter("orderId"));
+        double tipAmount = Double.parseDouble(request.getParameter("tipAmount"));
+        Order order = facade.findByOrderId(orderId);
+        if (order != null) {
+            order.distributeTip(tipAmount);
+            facade.updateOrder(order);
+            request.getSession().setAttribute("tipStatus", "Tip added successfully!");
+        } else {
+            request.getSession().setAttribute("tipStatus", "Order not found.");
+        }
+    }
+
+    private void finalizeOrder(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        HttpSession session = request.getSession();
+        Order order = (Order) session.getAttribute("currentOrder");
+        double tipAmount = Double.parseDouble(request.getParameter("tipAmount"));
+
+        if (order != null) {
+            order.setTipAmount(tipAmount);
+            order.distributeTip(tipAmount);
+            facade.updateOrder(order);
+
+            session.removeAttribute("currentOrder");
+            session.setAttribute("orderStatus", "Order placed successfully with tip!");
+            response.sendRedirect("thankyou.jsp");  // Redirect to confirmation page
+            
+            session.removeAttribute("cart");
+            
+        } else {
+            session.setAttribute("orderStatus", "Failed to finalize the order.");
+        }
+    }
+
+    private void handleOrderHistory(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
+        String orderType = request.getParameter("orderType");
+        List<Order> orders;
+        if ("tipped".equals(orderType)) {
+            orders = facade.findTippedOrders();
+        } else if ("untipped".equals(orderType)) {
+            orders = facade.findUntippedOrders();
+        } else {
+            orders = facade.findOrdersByCustomerId(1);
+        }
+        request.setAttribute("customerOrders", orders);
+        List<Farm> farms = facade.findAllFarms();
+        request.setAttribute("farms", farms);
+
+        request.getRequestDispatcher("/orderHistory.jsp").forward(request, response);
+    }
+
+
+
+    private void decrementProductQuantity(HttpServletRequest request) {
+        int productId = Integer.parseInt(request.getParameter("productId"));
+        Product product = facade.findByProductId(productId); // Ensure this method is implemented to fetch the product
+        Cart cart = (Cart) request.getSession().getAttribute("cart");
+        if (cart != null && product != null) {
+            if (cart.getProductsInCart().containsKey(product)) {
+                int quantity = cart.getProductsInCart().get(product);
+                if (quantity > 1) {
+                    cart.getProductsInCart().put(product, quantity - 1);
+                } else {
+                    cart.removeProduct(product);
+                }
+            }
+        }
+    }
+
 
 }
+

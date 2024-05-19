@@ -104,7 +104,8 @@ form input[type=number] {
 		
 		<nav>
 			<a href="about.jsp">About</a>
-			 <a href="TippingSystemServlet?action=checkout">Order History</a>
+			 <a href="TippingSystemServlet"> New Order</a>
+
 		</nav>
 	</header>
 	<br>
