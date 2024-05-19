@@ -33,6 +33,7 @@ function validateQuantity(input) {
 </script>
 
 <link rel="stylesheet" type="text/css" href="css/RestClientWeatherCss.css">
+<link rel="stylesheet" type="text/css" href="css/footer.css">
 <script src="${pageContext.request.contextPath}webapp/js/RestClientWeather.js"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <script
@@ -294,6 +295,9 @@ form input[type=number] {
             </table>
         </div>
     </main>
+      <footer>
+        <jsp:include page="footer.jsp" />
+    </footer>
 </body>
 </html>
 <script>
