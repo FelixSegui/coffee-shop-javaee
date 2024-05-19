@@ -20,6 +20,7 @@
 <!DOCTYPE html>
 <html>
 <head>
+<link rel="stylesheet" type="text/css" href="css/footer.css">
 <meta charset="ISO-8859-1">
 <title>Coffee Order</title>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
@@ -200,13 +201,13 @@ form input[type=number] {
 </style>
 <script>
 function openModal() {
-    // Först skapa ordern
+    // Fï¿½rst skapa ordern
     var xhr = new XMLHttpRequest();
     xhr.open('POST', 'TippingSystemServlet', true);
     xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
     xhr.onreadystatechange = function() {
         if (xhr.readyState == 4 && xhr.status == 200) {
-            // När ordern har skapats, öppna modalen
+            // Nï¿½r ordern har skapats, ï¿½ppna modalen
             document.getElementById('myModal').style.display = 'block';
         }
     };
@@ -233,9 +234,9 @@ function submitTip() {
 </script>
 </head>
 <body>
-
 <div style="text-align: center; margin-top: 20px;">
     <a href="TippingSystemServlet">
+
         <img src="${pageContext.request.contextPath}/images/ISprojektLoggaSysa14.png" alt="Logo" style="max-width: 250px;">
     </a>
 </div>
@@ -260,8 +261,9 @@ function submitTip() {
             <td><%= entry.getKey().getProductPrice() * entry.getValue() %> kr</td>
             <td>
                 <form method="POST" action="TippingSystemServlet">
-                    <input type="hidden" name="action" value="remove"> 
-                    <input type="hidden" name="productId" value="<%= entry.getKey().getProductId() %>"> 
+                    <input type="hidden" name="action" value="decrement">
+                    <input type="hidden" name="productId" value="<%= entry.getKey().getProductId() %>">
+                    <input type="hidden" name="currentPage" value="checkout.jsp">
                     <input type="submit" value="Remove from cart">
                 </form>
             </td>
@@ -273,6 +275,7 @@ function submitTip() {
         <tr> 
             <td colspan="4" style="text-align:right;"> 
                 <button type="button" onclick="openModal()">Execute Order</button>
+
             </td> 
         </tr> 
     </table>
@@ -291,6 +294,7 @@ function submitTip() {
 <div class="tip-section">
     <form method="POST" action="TippingSystemServlet">
         <input type="hidden" name="action" value="addTip">
+        <input type="hidden" name="currentPage" value="checkout.jsp">
         <input type="number" name="tipAmount" placeholder="Enter tip amount" min="0" step="any">
         <input type="submit" value="Add Tip">
     </form>
@@ -300,5 +304,13 @@ function submitTip() {
     <strong>Total: <%= cart.getTotalCost() %> kr</strong>
 </div>
 
+
+<form method="POST" action="TippingSystemServlet?action=checkout">
+    <!-- Your form content goes here -->
+</form>
+
+<footer>
+    <jsp:include page="footer.jsp" />
+</footer>
 </body>
 </html>
