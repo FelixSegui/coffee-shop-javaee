@@ -96,17 +96,9 @@ form input[type=number] {
 <body>
 <title>Coffee Order</title>
 <header>
- <div style="margin: 0 auto; width: max-content;">
-         <a href="http://localhost:8080/TippingSystemEJBWebProject/TippingSystemServlet">
-        <img src="${pageContext.request.contextPath}/images/ISprojektLoggaSysa14.png" alt="Logo" style="max-width: 250px;">
-    </a>
-    </div>
-		
-		<nav>
-			<a href="about.jsp">About</a>
-			 <a href="TippingSystemServlet"> New Order</a>
+  <header>
+     <jsp:include page="header.jsp" />
 
-		</nav>
 	</header>
 	<br>
 	<br>
