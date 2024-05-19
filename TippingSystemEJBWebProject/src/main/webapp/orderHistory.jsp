@@ -183,31 +183,34 @@
                 <tbody>
                     <%
                     List<Order> orders = (List<Order>) request.getAttribute("customerOrders");
-                    for (Order order : orders) {
-                        String tipForm = "";
-                        if (order.getTipAmount() <= 0) {
-                            tipForm = "<form action='TippingSystemServlet' method='POST'>" +
-                                      "<input type='hidden' name='action' value='addTip'>" +
-                                      "<input type='hidden' name='orderId' value='" + order.getOrderId() + "'>" +
-                                      "<input type='number' name='tipAmount' placeholder='Enter tip amount' min='0' step='any'>" +
-                                      "<input type='submit' value='Add Tip'></form>";
-                        }
+                    if (orders != null) {
+                        for (Order order : orders) {
+                            String tipForm = "";
+                            if (order.getTipAmount() <= 0) {
+                                tipForm = "<form action=\"thankyou.jsp\" method=\"POST\">" +
+                                          "<input type=\"hidden\" name=\"action\" value=\"addTip\">" +
+                                          "<input type=\"hidden\" name=\"orderId\" value=\"" + order.getOrderId() + "\">" +
+                                          "<input type=\"number\" name=\"tipAmount\" placeholder=\"Enter tip amount\" min=\"0\" step=\"any\">" +
+                                          "<input type=\"submit\" value=\"Add Tip\"></form>";
+                            }
 
-                        String rowStyle = order.getTipAmount() > 0 ? "tipped-order" : "";
-                    %>
-                    <tr class="<%=rowStyle%>">
-                        <td><%=order.getOrderId()%></td>
-                        <td><%=String.format("%.2f", order.getTotalCost())%> kr</td>
-                        <td>
-                            <ul>
-                                <% for (OrderProduct op : order.getOrderProducts()) { %>
-                                <li><%=op.getProduct().getProductName()%> - Quantity: <%=op.getQuantity()%>, Price: <%=String.format("%.2f", op.getProduct().getProductPrice())%> kr</li>
-                                <% } %>
-                            </ul>
-                        </td>
-                        <td><%= order.getTipAmount() > 0 ? String.format("%.2f", order.getTipAmount()) + " kr - Tipped" : tipForm %></td>
-                    </tr>
-                    <%
+                            String rowStyle = order.getTipAmount() > 0 ? "tipped-order" : "";
+                            %>
+                            <tr class="<%=rowStyle%>">
+                                <td><%=order.getOrderId()%></td>
+                                <td><%=String.format("%.2f", order.getTotalCost())%> kr</td>
+                                <td>
+                                    <ul>
+                                        <% for (OrderProduct op : order.getOrderProducts()) { %>
+                                        <li><%=op.getProduct().getProductName()%> - Quantity: <%=op.getQuantity()%>,
+                                            Price: <%=String.format("%.2f", op.getProduct().getProductPrice())%> kr</li>
+                                        <% } %>
+                                    </ul>
+                                </td>
+                                <td><%= order.getTipAmount() > 0 ? String.format("%.2f", order.getTipAmount()) + " kr - Tipped" : tipForm %></td>
+                            </tr>
+                            <%
+                        }
                     }
                     %>
                 </tbody>
