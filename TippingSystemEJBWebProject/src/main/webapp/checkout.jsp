@@ -201,13 +201,13 @@ form input[type=number] {
 </style>
 <script>
 function openModal() {
-    // Fï¿½rst skapa ordern
+    // Först skapa ordern
     var xhr = new XMLHttpRequest();
     xhr.open('POST', 'TippingSystemServlet', true);
     xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
     xhr.onreadystatechange = function() {
         if (xhr.readyState == 4 && xhr.status == 200) {
-            // Nï¿½r ordern har skapats, ï¿½ppna modalen
+            // När ordern har skapats, öppna modalen
             document.getElementById('myModal').style.display = 'block';
         }
     };
@@ -234,9 +234,9 @@ function submitTip() {
 </script>
 </head>
 <body>
+
 <div style="text-align: center; margin-top: 20px;">
     <a href="TippingSystemServlet">
-
         <img src="${pageContext.request.contextPath}/images/ISprojektLoggaSysa14.png" alt="Logo" style="max-width: 250px;">
     </a>
 </div>
@@ -275,7 +275,6 @@ function submitTip() {
         <tr> 
             <td colspan="4" style="text-align:right;"> 
                 <button type="button" onclick="openModal()">Execute Order</button>
-
             </td> 
         </tr> 
     </table>
@@ -291,19 +290,11 @@ function submitTip() {
     </div>
 </div>
 
-<div class="tip-section">
-    <form method="POST" action="TippingSystemServlet">
-        <input type="hidden" name="action" value="addTip">
-        <input type="hidden" name="currentPage" value="checkout.jsp">
-        <input type="number" name="tipAmount" placeholder="Enter tip amount" min="0" step="any">
-        <input type="submit" value="Add Tip">
-    </form>
-</div>
+
 
 <div class="total-section">
     <strong>Total: <%= cart.getTotalCost() %> kr</strong>
 </div>
-
 
 <form method="POST" action="TippingSystemServlet?action=checkout">
     <!-- Your form content goes here -->
