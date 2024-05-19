@@ -187,13 +187,13 @@ form input[type=number] {
 </style>
 <script>
 function openModal() {
-    // Först skapa ordern
+    // Fï¿½rst skapa ordern
     var xhr = new XMLHttpRequest();
     xhr.open('POST', 'TippingSystemServlet', true);
     xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
     xhr.onreadystatechange = function() {
         if (xhr.readyState == 4 && xhr.status == 200) {
-            // När ordern har skapats, öppna modalen
+            // Nï¿½r ordern har skapats, ï¿½ppna modalen
             document.getElementById('myModal').style.display = 'block';
         }
     };
@@ -212,7 +212,7 @@ function submitTip() {
     xhr.onreadystatechange = function() {
         if (xhr.readyState == 4 && xhr.status == 200) {
             closeModal();
-            window.location.href = 'thankyou.jsp'; // Redirect to a thank you page
+            window.location.href = 'thankyouorder.jsp'; // Redirect to a thank you page
         }
     };
     xhr.send('action=finalizeOrder&tipAmount=' + tipAmount);
@@ -220,11 +220,11 @@ function submitTip() {
 </script>
 </head>
 <body>
+
  <header>
      <jsp:include page="header.jsp" />
 
     </header>
-
 <div class="cart" style="width: max-content;">
     <h2>Your Cart</h2>
     <table>
@@ -256,7 +256,7 @@ function submitTip() {
             }
         }
         %>
-       
+
     </table>
 </div>
 
@@ -271,12 +271,10 @@ function submitTip() {
 </div>
 
 
-
 <div class="total-section">
     <strong>Total: <%= cart.getTotalCost() %> kr</strong>
     <button type="button" onclick="openModal()">Execute Order</button>
 </div>
-
 
 
 <footer>
