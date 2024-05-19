@@ -9,6 +9,7 @@
 <head>
     <link rel="stylesheet" type="text/css" href="css/style.css">
     <link rel="stylesheet" type="text/css" href="css/footer.css">
+        <link rel="stylesheet" type="text/css" href="css/header.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
     <meta charset="UTF-8">
     <title>Coffee Order History</title>
@@ -149,15 +150,7 @@
 </head>
 <body>
     <header>
-        <div style="margin: 0 auto; width: max-content;">
-            <a href="TippingSystemServlet">
-                <img src="${pageContext.request.contextPath}/images/ISprojektLoggaSysa14.png" alt="Logo" style="display: block; width: 220px; height: auto;">
-            </a>
-        </div>
-        <nav>
-            <a href="about.jsp">About</a>
-            <a href="TippingSystemServlet?destination=orderHistory">Order History</a>
-        </nav>
+    <jsp:include page="header.jsp" />
     </header>
     <main class="container">
     <%
