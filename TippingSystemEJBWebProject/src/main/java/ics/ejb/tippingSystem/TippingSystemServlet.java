@@ -74,6 +74,8 @@ public class TippingSystemServlet extends HttpServlet {
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
     	    throws ServletException, IOException {
     	    String action = request.getParameter("action");
+    	    String currentPage = request.getParameter("currentPage"); // Get the current page
+
     	    if (action != null) {
     	        if (action.equalsIgnoreCase("add")) {
     	            addToCart(request);
@@ -92,9 +94,14 @@ public class TippingSystemServlet extends HttpServlet {
     	    List<Order> orders = facade.findOrdersByCustomerId(1);
     	    request.getSession().setAttribute("customerOrders", orders);
 
-    	    // Redirect to doGet to avoid re-posting data on refresh
-    	    response.sendRedirect("TippingSystemServlet");
+    	    // Redirect to the current page to avoid re-posting data on refresh
+    	    if (currentPage != null && !currentPage.isEmpty()) {
+    	        response.sendRedirect(currentPage);
+    	    } else {
+    	        response.sendRedirect("TippingSystemServlet"); // Fallback to the servlet
+    	    }
     	}
+
 
     private void decrementProductQuantity(HttpServletRequest request) {
         int productId = Integer.parseInt(request.getParameter("productId"));
