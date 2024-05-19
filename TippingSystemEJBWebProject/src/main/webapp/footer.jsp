@@ -46,7 +46,7 @@
                 <div class="container">
                     <div class="row align-items-center">
                         <div class="col-lg-6 col-sm-7">
-                            <p class="mb-0 f_400">© Coffe House Inc.. 2024 All rights reserved.</p>
+                            <p class="mb-0 f_400">© Coffee House Inc.. 2024 All rights reserved.</p>
                         </div>
 
                     </div>
