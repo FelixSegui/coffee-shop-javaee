@@ -97,12 +97,14 @@ form input[type=number] {
 <title>Coffee Order</title>
 <header>
  <div style="margin: 0 auto; width: max-content;">
-        <img src="${pageContext.request.contextPath}/images/ISprojektLoggaSysa14.png" alt="Logo" style="display: block; width: 220px; height: auto;">
+         <a href="http://localhost:8080/TippingSystemEJBWebProject/TippingSystemServlet">
+        <img src="${pageContext.request.contextPath}/images/ISprojektLoggaSysa14.png" alt="Logo" style="max-width: 250px;">
+    </a>
     </div>
 		
 		<nav>
 			<a href="about.jsp">About</a>
-			 <a href="index.jsp"> New Order</a>
+			 <a href="TippingSystemServlet?action=checkout">Order History</a>
 		</nav>
 	</header>
 	<br>
