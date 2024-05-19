@@ -3,6 +3,8 @@
 <!DOCTYPE html>
 <html>
 <head>
+<link rel="stylesheet" type="text/css" href="css/footer.css">
+<link rel="stylesheet" type="text/css" href="css/header.css">
 <style>
 body {
 	font-family: 'Arial', sans-serif;
@@ -96,13 +98,16 @@ form input[type=number] {
 <body>
 <title>Coffee Order</title>
 <header>
-  <header>
+
      <jsp:include page="header.jsp" />
 
 	</header>
 	<br>
 	<br>
 <h2>Thank you for your tip!</h2>
+<footer>
+        <jsp:include page="footer.jsp" />
+    </footer>
 </body>
 
 </html>
