@@ -71,26 +71,46 @@ public class TippingSystemServlet extends HttpServlet {
     }
 	
 
-	protected void doPost(HttpServletRequest request, HttpServletResponse response)
-		    throws ServletException, IOException {
-		    String action = request.getParameter("action");
-		    if (action != null && action.equalsIgnoreCase("add")) {
-		        addToCart(request);
-		    } else if (action.equalsIgnoreCase("remove")) {
-		        removeFromCart(request);
-		    } else if (action.equalsIgnoreCase("executeOrder")) {
-		        executeOrder(request);
-		    } else if (action != null && action.equalsIgnoreCase("addTip")) {
-		        addTip(request);
-		    }
+    protected void doPost(HttpServletRequest request, HttpServletResponse response)
+    	    throws ServletException, IOException {
+    	    String action = request.getParameter("action");
+    	    if (action != null) {
+    	        if (action.equalsIgnoreCase("add")) {
+    	            addToCart(request);
+    	        } else if (action.equalsIgnoreCase("remove")) {
+    	            removeFromCart(request); // Use the updated removeFromCart method
+    	        } else if (action.equalsIgnoreCase("executeOrder")) {
+    	            executeOrder(request);
+    	        } else if (action.equalsIgnoreCase("addTip")) {
+    	            addTip(request);
+    	        } else if (action.equalsIgnoreCase("decrement")) {
+    	            decrementProductQuantity(request); // Handle the decrement action
+    	        }
+    	    }
 
-		    // Fetch orders and set them in the session before redirecting
-		    List<Order> orders = facade.findOrdersByCustomerId(1);
-		    request.getSession().setAttribute("customerOrders", orders);
+    	    // Fetch orders and set them in the session before redirecting
+    	    List<Order> orders = facade.findOrdersByCustomerId(1);
+    	    request.getSession().setAttribute("customerOrders", orders);
 
-		    // Redirect to doGet to avoid re-posting data on refresh
-		    response.sendRedirect("TippingSystemServlet");
-		}
+    	    // Redirect to doGet to avoid re-posting data on refresh
+    	    response.sendRedirect("TippingSystemServlet");
+    	}
+
+    private void decrementProductQuantity(HttpServletRequest request) {
+        int productId = Integer.parseInt(request.getParameter("productId"));
+        Product product = facade.findByProductId(productId); // Ensure this method is implemented to fetch the product
+        Cart cart = (Cart) request.getSession().getAttribute("cart");
+        if (cart != null && product != null) {
+            if (cart.getProductsInCart().containsKey(product)) {
+                int quantity = cart.getProductsInCart().get(product);
+                if (quantity > 1) {
+                    cart.getProductsInCart().put(product, quantity - 1);
+                } else {
+                    cart.removeProduct(product);
+                }
+            }
+        }
+    }
 
 
 	private void addToCart(HttpServletRequest request) {
@@ -106,13 +126,21 @@ public class TippingSystemServlet extends HttpServlet {
 	}
 
 	private void removeFromCart(HttpServletRequest request) {
-		int productId = Integer.parseInt(request.getParameter("productId"));
-		Product product = facade.findByProductId(productId); // Ensure this method is implemented to fetch the product
-		Cart cart = (Cart) request.getSession().getAttribute("cart");
-		if (cart != null && product != null) {
-			cart.removeProduct(product);
-		}
+	    int productId = Integer.parseInt(request.getParameter("productId"));
+	    Product product = facade.findByProductId(productId); // Ensure this method is implemented to fetch the product
+	    Cart cart = (Cart) request.getSession().getAttribute("cart");
+	    if (cart != null && product != null) {
+	        if (cart.getProductsInCart().containsKey(product)) {
+	            int quantity = cart.getProductsInCart().get(product);
+	            if (quantity > 1) {
+	                cart.getProductsInCart().put(product, quantity - 1);
+	            } else {
+	                cart.removeProduct(product);
+	            }
+	        }
+	    }
 	}
+
 
 	private void executeOrder(HttpServletRequest request) {
 		HttpSession session = request.getSession();
