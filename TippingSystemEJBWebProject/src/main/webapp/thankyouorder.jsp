@@ -22,6 +22,8 @@
 
     </header>
     <h2>Thank you for your order! Your order ${orderId} will be ready soon. </h2>
-
+ <footer>
+        <jsp:include page="footer.jsp" />
+    </footer>
 </body>
 </html>
