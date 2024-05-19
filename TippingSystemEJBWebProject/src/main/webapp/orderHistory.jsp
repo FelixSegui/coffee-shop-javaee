@@ -22,10 +22,7 @@
             color: #333;
         }
 
-        header h1 {
-            margin: 50px;
-            flex-grow: 1;
-        }
+       
 
         nav {
             display: flex;
