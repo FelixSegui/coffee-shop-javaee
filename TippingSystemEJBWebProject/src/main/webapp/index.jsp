@@ -196,62 +196,64 @@ form input[type=number] {
             </table>
         </div>
        
-        <div class="cart">
-            <h2>Your Cart</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Product</th>
-                        <th>Quantity</th>
-                        <th>Subtotal</th>
-                        <th>Action</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <%
-                    Cart cart = (Cart) session.getAttribute("cart");
-                    if (cart != null && !cart.getProductsInCart().isEmpty()) {
-                        for (Map.Entry<Product, Integer> entry : cart.getProductsInCart().entrySet()) {
-                    %>
-                    <tr>
-                        <td><%=entry.getKey().getProductName()%></td>
-                        <td><%=entry.getValue()%></td>
-                        <td><%=entry.getKey().getProductPrice() * entry.getValue()%> kr</td>
-                        <td>
-                            <form method="POST" action="TippingSystemServlet">
-                                <input type="hidden" name="action" value="remove">
-                                <input type="hidden" name="productId" value="<%=entry.getKey().getProductId()%>">
-                                <input type="submit" value="Remove from cart">
-                            </form>
-                        </td>
-                    </tr>
-                    <%
-                        }
-                    %>
-                    <tr>
-                        <td></td>
-                        <td>Total:</td>
-                        <td><%=cart.getTotalCost()%> kr</td>
-                    </tr>
-                    <tr>
-                        <td colspan="4" style="text-align:right;">
-                            <form method="POST" action="checkout.jsp">
-                                <input type="submit" value="Proceed to checkout">
-                            </form>
-                        </td>
-                    </tr>
-                    <%
-                    } else {
-                    %>
-                    <tr>
-                        <td colspan="4" style="text-align:center;">Your cart is empty.</td>
-                    </tr>
-                    <%
-                    }
-                    %>
-                </tbody>
-            </table>
-        </div>
+     <div class="cart">
+    <h2>Your Cart</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Subtotal</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <%
+            Cart cart = (Cart) session.getAttribute("cart");
+            if (cart != null && !cart.getProductsInCart().isEmpty()) {
+                for (Map.Entry<Product, Integer> entry : cart.getProductsInCart().entrySet()) {
+            %>
+            <tr>
+                <td><%=entry.getKey().getProductName()%></td>
+                <td><%=entry.getValue()%></td>
+                <td><%=entry.getKey().getProductPrice() * entry.getValue()%> kr</td>
+                <td>
+                    <form method="POST" action="TippingSystemServlet">
+                        <input type="hidden" name="action" value="decrement">
+                        <input type="hidden" name="productId" value="<%=entry.getKey().getProductId()%>">
+                        <input type="submit" value="Remove from cart">
+                    </form>
+                </td>
+            </tr>
+            <%
+                }
+            %>
+            <tr>
+                <td></td>
+                <td>Total:</td>
+                <td><%=cart.getTotalCost()%> kr</td>
+            </tr>
+            <tr>
+                <td colspan="4" style="text-align:right;">
+                    <form method="POST" action="checkout.jsp">
+                        <input type="submit" value="Proceed to checkout">
+                    </form>
+                </td>
+            </tr>
+            <%
+            } else {
+            %>
+            <tr>
+                <td colspan="4" style="text-align:center;">Your cart is empty.</td>
+            </tr>
+            <%
+            }
+            %>
+        </tbody>
+    </table>
+</div>
+
+
     </main>
       <footer>
         <jsp:include page="footer.jsp" />
