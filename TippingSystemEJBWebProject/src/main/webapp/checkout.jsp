@@ -212,7 +212,7 @@ function submitTip() {
     xhr.onreadystatechange = function() {
         if (xhr.readyState == 4 && xhr.status == 200) {
             closeModal();
-            window.location.href = 'thankyou.jsp'; // Redirect to a thank you page
+            window.location.href = 'thankyouorder.jsp'; // Redirect to a thank you page
         }
     };
     xhr.send('action=finalizeOrder&tipAmount=' + tipAmount);
@@ -225,7 +225,6 @@ function submitTip() {
      <jsp:include page="header.jsp" />
 
     </header>
-
 <div class="cart" style="width: max-content;">
     <h2>Your Cart</h2>
     <table>
@@ -271,14 +270,6 @@ function submitTip() {
     </div>
 </div>
 
-<div class="tip-section">
-    <form method="POST" action="TippingSystemServlet">
-        <input type="hidden" name="action" value="addTip">
-        <input type="hidden" name="currentPage" value="checkout.jsp">
-        <input type="number" name="tipAmount" placeholder="Enter tip amount" min="0" step="any">
-        <input type="submit" value="Add Tip">
-    </form>
-</div>
 
 <div class="total-section">
     <strong>Total: <%= cart.getTotalCost() %> kr</strong>
