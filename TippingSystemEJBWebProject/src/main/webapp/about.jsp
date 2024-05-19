@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <link rel="stylesheet" type="text/css" href="css/RestClientWeatherCss.css">
+    <link rel="stylesheet" type="text/css" href="${pageContext.request.contextPath}/css/RestClientWeatherCss.css">
+    <link rel="stylesheet" type="text/css" href="css/header.css">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
     <meta charset="UTF-8">
@@ -14,9 +15,9 @@
             padding: 20px;
             color: #333;
             display: flex;
-            justify-content: center;
+            flex-direction: column; /* Ensures the header is at the top */
             align-items: center;
-            height: 100vh;
+            min-height: 100vh;
         }
 
         .container {
@@ -26,6 +27,7 @@
             box-shadow: 0 2px 5px rgba(0,0,0,0.1);
             border-radius: 8px;
             text-align: center;
+            margin-top: 20px; /* Adds some space between header and content */
         }
 
         .container img {
@@ -46,11 +48,11 @@
     </style>
 </head>
 <body>
-    <div class="container">
-    
-       <a href="http://localhost:8080/TippingSystemEJBWebProject/TippingSystemServlet">
+    <!-- Include the header.jsp here -->
+    <jsp:include page="header.jsp" />
 
-            <img src="${pageContext.request.contextPath}/images/ISprojektLoggaSysa14.png" alt="Logo">
+    <div class="container">
+        <a href="http://localhost:8080/TippingSystemEJBWebProject/TippingSystemServlet">
         </a>
         <h1>About Us</h1>
         <p>Welcome to our Coffee Ordering System. Here at Coffee House, we are dedicated to providing the best coffee experience. Our system allows you to conveniently order your favorite coffee online.</p>
