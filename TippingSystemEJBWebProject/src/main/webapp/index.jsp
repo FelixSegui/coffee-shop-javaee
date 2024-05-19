@@ -52,23 +52,21 @@ src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js">
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
     border-radius: 8px;
     margin: 10px 0;
-    width: 100%;
+    width: 60%;
 }
 
-.product-list {
-    margin-top: 60px; /* Add some top margin to avoid overlap */
-}
+
 
 .cart {
-    position: fixed;
-    top: 20px;
-    right: 50px;  /* Adjust this value to find the right balance */
-    width: 500px;
-    padding: 10px;
-    background-color: #fff;
-    border-radius: 5px;
-    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
-    overflow: auto;
+   
+    flex: 1;
+            background: white;
+            padding: 10px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            margin: 10px;
+            height: fit-content;
+            width: 30%;
 }
 
 
