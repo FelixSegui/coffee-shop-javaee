@@ -43,8 +43,6 @@ public class TippingSystemServlet extends HttpServlet {
     	    if (action != null) {
     	        if (action.equalsIgnoreCase("add")) {
     	            addToCart(request);
-    	        } else if (action.equalsIgnoreCase("remove")) {
-    	            removeFromCart(request); // Use the updated removeFromCart method
     	        } else if (action.equalsIgnoreCase("executeOrder")) {
     	            executeOrder(request);
     	        } else if (action.equalsIgnoreCase("addTip")) {
