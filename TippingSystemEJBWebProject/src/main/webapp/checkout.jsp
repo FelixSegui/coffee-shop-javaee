@@ -22,6 +22,8 @@
 <html>
 <head>
 <link rel="stylesheet" type="text/css" href="css/footer.css">
+<link rel="stylesheet" type="text/css" href="css/header.css">
+
 <meta charset="ISO-8859-1">
 <title>Coffee Order</title>
 <style>
@@ -58,25 +60,16 @@ nav a {
     align-items: flex-start;
 }
 
-.product-list, .cart, .order-history {
-    background: white;
+.cart {
+ background: white;
     padding: 20px;
     box-shadow: 0 2px 5px rgba(0,0,0,0.1);
     border-radius: 8px;
     margin: 10px 0;
-    width: 100%;
+    width: 100%; /* Justera bredden efter behov */
+    margin-top: 50px; /* Flytta ner kundvagnen från header */
 }
 
-.product-list {
-    margin-top: 60px; /* Add some top margin to avoid overlap */
-}
-
-.cart {
-    position: fixed;
-    top: 30px;
-    left: 20px;
-    width: 300px;
-}
 
 table {
     width: 100%;
@@ -95,18 +88,18 @@ th {
 }
 
 input[type=number], input[type=submit] {
-    padding: 8px;
+    padding: 10px 20px;
     margin-top: 5px;
     border-radius: 4px;
     border: 1px solid #ccc;
-}
-
-input[type=submit] {
-    background-color: #00b4d8;
+     background-color: #00b4d8;
     color: white;
     cursor: pointer;
-    border: none;
+   ;
+    
+    
 }
+
 
 input[type=submit]:hover {
     background-color: #0077b6;
@@ -148,17 +141,21 @@ form input[type=number] {
 .total-section {
     font-size: 1.2em;
     font-weight: bold;
+    margin-top: 20px;
+    height: 50px;
+    display: flex;
+    width: 70%;
+    
 }
 
 </style>
 </head>
 <body>
+<header>
+     <jsp:include page="header.jsp" />
 
- <div style="text-align: center; margin-top: 20px;">
-    <a href="http://localhost:8080/TippingSystemEJBWebProject/TippingSystemServlet">
-        <img src="${pageContext.request.contextPath}/images/ISprojektLoggaSysa14.png" alt="Logo" style="max-width: 250px;">
-    </a>
-</div>
+    </header>
+ <main class = "container">
 
 <div class="cart" style="width: max-content;">
     <h2>Your Cart</h2>
@@ -179,7 +176,7 @@ form input[type=number] {
             <td><%= entry.getValue() %></td>
             <td><%= entry.getKey().getProductPrice() * entry.getValue() %> kr</td>
             <td>
-                <form method="POST" action="TippingSystemServlet">
+                <form method="POST" action="checkout.jsp">
                     <input type="hidden" name="action" value="remove"> 
                     <input type="hidden" name="productId" value="<%= entry.getKey().getProductId() %>"> 
                     <input type="submit" value="Remove from cart">
@@ -216,6 +213,7 @@ form input[type=number] {
 <form method="POST" action="TippingSystemServlet?action=checkout">
     <!-- Your form content goes here -->
 </form>
+</main>
       <footer>
         <jsp:include page="footer.jsp" />
     </footer>
