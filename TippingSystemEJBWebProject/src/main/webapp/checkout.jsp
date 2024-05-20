@@ -229,14 +229,19 @@ form input[type=number] {
 </div>
 
 <!-- Modal for adding tip -->
+<!-- Modal for adding tip -->
 <div id="myModal" class="modal">
     <div class="modal-content">
         <span class="close" onclick="closeModal()">&times;</span>
         <h2>Add Tip to Your Order</h2>
         <input type="text" id="tipAmount" placeholder="Enter tip amount" style="width: 100%;" oninput="validateTipInput(this)" onkeypress="restrictInput(event)" onkeydown="restrictBackspace(event)">
-        <button onclick="submitTip()">Add Tip and Confirm Order</button>
+        <div style="display: flex; justify-content: space-between; margin-top: 10px;">
+            <button onclick="submitTip()">Add Tip and Confirm Order</button>
+            <button onclick="noTip()">No Tip and Confirm Order</button>
+        </div>
     </div>
 </div>
+
 
 <script>
 function restrictInput(event) {
@@ -316,7 +321,21 @@ function submitTip() {
     };
     xhr.send('action=finalizeOrder&tipAmount=' + tipAmount);
 }
+
+function noTip() {
+    var xhr = new XMLHttpRequest();
+    xhr.open('POST', 'TippingSystemServlet', true);
+    xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+    xhr.onreadystatechange = function() {
+        if (xhr.readyState == 4 && xhr.status == 200) {
+            closeModal();
+            window.location.href = 'thankyouorder.jsp';
+        }
+    };
+    xhr.send('action=finalizeOrder&tipAmount=0');
+}
 </script>
+
 
 
 <div class="total-section">
