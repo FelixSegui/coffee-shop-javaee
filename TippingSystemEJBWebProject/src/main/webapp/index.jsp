@@ -342,13 +342,17 @@ aside {
                     <td>Total:</td>
                     <td><%=cart.getTotalCost()%> kr</td>
                 </tr>
-                <tr>
-                    <td colspan="4" style="text-align:right;">
-                        <form method="POST" action="checkout.jsp">
-                            <input type="submit" value="Proceed to checkout">
-                        </form>
-                    </td>
-                </tr>
+<tr>
+    <td colspan="4" style="text-align:right;">
+        <form method="POST" action="checkout.jsp" style="display:inline;">
+            <input type="submit" value="Proceed to checkout">
+        </form>
+        <form method="POST" action="TippingSystemServlet" style="display:inline;">
+            <input type="hidden" name="action" value="clearCart">
+            <input type="submit" value="Clear Cart">
+        </form>
+    </td>
+</tr>
                 <%
                 } else {
                 %>
