@@ -14,19 +14,30 @@ import jakarta.persistence.TypedQuery;
 @Stateless
 public class ProductEAOImpl implements ProductEAOLocal {
    
-	@PersistenceContext(unitName="LabEJBSql")
-	private EntityManager em;
-	/**
-	* Default constructor.
-	*/
-	public ProductEAOImpl() {
-	}
-	public Product findByProductId(int ProductId){
-	return em.find(Product.class, ProductId);
-	}
+    @PersistenceContext(unitName="LabEJBSql")
+    private EntityManager em;
 
-	@Override
-	public List<Product> findAllProducts() {
-	    return em.createNamedQuery("Product.findAll", Product.class).getResultList();
-	}
+    /**
+     * Default constructor.
+     */
+    public ProductEAOImpl() {
+    }
+
+    public Product findByProductId(int ProductId){
+        return em.find(Product.class, ProductId);
+    }
+
+    @Override
+    public List<Product> findAllProducts() {
+        return em.createNamedQuery("Product.findAll", Product.class).getResultList();
+    }
+    
+    @Override
+    public List<Product> findTopSellingProducts() {
+        TypedQuery<Product> query = em.createQuery(
+            "SELECT p FROM Product p JOIN p.orderProducts op GROUP BY p ORDER BY SUM(op.quantity) DESC", 
+            Product.class
+        );
+        return query.setMaxResults(3).getResultList();
+    }
 }

@@ -10,6 +10,8 @@ public interface ProductEAOLocal {
 	public Product findByProductId(int ProductId); 
 
 	public List<Product> findAllProducts();
+
+	public List<Product> findTopSellingProducts();
 	
 
 }
