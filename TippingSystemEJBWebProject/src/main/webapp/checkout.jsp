@@ -185,39 +185,7 @@ form input[type=number] {
 	cursor: pointer;
 }
 </style>
-<script>
-function openModal() {
-    // F�rst skapa ordern
-    var xhr = new XMLHttpRequest();
-    xhr.open('POST', 'TippingSystemServlet', true);
-    xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-    xhr.onreadystatechange = function() {
-        if (xhr.readyState == 4 && xhr.status == 200) {
-            // N�r ordern har skapats, �ppna modalen
-            document.getElementById('myModal').style.display = 'block';
-        }
-    };
-    xhr.send('action=executeOrder');
-}
 
-function closeModal() {
-    document.getElementById('myModal').style.display = 'none';
-}
-
-function submitTip() {
-    var tipAmount = document.getElementById('tipAmount').value;
-    var xhr = new XMLHttpRequest();
-    xhr.open('POST', 'TippingSystemServlet', true);
-    xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
-    xhr.onreadystatechange = function() {
-        if (xhr.readyState == 4 && xhr.status == 200) {
-            closeModal();
-            window.location.href = 'thankyouorder.jsp'; // Redirect to a thank you page
-        }
-    };
-    xhr.send('action=finalizeOrder&tipAmount=' + tipAmount);
-}
-</script>
 </head>
 <body>
 
@@ -265,10 +233,90 @@ function submitTip() {
     <div class="modal-content">
         <span class="close" onclick="closeModal()">&times;</span>
         <h2>Add Tip to Your Order</h2>
-        <input type="number" id="tipAmount" placeholder="Enter tip amount" min="0" step="any" style="width: 100%;">
+        <input type="text" id="tipAmount" placeholder="Enter tip amount" style="width: 100%;" oninput="validateTipInput(this)" onkeypress="restrictInput(event)" onkeydown="restrictBackspace(event)">
         <button onclick="submitTip()">Add Tip and Confirm Order</button>
     </div>
 </div>
+
+<script>
+function restrictInput(event) {
+    const keyCode = event.which || event.keyCode;
+
+    // Allow only numeric keys and one decimal point
+    if (keyCode < 48 || keyCode > 57) {
+        if (keyCode !== 46 || event.target.value.includes('.')) {
+            event.preventDefault();
+        }
+    }
+}
+
+function restrictBackspace(event) {
+    const keyCode = event.which || event.keyCode;
+    
+    // Allow backspace and delete keys
+    if (keyCode === 8 || keyCode === 46) {
+        return;
+    }
+
+    // Prevent input from being negative
+    if (event.target.value.startsWith('-')) {
+        event.preventDefault();
+    }
+}
+
+function validateTipInput(input) {
+    // Remove any non-digit characters except the decimal point
+    const sanitizedValue = input.value.replace(/[^0-9.]/g, '');
+    
+    // Prevent entering multiple decimal points
+    if ((sanitizedValue.match(/\./g) || []).length > 1) {
+        input.setCustomValidity('Invalid input. Multiple decimal points are not allowed.');
+    } else {
+        // Clear custom validity if the input is valid
+        input.setCustomValidity('');
+    }
+
+    // Remove leading zeros unless it is "0." for decimal input
+    if (sanitizedValue.length > 1 && sanitizedValue[0] === '0' && sanitizedValue[1] !== '.') {
+        input.value = sanitizedValue.substring(1);
+    } else {
+        input.value = sanitizedValue;
+    }
+
+    // Trigger the validation message immediately
+    input.reportValidity();
+}
+
+function openModal() {
+    var xhr = new XMLHttpRequest();
+    xhr.open('POST', 'TippingSystemServlet', true);
+    xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+    xhr.onreadystatechange = function() {
+        if (xhr.readyState == 4 && xhr.status == 200) {
+            document.getElementById('myModal').style.display = 'block';
+        }
+    };
+    xhr.send('action=executeOrder');
+}
+
+function closeModal() {
+    document.getElementById('myModal').style.display = 'none';
+}
+
+function submitTip() {
+    var tipAmount = document.getElementById('tipAmount').value;
+    var xhr = new XMLHttpRequest();
+    xhr.open('POST', 'TippingSystemServlet', true);
+    xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+    xhr.onreadystatechange = function() {
+        if (xhr.readyState == 4 && xhr.status == 200) {
+            closeModal();
+            window.location.href = 'thankyouorder.jsp';
+        }
+    };
+    xhr.send('action=finalizeOrder&tipAmount=' + tipAmount);
+}
+</script>
 
 
 <div class="total-section">
