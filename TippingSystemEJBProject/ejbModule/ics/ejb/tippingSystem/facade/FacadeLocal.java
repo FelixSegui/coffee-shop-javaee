@@ -15,11 +15,11 @@ public Product findByProductId(int ProductId);
 public Customer findByCustomerId(int CustomerId);
 public Reseller findByResellerId(int resellerId);
 public List<Product> findAllProducts();
-List<Order> findOrdersByCustomerId(int customerId);
 public Order findByOrderId(int orderId);
 public Order createOrder(Order order);
 public void updateOrder(Order order);
 List<Farm> findAllFarms();
+List<Order> findOrdersByCustomerId(int customerId);
 List<Order> findTippedOrders();
 List<Order> findUntippedOrders();
 
