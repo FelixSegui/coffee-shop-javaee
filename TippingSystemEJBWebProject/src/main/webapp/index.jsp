@@ -275,25 +275,6 @@ aside {
 </head>
 <body>
 <header>
-    <div class="top-selling-products">
-        <h2>Top Sellers</h2>
-        <ul>
-            <%
-            List<Product> topSellingProducts = (List<Product>) request.getAttribute("topSellingProducts");
-            if (topSellingProducts != null) {
-                for (Product product : topSellingProducts) {
-                    int quantitySold = 0;
-                    for (OrderProduct op : product.getOrderProducts()) {
-                        quantitySold += op.getQuantity();
-                    }
-            %>
-            <li><%= product.getProductName() %> - <%= quantitySold %> sold</li>
-            <%
-                }
-            }
-            %>
-        </ul>
-    </div>
     <div class="logo">
         <a href="TippingSystemServlet">
             <img src="${pageContext.request.contextPath}/images/ISprojektLoggaSysa14.png" alt="Logo" style="max-width: 250px;">
@@ -415,6 +396,25 @@ aside {
                 %>
             </tbody>
         </table>
+    </div>
+    <div class="top-selling-products">
+        <h2>Top Sellers</h2>
+        <ul>
+            <%
+            List<Product> topSellingProducts = (List<Product>) request.getAttribute("topSellingProducts");
+            if (topSellingProducts != null) {
+                for (Product product : topSellingProducts) {
+                    int quantitySold = 0;
+                    for (OrderProduct op : product.getOrderProducts()) {
+                        quantitySold += op.getQuantity();
+                    }
+            %>
+            <li><%= product.getProductName() %> - <%= quantitySold %> sold</li>
+            <%
+                }
+            }
+            %>
+        </ul>
     </div>
 </main>
 <footer>
