@@ -65,8 +65,8 @@ button:hover {
 .container {
 	display: flex;
 	flex-direction: row;
-	 align-items: flex-start;
-     justify-content: space-between;
+	align-items: flex-start;
+	justify-content: space-between;
 }
 
 .cart {
@@ -76,7 +76,6 @@ button:hover {
 	border-radius: 8px;
 	margin: 10px 0;
 	width: 60%;
-	
 }
 
 table {
@@ -185,14 +184,13 @@ form input[type=number] {
 	cursor: pointer;
 }
 </style>
-
 </head>
 <body>
 
- <header>
-     <jsp:include page="header.jsp" />
+<header>
+    <jsp:include page="header.jsp" />
+</header>
 
-    </header>
 <div class="cart" style="width: max-content;">
     <h2>Your Cart</h2>
     <table>
@@ -224,11 +222,9 @@ form input[type=number] {
             }
         }
         %>
-
     </table>
 </div>
 
-<!-- Modal for adding tip -->
 <!-- Modal for adding tip -->
 <div id="myModal" class="modal">
     <div class="modal-content">
@@ -241,7 +237,6 @@ form input[type=number] {
         </div>
     </div>
 </div>
-
 
 <script>
 function restrictInput(event) {
@@ -336,13 +331,10 @@ function noTip() {
 }
 </script>
 
-
-
 <div class="total-section">
     <strong>Total: <%= cart.getTotalCost() %> kr</strong>
     <button type="button" onclick="openModal()">Execute Order</button>
 </div>
-
 
 <footer>
     <jsp:include page="footer.jsp" />

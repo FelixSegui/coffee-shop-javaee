@@ -72,6 +72,11 @@ public class Facade implements FacadeLocal {
 	public List<Farm> findAllFarms() {
 		return FarmEAO.findAllFarms();
 	}
+    
+    @Override
+    public List<Product> findTopSellingProducts() {
+        return ProductEAO.findTopSellingProducts();
+    }
 
 
     
