@@ -138,10 +138,16 @@ public class TippingSystemServlet extends HttpServlet {
             order.setTipAmount(tipAmount);
             order.distributeTip(tipAmount);
             facade.updateOrder(order);
+            
+            session.setAttribute("tipAmount", tipAmount);
+            session.setAttribute("order", order);
+            session.setAttribute("totalCost", order.getTotalCost());
+
+
 
             session.removeAttribute("currentOrder");
             session.setAttribute("orderStatus", "Order placed successfully with tip!");
-            response.sendRedirect("thankyou.jsp");  // Redirect to confirmation page
+            response.sendRedirect("thankyouorder.jsp");  // Redirect to confirmation page
             
             session.removeAttribute("cart");
             
@@ -184,7 +190,6 @@ public class TippingSystemServlet extends HttpServlet {
             }
         }
     }
-
-
+    
 }
 
