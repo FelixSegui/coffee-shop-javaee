@@ -3,49 +3,13 @@
 <head>
     <link rel="stylesheet" type="text/css" href="${pageContext.request.contextPath}/css/RestClientWeatherCss.css">
     <link rel="stylesheet" type="text/css" href="css/header.css">
+    <link rel="stylesheet" type="text/css" href="css/about.css">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
     <meta charset="UTF-8">
     <title>About Us</title>
-    <style>
-        body {
-            font-family: 'Arial', sans-serif;
-            background-color: #f4f4f9;
-            margin: 0;
-            padding: 20px;
-            color: #333;
-            display: flex;
-            flex-direction: column; /* Ensures the header is at the top */
-            align-items: center;
-            min-height: 100vh;
-        }
+   
 
-        .container {
-            max-width: 800px;
-            padding: 20px;
-            background: white;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-            border-radius: 8px;
-            text-align: center;
-            margin-top: 20px; /* Adds some space between header and content */
-        }
-
-        .container img {
-            display: block;
-            margin: 0 auto;
-            width: 220px;
-            height: auto;
-        }
-
-        h1 {
-            text-align: center;
-        }
-
-        p {
-            line-height: 1.6;
-            text-align: left;
-        }
-    </style>
 </head>
 <body>
     <!-- Include the header.jsp here -->

@@ -1,0 +1,39 @@
+@charset "ISO-8859-1";
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 20px;
+            color: #333;
+            display: flex;
+            flex-direction: column; /* Ensures the header is at the top */
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            padding: 20px;
+            background: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px; /* Adds some space between header and content */
+        }
+
+        .container img {
+            display: block;
+            margin: 0 auto;
+            width: 220px;
+            height: auto;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        p {
+            line-height: 1.6;
+            text-align: left;
+        }
