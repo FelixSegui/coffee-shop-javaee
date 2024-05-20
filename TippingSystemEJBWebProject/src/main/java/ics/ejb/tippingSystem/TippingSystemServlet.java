@@ -26,6 +26,9 @@ public class TippingSystemServlet extends HttpServlet {
     protected void doGet(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         List<Product> products = facade.findAllProducts();
         request.setAttribute("products", products);
+        
+        List<Product> topSellingProducts = facade.findTopSellingProducts();
+        request.setAttribute("topSellingProducts", topSellingProducts);
 
         String destination = request.getParameter("destination");
         if ("orderHistory".equals(destination)) {
@@ -34,6 +37,7 @@ public class TippingSystemServlet extends HttpServlet {
             request.getRequestDispatcher("/index.jsp").forward(request, response);
         }
     }
+    
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
     	    throws ServletException, IOException {

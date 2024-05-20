@@ -6,6 +6,7 @@
 <%@ page import="ics.ejb.tippingSystem.Customer"%>
 <%@ page import="ics.ejb.tippingSystem.Product"%>
 <%@ page import="ics.ejb.tippingSystem.Cart"%>
+<%@ page import="ics.ejb.tippingSystem.OrderProduct"%>
 <%@ page import="ics.eao.tippingSystem.ResellerEAOImpl"%>
 <%@ page import="ics.eao.tippingSystem.CustomerEAOImpl"%>
 <%@ page import="ics.eao.tippingSystem.ProductEAOImpl"%>
@@ -71,6 +72,18 @@ header .logo {
     align-items: center;
     flex-grow: 1;
     justify-content: center; /* Center the logo */
+}
+
+header .top-selling-products {
+    position: absolute;
+    right: 8%; 
+    transform: translateX(-50%); 
+    top: 50px; 
+    width: 200px; 
+    background-color: white; 
+    padding: 10px; 
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); 
+    border-radius: 8px; 
 }
 
 header nav {
@@ -262,6 +275,25 @@ aside {
 </head>
 <body>
 <header>
+    <div class="top-selling-products">
+        <h2>Top Sellers</h2>
+        <ul>
+            <%
+            List<Product> topSellingProducts = (List<Product>) request.getAttribute("topSellingProducts");
+            if (topSellingProducts != null) {
+                for (Product product : topSellingProducts) {
+                    int quantitySold = 0;
+                    for (OrderProduct op : product.getOrderProducts()) {
+                        quantitySold += op.getQuantity();
+                    }
+            %>
+            <li><%= product.getProductName() %> - <%= quantitySold %> sold</li>
+            <%
+                }
+            }
+            %>
+        </ul>
+    </div>
     <div class="logo">
         <a href="TippingSystemServlet">
             <img src="${pageContext.request.contextPath}/images/ISprojektLoggaSysa14.png" alt="Logo" style="max-width: 250px;">
