@@ -9,6 +9,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import jakarta.servlet.http.HttpSession;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
@@ -40,7 +41,7 @@ public class TippingSystemServlet extends HttpServlet {
 
     protected void doPost(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String action = request.getParameter("action");
-        String currentPage = request.getParameter("currentPage"); // Get the current page
+        String currentPage = request.getParameter("currentPage");
 
         if (action != null) {
             if (action.equalsIgnoreCase("add")) {
@@ -48,32 +49,30 @@ public class TippingSystemServlet extends HttpServlet {
             } else if (action.equalsIgnoreCase("executeOrder")) {
                 executeOrder(request);
             } else if (action.equalsIgnoreCase("addTip")) {
-                addTip(request);
+                addTip(request, response);
             } else if (action.equalsIgnoreCase("decrement")) {
-                decrementProductQuantity(request); // Handle the decrement action
+                decrementProductQuantity(request);
             } else if ("finalizeOrder".equalsIgnoreCase(action)) {
                 finalizeOrder(request, response);
             } else if ("clearCart".equalsIgnoreCase(action)) {
-                clearCart(request); // Handle clear cart action
+                clearCart(request);
             }
         }
 
-        // Fetch orders and set them in the session before redirecting
         List<Order> orders = facade.findOrdersByCustomerId(1);
         request.getSession().setAttribute("customerOrders", orders);
 
-        // Redirect to the current page to avoid re-posting data on refresh
         if (currentPage != null && !currentPage.isEmpty()) {
             response.sendRedirect(currentPage);
         } else {
-            response.sendRedirect("TippingSystemServlet"); // Fallback to the servlet
+            response.sendRedirect("TippingSystemServlet");
         }
     }
 
     private void addToCart(HttpServletRequest request) {
         int productId = Integer.parseInt(request.getParameter("productId"));
         int quantity = Integer.parseInt(request.getParameter("quantity"));
-        Product product = facade.findByProductId(productId); // Ensure this method exists in your facade
+        Product product = facade.findByProductId(productId);
         Cart cart = (Cart) request.getSession().getAttribute("cart");
         if (cart == null) {
             cart = new Cart();
@@ -88,8 +87,8 @@ public class TippingSystemServlet extends HttpServlet {
 
         if (cart != null && !cart.isEmpty()) {
             Order order = new Order();
-            Customer customer = facade.findByCustomerId(1); // Assuming single customer for simplicity
-            Reseller reseller = facade.findByResellerId(1); // Assuming single reseller for simplicity
+            Customer customer = facade.findByCustomerId(1);
+            Reseller reseller = facade.findByResellerId(1);
 
             if (customer != null && reseller != null) {
                 order.setCustomer(customer);
@@ -107,7 +106,7 @@ public class TippingSystemServlet extends HttpServlet {
                 }
 
                 order.setOrderProducts(orderProducts);
-                facade.createOrder(order); // Handle transaction boundaries as needed
+                facade.createOrder(order);
 
                 session.setAttribute("cart", new Cart());
                 session.setAttribute("orderStatus", "Order placed successfully!");
@@ -120,16 +119,20 @@ public class TippingSystemServlet extends HttpServlet {
         }
     }
 
-    private void addTip(HttpServletRequest request) {
+    private void addTip(HttpServletRequest request, HttpServletResponse response) throws IOException {
         int orderId = Integer.parseInt(request.getParameter("orderId"));
         double tipAmount = Double.parseDouble(request.getParameter("tipAmount"));
         Order order = facade.findByOrderId(orderId);
         if (order != null) {
             order.distributeTip(tipAmount);
             facade.updateOrder(order);
-            request.getSession().setAttribute("tipStatus", "Tip added successfully!");
+            response.setContentType("application/json");
+            response.setCharacterEncoding("UTF-8");
+            response.getWriter().write("{\"status\":\"success\", \"message\":\"Tip added successfully!\"}");
         } else {
-            request.getSession().setAttribute("tipStatus", "Order not found.");
+            response.setContentType("application/json");
+            response.setCharacterEncoding("UTF-8");
+            response.getWriter().write("{\"status\":\"error\", \"message\":\"Order not found.\"}");
         }
     }
 
@@ -174,15 +177,20 @@ public class TippingSystemServlet extends HttpServlet {
             orders = facade.findOrdersByCustomerId(1);
         }
         request.setAttribute("customerOrders", orders);
+
         List<Farm> farms = facade.findAllFarms();
+        if (farms == null) {
+            farms = new ArrayList<>(); // Se till att farms aldrig är null
+        }
         request.setAttribute("farms", farms);
 
         request.getRequestDispatcher("/orderHistory.jsp").forward(request, response);
     }
 
+
     private void decrementProductQuantity(HttpServletRequest request) {
         int productId = Integer.parseInt(request.getParameter("productId"));
-        Product product = facade.findByProductId(productId); // Ensure this method is implemented to fetch the product
+        Product product = facade.findByProductId(productId);
         Cart cart = (Cart) request.getSession().getAttribute("cart");
         if (cart != null && product != null) {
             if (cart.getProductsInCart().containsKey(product)) {
@@ -198,6 +206,6 @@ public class TippingSystemServlet extends HttpServlet {
 
     private void clearCart(HttpServletRequest request) {
         HttpSession session = request.getSession();
-        session.setAttribute("cart", new Cart()); 
+        session.setAttribute("cart", new Cart());
     }
 }
