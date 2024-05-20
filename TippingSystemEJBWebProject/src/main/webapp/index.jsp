@@ -114,7 +114,7 @@ header nav a {
     position: absolute;
     top: -10px;
     right: -10px;
-    background-color: red;
+    background-color: #0077b6;
     color: white;
     border-radius: 50%;
     padding: 5px 10px;
