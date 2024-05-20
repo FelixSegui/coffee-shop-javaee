@@ -10,53 +10,11 @@
 <html>
 <link rel="stylesheet" type="text/css" href="css/footer.css">
 <link rel="stylesheet" type="text/css" href="css/header.css">
+<link rel="stylesheet" type="text/css" href="css/thankyouorder.css">
 <meta charset="ISO-8859-1">
 <title>Coffee Order</title>
-<style>
-.thankyou {
-	text-align: center;
-}
 
-body {
-	font-family: 'Arial', sans-serif;
-	background-color: #f4f4f9;
-	margin: 0;
-	padding: 20px;
-	color: #333;
-}
 
-.container {
-	display: flex;
-	flex-direction: row;
-	align-items: flex-start;
-	justify-content: space-between;
-}
-
-.receipt {
-	background: white;
-	padding: 20px;
-	box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-	border-radius: 8px;
-	margin: 10px auto;
-	width: 60%;
-}
-
-table {
-	width: 100%;
-	border-collapse: collapse;
-}
-
-th, td {
-	padding: 8px;
-	text-align: left;
-	border-bottom: 1px solid #ddd;
-}
-
-th {
-	background-color: #0077b6;
-	color: white;
-}
-</style>
 </head>
 <body>
 <header>
