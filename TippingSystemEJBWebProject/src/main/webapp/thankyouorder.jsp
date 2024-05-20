@@ -91,7 +91,7 @@ th {
             <th>Price</th>
         </tr>
         <%
-       Order order = (Order) request.getSession().getAttribute("order");
+       Order order = (Order) request.getSession().getAttribute("currentOrder");
     if (order != null) {
     	Set<OrderProduct> orderProducts = order.getOrderProducts();
             for (OrderProduct orderProduct : orderProducts) {
