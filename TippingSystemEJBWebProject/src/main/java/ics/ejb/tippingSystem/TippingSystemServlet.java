@@ -108,6 +108,7 @@ public class TippingSystemServlet extends HttpServlet {
 
 				session.setAttribute("cart", new Cart());
 				session.setAttribute("orderStatus", "Order placed successfully!");
+				session.setAttribute("currentOrder", order);
 			} else {
 				session.setAttribute("orderStatus", "Failed to place the order due to missing customer or reseller.");
 			}
@@ -138,23 +139,27 @@ public class TippingSystemServlet extends HttpServlet {
             order.setTipAmount(tipAmount);
             order.distributeTip(tipAmount);
             facade.updateOrder(order);
-            
+
+            double totalCost = 0.0;
+            for (OrderProduct op : order.getOrderProducts()) {
+                totalCost += op.getProduct().getProductPrice() * op.getQuantity();
+            }
+            totalCost += tipAmount;
+
             session.setAttribute("tipAmount", tipAmount);
             session.setAttribute("order", order);
-            session.setAttribute("totalCost", order.getTotalCost());
-
-
+            session.setAttribute("totalCost", totalCost);
 
             session.removeAttribute("currentOrder");
             session.setAttribute("orderStatus", "Order placed successfully with tip!");
-            response.sendRedirect("thankyouorder.jsp");  // Redirect to confirmation page
-            
+            response.sendRedirect("thankyouorder.jsp");
+
             session.removeAttribute("cart");
-            
         } else {
             session.setAttribute("orderStatus", "Failed to finalize the order.");
         }
     }
+
 
     private void handleOrderHistory(HttpServletRequest request, HttpServletResponse response) throws ServletException, IOException {
         String orderType = request.getParameter("orderType");

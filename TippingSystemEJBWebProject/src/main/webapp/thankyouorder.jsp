@@ -1,31 +1,13 @@
 <%@ page language="java" contentType="text/html; charset=ISO-8859-1"
     pageEncoding="ISO-8859-1"%>
-    <%@ page import="java.util.List"%>
+<%@ page import="java.util.List"%>
 <%@ page import="ics.ejb.tippingSystem.Order"%>
-<%@ page import="ics.ejb.tippingSystem.Reseller"%>
-<%@ page import="ics.ejb.tippingSystem.Farm"%>
-<%@ page import="ics.ejb.tippingSystem.Customer"%>
-<%@ page import="ics.ejb.tippingSystem.Product"%>
-<%@ page import="ics.ejb.tippingSystem.Cart"%>
 <%@ page import="ics.ejb.tippingSystem.OrderProduct"%>
-<%@ page import="ics.eao.tippingSystem.ResellerEAOImpl"%>
-<%@ page import="ics.eao.tippingSystem.CustomerEAOImpl"%>
-<%@ page import="ics.eao.tippingSystem.ProductEAOImpl"%>
-<%@ page import="ics.eao.tippingSystem.ResellerEAOLocal"%>
-<%@ page import="ics.eao.tippingSystem.CustomerEAOLocal"%>
-<%@ page import="ics.eao.tippingSystem.ProductEAOLocal"%>
-<%@ page import="ics.ejb.tippingSystem.facade.Facade"%>
-<%@ page import="ics.ejb.tippingSystem.facade.FacadeLocal"%>
-<%@ page import="ics.ejb.tippingSystem.TippingSystemServlet"%>
-<%@ page import="java.util.Map"%>
+<%@ page import="ics.ejb.tippingSystem.Product"%>
 <%@ page import="java.util.Set" %>
-
-
 
 <!DOCTYPE html>
 <html>
-<head>
-
 <link rel="stylesheet" type="text/css" href="css/footer.css">
 <link rel="stylesheet" type="text/css" href="css/header.css">
 <meta charset="ISO-8859-1">
@@ -79,49 +61,42 @@ th {
 <body>
 <header>
      <jsp:include page="header.jsp" />
-
-    </header>
-	<div class="receipt">
-	
-	<h2>Order Details:</h2>
-    <table>
-        <tr>
-            <th>Product</th>
-            <th>Quantity</th>
-            <th>Price</th>
-        </tr>
-        <%
-       Order order = (Order) request.getSession().getAttribute("order");
-    if (order != null) {
-    	Set<OrderProduct> orderProducts = order.getOrderProducts();
-            for (OrderProduct orderProduct : orderProducts) {
-                Product product = orderProduct.getProduct();
-                int quantity = orderProduct.getQuantity();
-                double price = product.getProductPrice() * quantity;
-        %>
-        <tr>
-            <td><%= product.getProductName() %></td>
-            <td><%= quantity %></td>
-            <td><%= price %> kr</td>
-        </tr>
-        
-         <% 
+</header>
+    <div class="receipt">
+        <h2>Order Details:</h2>
+        <table>
+            <tr>
+                <th>Product</th>
+                <th>Quantity</th>
+                <th>Price</th>
+            </tr>
+            <%
+            Order order = (Order) request.getSession().getAttribute("order");
+            if (order != null) {
+                Set<OrderProduct> orderProducts = order.getOrderProducts();
+                for (OrderProduct orderProduct : orderProducts) {
+                    Product product = orderProduct.getProduct();
+                    int quantity = orderProduct.getQuantity();
+                    double price = product.getProductPrice() * quantity;
+            %>
+            <tr>
+                <td><%= product.getProductName() %></td>
+                <td><%= quantity %></td>
+                <td><%= price %> kr</td>
+            </tr>
+            <% 
                 }
-            
             }
-        %>
-    </table>
-     <h2>Tip Amount: <%= request.getSession().getAttribute("tipAmount") %> kr</h2>
+            %>
+        </table>
+        <h2>Tip Amount: <%= request.getSession().getAttribute("tipAmount") %> kr</h2>
         <h2>Total: <%= request.getSession().getAttribute("totalCost") %> kr</h2>
-   
-		<div class="thankyou">		
-
-			<h2>Thank you for your order! Your order ${orderId} will be
-				ready soon.</h2>
-</div>
+        <div class="thankyou">
+            <h2>Thank you for your order! Your order will be ready soon.</h2>
+        </div>
     </div>
-			<footer>
-				<jsp:include page="footer.jsp" />
-			</footer>
-			</body>
+    <footer>
+        <jsp:include page="footer.jsp" />
+    </footer>
+</body>
 </html>
