@@ -6,6 +6,7 @@
 <%@ page import="ics.ejb.tippingSystem.Customer"%>
 <%@ page import="ics.ejb.tippingSystem.Product"%>
 <%@ page import="ics.ejb.tippingSystem.Cart"%>
+<%@ page import="ics.ejb.tippingSystem.OrderProduct"%>
 <%@ page import="ics.eao.tippingSystem.ResellerEAOImpl"%>
 <%@ page import="ics.eao.tippingSystem.CustomerEAOImpl"%>
 <%@ page import="ics.eao.tippingSystem.ProductEAOImpl"%>
@@ -71,6 +72,18 @@ header .logo {
     align-items: center;
     flex-grow: 1;
     justify-content: center; /* Center the logo */
+}
+
+header .top-selling-products {
+    position: absolute;
+    right: 8%; 
+    transform: translateX(-50%); 
+    top: 50px; 
+    width: 200px; 
+    background-color: white; 
+    padding: 10px; 
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1); 
+    border-radius: 8px; 
 }
 
 header nav {
@@ -310,13 +323,17 @@ aside {
                     <td>Total:</td>
                     <td><%=cart.getTotalCost()%> kr</td>
                 </tr>
-                <tr>
-                    <td colspan="4" style="text-align:right;">
-                        <form method="POST" action="checkout.jsp">
-                            <input type="submit" value="Proceed to checkout">
-                        </form>
-                    </td>
-                </tr>
+<tr>
+    <td colspan="4" style="text-align:right;">
+        <form method="POST" action="checkout.jsp" style="display:inline;">
+            <input type="submit" value="Proceed to checkout">
+        </form>
+        <form method="POST" action="TippingSystemServlet" style="display:inline;">
+            <input type="hidden" name="action" value="clearCart">
+            <input type="submit" value="Clear Cart">
+        </form>
+    </td>
+</tr>
                 <%
                 } else {
                 %>
@@ -379,6 +396,25 @@ aside {
                 %>
             </tbody>
         </table>
+    </div>
+    <div class="top-selling-products">
+        <h2>Top Sellers</h2>
+        <ul>
+            <%
+            List<Product> topSellingProducts = (List<Product>) request.getAttribute("topSellingProducts");
+            if (topSellingProducts != null) {
+                for (Product product : topSellingProducts) {
+                    int quantitySold = 0;
+                    for (OrderProduct op : product.getOrderProducts()) {
+                        quantitySold += op.getQuantity();
+                    }
+            %>
+            <li><%= product.getProductName() %> - <%= quantitySold %> sold</li>
+            <%
+                }
+            }
+            %>
+        </ul>
     </div>
 </main>
 <footer>

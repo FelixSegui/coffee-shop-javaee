@@ -65,8 +65,8 @@ button:hover {
 .container {
 	display: flex;
 	flex-direction: row;
-	 align-items: flex-start;
-     justify-content: space-between;
+	align-items: flex-start;
+	justify-content: space-between;
 }
 
 .cart {
@@ -76,7 +76,6 @@ button:hover {
 	border-radius: 8px;
 	margin: 10px 0;
 	width: 60%;
-	
 }
 
 table {
@@ -185,14 +184,13 @@ form input[type=number] {
 	cursor: pointer;
 }
 </style>
-
 </head>
 <body>
 
- <header>
-     <jsp:include page="header.jsp" />
+<header>
+    <jsp:include page="header.jsp" />
+</header>
 
-    </header>
 <div class="cart" style="width: max-content;">
     <h2>Your Cart</h2>
     <table>
@@ -224,7 +222,6 @@ form input[type=number] {
             }
         }
         %>
-
     </table>
 </div>
 
@@ -234,7 +231,10 @@ form input[type=number] {
         <span class="close" onclick="closeModal()">&times;</span>
         <h2>Add Tip to Your Order</h2>
         <input type="text" id="tipAmount" placeholder="Enter tip amount" style="width: 100%;" oninput="validateTipInput(this)" onkeypress="restrictInput(event)" onkeydown="restrictBackspace(event)">
-        <button onclick="submitTip()">Add Tip and Confirm Order</button>
+        <div style="display: flex; justify-content: space-between; margin-top: 10px;">
+            <button onclick="submitTip()">Add Tip and Confirm Order</button>
+            <button onclick="noTip()">No Tip and Confirm Order</button>
+        </div>
     </div>
 </div>
 
@@ -316,14 +316,25 @@ function submitTip() {
     };
     xhr.send('action=finalizeOrder&tipAmount=' + tipAmount);
 }
-</script>
 
+function noTip() {
+    var xhr = new XMLHttpRequest();
+    xhr.open('POST', 'TippingSystemServlet', true);
+    xhr.setRequestHeader('Content-Type', 'application/x-www-form-urlencoded');
+    xhr.onreadystatechange = function() {
+        if (xhr.readyState == 4 && xhr.status == 200) {
+            closeModal();
+            window.location.href = 'thankyouorder.jsp';
+        }
+    };
+    xhr.send('action=finalizeOrder&tipAmount=0');
+}
+</script>
 
 <div class="total-section">
     <strong>Total: <%= cart.getTotalCost() %> kr</strong>
     <button type="button" onclick="openModal()">Execute Order</button>
 </div>
-
 
 <footer>
     <jsp:include page="footer.jsp" />
