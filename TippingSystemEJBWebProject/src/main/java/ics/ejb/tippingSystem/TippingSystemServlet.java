@@ -123,9 +123,21 @@ public class TippingSystemServlet extends HttpServlet {
         int orderId = Integer.parseInt(request.getParameter("orderId"));
         double tipAmount = Double.parseDouble(request.getParameter("tipAmount"));
         Order order = facade.findByOrderId(orderId);
+        
         if (order != null) {
             order.distributeTip(tipAmount);
             facade.updateOrder(order);
+
+            for (OrderProduct orderProduct : order.getOrderProducts()) {
+                Farm farm = orderProduct.getProduct().getFarm();
+                if (farm != null) {
+                    double currentTotalTip = farm.getTotalTip();
+                    double productTip = orderProduct.getTipAmount() * orderProduct.getQuantity();
+                    farm.setTotalTip(currentTotalTip + productTip);
+                    facade.updateFarm(farm);
+                }
+            }
+
             response.setContentType("application/json");
             response.setCharacterEncoding("UTF-8");
             response.getWriter().write("{\"status\":\"success\", \"message\":\"Tip added successfully!\"}");
@@ -136,6 +148,7 @@ public class TippingSystemServlet extends HttpServlet {
         }
     }
 
+
     private void finalizeOrder(HttpServletRequest request, HttpServletResponse response) throws IOException {
         HttpSession session = request.getSession();
         Order order = (Order) session.getAttribute("currentOrder");
@@ -145,6 +158,16 @@ public class TippingSystemServlet extends HttpServlet {
             order.setTipAmount(tipAmount);
             order.distributeTip(tipAmount);
             facade.updateOrder(order);
+            
+            for (OrderProduct orderProduct : order.getOrderProducts()) {
+                Farm farm = orderProduct.getProduct().getFarm();
+                if (farm != null) {
+                    double currentTotalTip = farm.getTotalTip();
+                    double productTip = orderProduct.getTipAmount() * orderProduct.getQuantity();
+                    farm.setTotalTip(currentTotalTip + productTip);
+                    facade.updateFarm(farm);
+                }
+            }
 
             double totalCost = 0.0;
             for (OrderProduct op : order.getOrderProducts()) {

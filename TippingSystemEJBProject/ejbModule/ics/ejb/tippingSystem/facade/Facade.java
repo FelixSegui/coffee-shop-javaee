@@ -57,6 +57,11 @@ public class Facade implements FacadeLocal {
 		OrderEAO.updateOrder(order);
 	}
 	
+	@Override
+	public void updateFarm(Farm farm) {
+		FarmEAO.updateFarm(farm);
+	}
+	
 	
     @Override
     public List<Product> findAllProducts() {
