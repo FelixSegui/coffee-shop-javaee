@@ -23,6 +23,8 @@ List<Order> findOrdersByCustomerId(int customerId);
 List<Order> findTippedOrders();
 List<Order> findUntippedOrders();
 List<Product> findTopSellingProducts();
+List<Reseller> findAllResellers();
+
 
 
 }

@@ -6,7 +6,6 @@
     <servlet-name>TippingSystemServlet</servlet-name>
     <servlet-class>ics.ejb.tippingSystem.TippingSystemServlet</servlet-class>
   </servlet>
-
   <display-name>TippingSystemEJBWebProject</display-name>
   <welcome-file-list>
     <welcome-file>index.html</welcome-file>
@@ -16,4 +15,15 @@
     <welcome-file>default.htm</welcome-file>
     <welcome-file>default.jsp</welcome-file>
   </welcome-file-list>
+  <servlet>
+    <description></description>
+    <display-name>RestServlet</display-name>
+    <servlet-name>RestServlet</servlet-name>
+    <servlet-class>ics.ejb.tippingSystem.RestServlet</servlet-class>
+  </servlet>
+  <servlet-mapping>
+    <servlet-name>RestServlet</servlet-name>
+    <url-pattern>/RestServlet/*</url-pattern>
+  </servlet-mapping>
+  
 </web-app>
