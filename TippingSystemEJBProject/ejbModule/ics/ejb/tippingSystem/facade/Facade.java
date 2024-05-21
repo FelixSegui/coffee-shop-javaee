@@ -92,6 +92,10 @@ public class Facade implements FacadeLocal {
     public List<Order> findUntippedOrders() {
         return OrderEAO.findUntippedOrders();
     }
+
+	public List<Reseller> findAllResellers() {
+		return ResellerEAO.findAllResellers();
+	}
     
     
 

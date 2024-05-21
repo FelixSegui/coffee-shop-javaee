@@ -1,5 +1,7 @@
 package ics.eao.tippingSystem;
 
+import java.util.List;
+
 import ics.ejb.tippingSystem.Reseller;
 import jakarta.ejb.Stateless;
 import jakarta.persistence.EntityManager;
@@ -26,6 +28,10 @@ public class ResellerEAOImpl implements ResellerEAOLocal {
 	public Reseller findByResellerId(int resellerId) {
 
 		return em.find(Reseller.class, resellerId);
+	}
+
+	public List<Reseller> findAllResellers() {
+		return em.createNamedQuery("Reseller.findAll", Reseller.class).getResultList();
 	}
 
 }
