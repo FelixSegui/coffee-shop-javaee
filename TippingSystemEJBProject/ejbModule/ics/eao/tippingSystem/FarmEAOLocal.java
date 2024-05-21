@@ -9,5 +9,7 @@ import jakarta.ejb.Local;
 public interface FarmEAOLocal {
 	
 	public List<Farm> findAllFarms();
+	
+	public void updateFarm(Farm farm);
 
 }

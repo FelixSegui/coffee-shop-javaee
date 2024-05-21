@@ -281,7 +281,7 @@
 
           $.post($form.attr("action"), formData)
             .done(function(response){
-              $("#modalMessage").text("Thank you for adding a tip to order #" + orderId + "!");
+              $("#modalMessage").text("Thank you for adding a tip to order " + orderId + "!");
               $("#tipModal").css("display", "block");
 
               // Update the tip cell
@@ -295,11 +295,13 @@
 
         $(".close").click(function(){
           $("#tipModal").css("display", "none");
+          location.reload();
         });
 
         $(window).click(function(event){
           if (event.target.id == "tipModal") {
             $("#tipModal").css("display", "none");
+            location.reload();
           }
         });
       });

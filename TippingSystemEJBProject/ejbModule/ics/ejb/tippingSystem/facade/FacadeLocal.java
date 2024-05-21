@@ -18,6 +18,7 @@ public List<Product> findAllProducts();
 public Order findByOrderId(int orderId);
 public Order createOrder(Order order);
 public void updateOrder(Order order);
+public void updateFarm(Farm farm);
 List<Farm> findAllFarms();
 List<Order> findOrdersByCustomerId(int customerId);
 List<Order> findTippedOrders();

@@ -26,6 +26,11 @@ public class FarmEAOImpl implements FarmEAOLocal {
 	public List<Farm> findAllFarms(){
 		return em.createNamedQuery("Farm.findAll", Farm.class).getResultList();
 	}
+	
+	@Override
+	public void updateFarm(Farm farm) {
+		em.merge(farm);
+	}
     	
 	}
     
